@@ -12,7 +12,7 @@ The ask, the prompt the skill produced, and what went wrong. Link the issue if t
 - [ ] `docs/USAGE.md` matches the new behaviour
 - [ ] `docs/DESIGN.md` has a new or amended decision, if behaviour changed
 - [ ] `CHANGELOG.md` has an entry
-- [ ] The version is updated in `VERSION` and in both places in `SKILL.md`, if behaviour changed
+- [ ] The version is updated in `VERSION`, in both places in `SKILL.md` and in `references/chairman.md`, if behaviour changed
 - [ ] Examples were re-forged where the change affects them
 
 ## How it was tested

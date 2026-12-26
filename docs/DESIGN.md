@@ -1,11 +1,12 @@
 # Design: why Prompt Forge works the way it does
 
-This document records the reasoning behind versions 1.1 and 2.1: what was wrong with version 1.0,
-what the current documentation says about how agents behave, the principles that follow, and every
-design decision with the alternatives that were rejected. Version 2.1 added one decision,
+This document records the reasoning behind versions 1.1, 2.1 and 2.2: what was wrong with version
+1.0, what the current documentation says about how agents behave, the principles that follow, and
+every design decision with the alternatives that were rejected. Version 2.1 added one decision,
 [D21](#d21-running-the-prompt-from-here-left-to-run-or-watched), and amended D01, D10, D14, D18 and
-D20. It is written for the owner, for colleagues who want to change the skill, and for future
-Claude sessions that are asked to build the next version.
+D20. Version 2.2 added [D22](#d22-several-sessions-under-a-chairman) and amended D01, D05, D14 and
+D18. It is written for the owner, for colleagues who want to change the skill, and for future Claude
+sessions that are asked to build the next version.
 
 Source numbers such as (S2) refer to [SOURCES.md](SOURCES.md). The step-by-step account of how the
 work was done is in [BUILD-HISTORY.md](BUILD-HISTORY.md).
@@ -147,7 +148,8 @@ read.
    and absolutes make it over-apply.
 6. **Capability first, commands second.** The prompt says what to do in plain words that work in
    any agent. Product commands are optional extras in the run notes.
-7. **One file.** The skill has to survive being updated through a chat review card.
+7. **The method in one file.** `SKILL.md` has to work alone, because a chat review card can replace
+   only that file.
 
 ## 6. Decisions
 
@@ -176,6 +178,14 @@ lines.
 **Since 2.1.** The file is at 495 lines, close to that limit. It stays one file: the run step is
 short, and D18's rule to cut before adding now limits growth. The next large addition should come
 with a cut, or with a decision to split the file.
+
+**Since 2.2.** The file was nearly full, one of the two reasons to revisit. The other is half true:
+a session in the desktop app can now save a skill with several files to the user's account, while
+the chat card still replaces only `SKILL.md`. So the chairman's guidance
+([D22](#d22-several-sessions-under-a-chairman)) is a second file, `references/chairman.md`. The
+method still sits whole in `SKILL.md`, and nothing was moved out of it. The new file is read only
+when a job is split across several sessions, so it adds no weight to other forges, and a copy
+updated through the chat card, which lacks the file, says so and forges for one session.
 
 ### D02 The scope ledger
 
@@ -257,6 +267,12 @@ that will be manufactured.
 **Cost.** A Small or Medium prompt relies on the agent running its own checks and reporting them
 truthfully. The requirement to show the output is the safeguard.
 
+**Since 2.2** there can be more than one. When everything else stands on one core, a review comes
+right after that core, because a wrong rule found at the end has already been built upon. Under a
+chairman every part is reviewed before it is merged, because the chairman's own reading is not
+enough: in the run behind [D22](#d22-several-sessions-under-a-chairman), reviewers found over twenty
+real faults in parts whose tests were green, some in code the lead had just read and called good.
+
 ### D06 Six loops, four parts each
 
 **Context.** One loop kind could not describe a design that improves by iteration, a research
@@ -311,7 +327,8 @@ weeks.
 **Decision.** Prompts are written in terms of what the agent can do: run code, browse, spawn
 sub-agents, keep going unattended. Product commands are confined to one section, "Agent notes",
 which carries the date it was checked. A command is offered only in the run notes, as an optional
-extra, and is left out when there is doubt that it exists.
+extra, and is left out when there is doubt that it exists. Since 2.2 the chairman's tool notes
+are in section 5 of `chairman.md`, dated the same way.
 
 **Considered.** A separate variant of the prompt for each agent, rejected as three times the
 maintenance for little gain. No commands at all, rejected because `/goal` and similar are useful
@@ -404,7 +421,8 @@ then up to three assumptions and up to three left-out extras. Nothing more.
 
 Since 2.1 there is a fifth part, and it is conditional: one line offering to run the prompt in a new
 session ([D21](#d21-running-the-prompt-from-here-left-to-run-or-watched)). It appears only where the
-session can start one, and only when the user has not already said how to run the prompt.
+session can start one, and only when the user has not already said how to run the prompt. Since 2.2,
+a prompt written for several sessions is offered as led by this session.
 
 **Why.** Earlier answers arrived with long explanations and menus of variants. The caps apply the
 skill's own rule to its own output. The copyable block matters on a phone, where plain text has no
@@ -413,8 +431,8 @@ copy button.
 ### D15 Repairing an existing prompt
 
 **Decision.** Diagnose what is missing and what is too much, change as little as solves it, and
-return the revised prompt with three lines on what changed. A table maps seven symptoms to their
-usual cause and fix.
+return the revised prompt with three lines on what changed. A table maps eight symptoms (seven
+before 2.2) to their usual cause and fix.
 
 **Why a table.** The owner's complaints about version 1.0 were symptoms of this kind: it overbuilt,
 and it did not delegate. The same table that fixes other people's prompts is a checklist for this
@@ -466,6 +484,10 @@ details are in the agent notes, and the run offer names them as its route, so a 
 makes no offer instead of improvising one. To make room, the maintainers' pointer moved from the
 version paragraph near the top to the end of the file. About 120 tokens are left. The next addition
 to the method should come with a cut.
+
+**In 2.2.** It did. The chairman's test and pointer (about 200 tokens) went into step 4, and as much
+was cut elsewhere: repeated reasons, two calibration examples the table already covers, and asides.
+The method ends at about 4,999 tokens and the file at 499 lines, so there is no room left.
 
 ### D19 The description and its triggers
 
@@ -571,6 +593,73 @@ watched run under its final wording.
 **Cost.** About 380 tokens of method (from about 4,500 to about 4,880) and 57 lines (438 to 495).
 A watched run spends tokens in the forging session each time it looks.
 
+### D22 Several sessions under a chairman
+
+**Context.** In December 2026 the owner had a large application rebuilt by one session that directed
+13 others and built nothing itself, and asked for that to become a way Prompt Forge can run a
+prompt: several sessions and one chairman, for better work first and faster work second. The run
+was offered as an example of what was meant, not as the design. So it was studied for what helped
+and what cost time (S26), and each finding was handed to a second reader to refute.
+
+What the run showed:
+
+| Seen | What the design does with it |
+|---|---|
+| Independent review plus a refuter took about five minutes a time and found about 26 distinct real faults in five parts whose tests were green, after the lead had read part of that code and called it good | Every part is reviewed by someone who didn't build it, before it is merged |
+| Two parts, green alone, failed when their real versions ran together | A join test of each real pair, awkward orders included |
+| The lead's own reading caught what crossed parts: two meanings of "stop", a privacy gap in reused code | The chairman reads for the seams while the reviewers read the part |
+| The app told the lead nothing until every session had stopped: a part done in 11 minutes waited 49 | Sessions message the chairman themselves; it acts on each one as it comes |
+| New sessions were refused in turns the user had not begun: four ready parts waited 51 minutes | One card at the start asks for everything; all sessions, spares included, are opened in that turn; later parts stand by for their brief |
+| At each later wave, and again for repairs, the user had to type a line such as "start the repairs session". The owner named this the one major flaw of the run | After the card the chairman may not ask the user to type, confirm or start anything; late work goes to a spare or a finished session |
+| A correction sent to a busy session arrived after the mistake was made | Briefs and shared rules are checked before anything starts; messages are written to survive being read late |
+| A test count per suite exposed 103 tests that had been silently skipped | Counts are noted before the start and compared after each merge |
+| The lead's context was compacted five times without a decision being lost | Plan, rules, board and briefs are files on the job's own branch |
+
+**Decision.**
+
+- **When.** Three conditions, all needed: Large with three or more parts too big to be a milestone
+  of one session; at least three that can run at the same time, each with its own files and check;
+  what they exchange can be written down first. Otherwise one session is better and faster. An
+  outright request overrides this, with the cost named. The second condition was tightened after a
+  test: the first wording split a lending system whose parts nearly all waited for one small core,
+  and a blind judge found the one-session prompt better and probably faster.
+- **Who leads.** The session that forged the prompt, on the user's word. It saves the prompt
+  unchanged and follows it. This turns D21's "do none of its work" into the chairman's own rule: it
+  plans, reviews and merges, and builds nothing, because nobody would check what it built.
+- **One card, then nothing.** The chairman looks for a few minutes, then asks once for every
+  permission and decision until the end, before the long planning, so the user can leave early. What
+  the card missed is decided carefully and reported; a step that can't be undone, costs money or
+  reaches outside the project is left undone, never assumed. The permission mode is named in the
+  offer and stays the user's to change. The same rule, in a sentence, now holds for every long
+  prompt.
+- **What is written.** A Large prompt whose "How to work" is the chairman block. It can still be
+  pasted anywhere: an agent that cannot open sessions uses sub-agents under the same rules, or goes
+  one part at a time.
+- **Order by need, not by rounds.** A part starts when what it needs is merged, whatever else is
+  running. A part that others build on delivers a thin working version first. An earlier wording let
+  everyone start on stand-ins made from the written interface; nobody owned them, and they proved
+  little.
+- **The chairman block doesn't count toward the word ceiling.** When it did, it pushed requirements
+  out of the prompt, and both judges named the missing ones as the chairman prompt's weak spot.
+- **What is promised.** Better checked work, not the shortest time. A single session with parallel
+  sub-agents was judged faster, and the guide says so.
+- **Where it lives.** Conditions in the method, everything else in `references/chairman.md`
+  ([D01](#d01-one-self-contained-file)).
+
+**Considered.** Section 7 lists what was turned down.
+
+**Evidence.** The observed run (S26), then four rounds of rehearsal in which fresh agents
+forged prompts or acted out the leading, and blind judges compared them with version 2.1's. The
+judges read; nothing was built. On a five-part job one round was a near tie on quality; after
+corrections three judges leaned towards the chairman, 60 to 70% sure, and all preferred one session
+for speed. On a job with one small core the
+stricter rule and the early review beat version 2.1's prompt on both. A small real trial with four
+sessions then showed the start and the hand-overs working without the user (S33). See
+[BUILD-HISTORY.md](BUILD-HISTORY.md#version-22-the-chairman).
+
+**Cost.** About one full session per part, plus reviews. In the method about 200 tokens, paid for by
+cuts; the reference is about 4,690 tokens, loaded only when used.
+
 ## 7. Considered and rejected
 
 | Idea | Why it was not adopted |
@@ -599,6 +688,14 @@ A watched run spends tokens in the forging session each time it looks.
 | Strict relay-only watching, with no nudges | Every premature "should I continue?" would come back to the user, which is the failure the step exists to prevent |
 | Starting a background session from a terminal with `claude --bg` | The watch steps rely on the desktop app's session tools, and a terminal route has not been tried. (`claude --bg` can be given a mode with `--permission-mode`.) |
 | Asking the new session to message back at each milestone | It changes what runs and wakes the forging session mid-run; "how's it going?" gives the same view on demand |
+| Starting a separate session to be the chairman | It would have to open the others in a turn the user did not begin, which the app refused in the observed run; see [D22](#d22-several-sessions-under-a-chairman) |
+| Offering several sessions for every Large prompt | Splitting work whose steps build on each other adds hand-overs and saves nothing |
+| Working in rounds, each waiting for the last to finish | The slowest part holds up all the others |
+| Letting the chairman build a part, to save a session | Nobody would review it, and finished parts would wait while it builds |
+| Trusting the chairman's own reading in place of reviewers | It missed faults the reviewers then found |
+| Merging several finished branches in one go to save test runs | The time saved was not shown, and a red result no longer points at one part |
+| Holding back review findings to send one list | A refuter showed it would not have saved a round; known points are sent at once |
+| Agent teams in a terminal as the main route | Experimental, switched on by a setting, and teammates share one folder (S28) |
 
 ## 8. Known limits
 
@@ -616,8 +713,8 @@ These are stated plainly so that nobody mistakes the current evidence for more t
   two attempts and three approaches were chosen by reasoning and checked on six prompts.
 - **The agent notes will age.** They were checked in November 2026, and the desktop-app notes in
   December 2026.
-- **The file is long.** It is one file for good reasons, and it is near the size where a skill
-  becomes harder to follow.
+- **The file is long.** The method stays in one file for good reasons, and it is near the size where
+  a skill becomes harder to follow.
 - **The examples are few.** Four cases cannot cover six task types and four sizes.
 - **The run step has not run for real under its final wording.** Its evidence is mechanical checks,
   a judged design panel, cold scenario runs by fresh agents and reviews. It needs one real watched
@@ -630,8 +727,11 @@ These are stated plainly so that nobody mistakes the current evidence for more t
   unless the watcher subscribed to hear when it ends; otherwise it hears of it at its own next
   turn. That subscription is taken from the tool's definition and has not been seen working in a
   real run.
-- **The method is nearly full.** About 4,880 of roughly 5,000 tokens, and the file is 495 of 500
-  lines.
+- **The chairman has led one small trial, not a big job.** The trial proved the start and the
+  hand-overs: one card, every session opened in that turn, messages that wake the chairman, a spare
+  that takes late work. It took minutes and was built to test that and nothing else. That chaired
+  work is better remains a judgment on paper, not a measurement.
+- **The method is full.** About 4,999 of roughly 5,000 tokens, and the file is 499 of 500 lines.
 
 [MAINTAINING.md](MAINTAINING.md#testing-properly) describes the evaluation that would close the
 first three gaps.

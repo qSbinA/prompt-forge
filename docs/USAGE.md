@@ -1,6 +1,6 @@
 # Using Prompt Forge
 
-This guide covers every feature of version 2.1 and how to use it. The behaviour itself is defined
+This guide covers every feature of version 2.2 and how to use it. The behaviour itself is defined
 in [`skill/prompt-forge/SKILL.md`](../skill/prompt-forge/SKILL.md). If this guide and the skill
 file ever disagree, the skill file is right and this guide needs fixing.
 
@@ -53,19 +53,21 @@ Every answer has the same four parts, in the same order, and a fifth where the s
 another one.
 
 1. **One line** that says what the prompt produces, its size and rough word count, and whether it
-   uses a loop or sub-agents. For example: "Small prompt, about 290 words: builds the organiser. A
-   fix loop; no sub-agents."
+   uses a loop, sub-agents or several sessions. For example: "Small prompt, about 290 words: builds
+   the organiser. A fix loop; no sub-agents."
 2. **The prompt**, in one block you can copy. It is written to stand alone in a fresh session, so
    it never refers to your conversation.
-3. **Run notes**, at most five short lines: where to paste it, any command worth typing (each in
-   its own copyable block), and a warning about cost when sub-agents or a workflow are involved.
+3. **Run notes**, at most five short lines: where to paste it, any command worth typing (each in its
+   own copyable block), and a warning about cost when sub-agents, several sessions or a workflow are
+   involved.
 4. **Assumptions and Left out**: up to three lines of each. Assumptions are decisions made for
    you. Left out lists the best extras that were kept out of the prompt.
 5. **An offer to run it**, only where the session you are in can start a session you can open, in
    the agent and folder the run notes name, and only if you have not already said how to run it.
    It is one line: start it in a new session and leave it to run, or start it and have Prompt
    Forge watch it. In the Claude desktop app it may appear as the closing question with two
-   buttons. Ignore it and nothing happens. See [Running the prompt](#14-running-the-prompt).
+   buttons. Ignore it and nothing happens. See [Running the prompt](#14-running-the-prompt). For a
+   prompt written for several sessions, the offer is that this session runs it as chairman.
 
 Nothing else is added: no menu of variants and no tour of techniques.
 
@@ -87,9 +89,10 @@ want a prompt to paste elsewhere, or the work done here now?
 To skip the question, say which you want: "a prompt to…" or "do it here".
 
 There is a third way between the two: get the prompt, and have Prompt Forge start it in a new
-session for you, left to run or watched. That choice normally comes after you have seen the prompt,
-so you can change an assumption or pull in an extra first; if you make it in your ask, the run
-starts as soon as the prompt is ready. See [Running the prompt](#14-running-the-prompt).
+session for you, left to run or watched, or in several sessions that it leads. That choice normally
+comes after you have seen the prompt, so you can change an assumption or pull in an extra first; if
+you make it in your ask, the run starts as soon as the prompt is ready. See [Running the
+prompt](#14-running-the-prompt).
 
 ## 4. Sizes
 
@@ -304,12 +307,14 @@ real cost.
 
 [Example 2](../examples/02-medium-research-supplier-directory.md) contains a complete block.
 
-**Reviews.** An independent review appears in Large prompts, and at any size where a wrong result
-is costly: money, data loss, safety, or a physical part that will be made. There is one review, at
-the end. The reviewer is briefed narrowly. It gets the done-list and the result, runs the checks,
-and reports only gaps that break correctness or a stated requirement. It gives no style notes and
-adds no requirements, because a reviewer asked to find problems usually finds some, and chasing
-all of them turns a finished build into an over-engineered one.
+**Reviews.** An independent review appears in Large prompts, and at any size where a wrong result is
+costly: money, data loss, safety, or a physical part that will be made. There is one review, at the
+end. When everything else stands on one core, a second one comes right after that core, so a wrong
+rule is found before anything is built on it. Under a [chairman](#several-sessions-under-a-chairman)
+every part gets its own as well. The reviewer is briefed narrowly. It gets the done-list and the
+result, runs the checks, and reports only gaps that break correctness or a stated requirement. It
+gives no style notes and adds no requirements, because a reviewer asked to find problems usually
+finds some, and chasing all of them turns a finished build into an over-engineered one.
 
 **Parallel edits to code.** Sub-agents that change the same codebase get separate worktrees or
 strictly separate files. Otherwise the code changes run in sequence and only the reading is done
@@ -341,7 +346,7 @@ and whether the offer to run the prompt can appear.
 | Codex | Spawns sub-agents when asked directly, so the prompt says how many, how the work divides, to wait for all, and what summary to return. |
 | Cursor | Delegates by itself or by name, in the background or in parallel. The run notes flag that token cost scales with the number of sub-agents. |
 | Claude chat | Sub-agents and scheduled tasks depend on the session, so the prompt asks for them explicitly and keeps the sequential fallback. |
-| Claude desktop app, Code tab | Everything under Claude Code, and the session that forged the prompt can also start it in a new session, left to run or watched. See [Running the prompt](#14-running-the-prompt). |
+| Claude desktop app, Code tab | Everything under Claude Code, and the session that forged the prompt can also start it in a new session, left to run or watched, or lead several sessions as chairman. See [Running the prompt](#14-running-the-prompt). |
 | Unknown | Wording that works anywhere. Any command is offered as an optional extra. |
 
 These notes were checked in November 2026, and the desktop-app notes in December 2026. The products
@@ -398,6 +403,7 @@ with a reminder that a rerun repeats whatever the last run already did.
 | It did everything in one context, slowly | delegation was never requested | add a delegation block for the parallel or read-heavy parts |
 | It spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate; cap the count |
 | It lost the thread on a long run | state lived only in the conversation | add a progress note, a ledger, commits at milestones |
+| A big job was slow and got shallow | one context carried every part | a chairman with a session per part, if the three conditions hold |
 
 If a prompt this skill produced misbehaves, please also
 [open an issue](../CONTRIBUTING.md#reporting-a-prompt-that-misbehaved). Real failures are what the
@@ -405,8 +411,9 @@ next version is built from.
 
 ## 14. Running the prompt
 
-There are two ways to run a prompt: paste it yourself, or, where the session you are in can start
-another one, let Prompt Forge start it for you.
+There are three ways to run a prompt: paste it yourself; where the session you are in can start
+another one, let Prompt Forge start it for you; or, for a big job in separate parts, let Prompt
+Forge lead several sessions as chairman.
 
 ### Pasting it yourself
 
@@ -498,6 +505,64 @@ and a turn you start there does not reach the watcher.
   Stopping the watch leaves the run going; "stop the run" interrupts its current turn, and you are
   told if a message from the watcher is still waiting to run next.
 
+### Several sessions under a chairman
+
+For a big job, one session per part gives each part full attention and its own review. The session
+you are in becomes the **chairman**: it plans, writes a brief for each part, opens the sessions,
+answers their questions, has each result checked, joins the parts and tells you where things stand.
+It builds nothing itself.
+
+**When it is used.** When all three hold: the job is Large and has at least three parts too big to
+be a milestone of one session; at least three of them can run at the same time, each with its own
+files and check; and what the parts exchange can be written down before they start. A phone app, a
+server and a device that meet at one API fit. A migration where each step needs the last, or an
+application whose parts all wait for one small core, stays in one session, because splitting it
+adds cost and saves no time. In that last case the prompt has the core reviewed early, and the run
+notes mention that several sessions are possible. You can ask for them outright and they go in,
+with a note about the cost.
+
+**What it costs, and what it buys.** About one full session per part, plus the reviews. It buys
+better checked work. It is not the quickest way: in paper comparisons, one session that hands its
+parts to parallel sub-agents was judged 20 to 40% faster, with fewer checks. If speed matters more
+to you than a review of every part, say "one session, with sub-agents".
+
+**What happens when you say yes:**
+
+1. It takes a quick look at what the job needs, then asks you **once, on one card**, for every
+   permission until the end: how many sessions, what gets installed, what is touched outside the
+   project, decisions only you can make, and whether it may merge and push. After that you can
+   leave, once it has installed what you allowed. The sessions work in the same permission mode as
+   the chat, so for a hands-off run pick a mode with few approvals, such as auto mode, before you
+   say yes; the offer reminds you. Keep the computer awake while it works.
+2. It writes the plan, the rules all sessions share, the points where parts meet and one brief per
+   part, all as files in the project, and commits them on the job's own branch. They are taken out
+   again at the end.
+3. It opens all the sessions in that same turn, with a spare or two for repairs and late work. When
+   several parts build on one, such as a server, that one delivers a small working version first,
+   and the others wait for their brief until it is merged.
+4. Each session works on its own branch and messages the chairman when it is done, has a question
+   or is stuck. The chairman takes each one as it comes and doesn't wait for the rest.
+5. Every finished part is read by a fresh reviewer who didn't build it. Where a fault would be
+   costly, a second one tries to knock each finding down. What remains goes back to be fixed. Then
+   the part is merged and all the checks are run again on the merged result.
+6. Parts that depend on each other are run together for real before the end, and one fresh
+   sub-agent checks the finished work against the done-list.
+
+You get a few plain lines each time something lands: what works and what is next. Merging into your
+main branch, and any push, happen only if you allowed them on the card.
+
+**You are not asked to type anything later.** The app opens sessions only in a turn you began
+yourself, which is why they are all opened at the start and late work goes to a spare. If something
+comes up that the card did not cover, the chairman takes the careful choice and tells you at the
+end. A step that can't be undone, costs money or reaches outside the project is left undone and
+reported.
+
+It works for more than code. For a big research job a part is a topic with its own file, and
+joining means looking for contradictions and gaps between them.
+
+**Outside the desktop app** the same prompt can be pasted anywhere. An agent that cannot open
+sessions builds the parts with sub-agents under the same rules, or one after another.
+
 ### Where it is not offered
 
 - In a Claude chat, in Cursor or Codex, and in Claude Code in a terminal. A terminal session can
@@ -522,11 +587,12 @@ output of their check.
 
 **When to expect questions from the agent.** Rarely. The prompt keeps stop-and-ask conditions few
 and specific: a missing secret, a destructive or irreversible action, or a decision only you can
-make. Everything else is the agent's to decide, note and move past.
+make. A long run asks for all of it once, at the start. Everything else is the agent's to decide,
+note and move past.
 
-**Cost.** Sub-agents multiply token use, and workflows multiply it further. The run notes say so
-whenever a prompt uses them. A watched run also uses tokens in the forging session each time it
-looks.
+**Cost.** Sub-agents and extra sessions multiply token use, and workflows multiply it further. The
+run notes say so whenever a prompt uses them. A watched run also uses tokens in the forging session
+each time it looks.
 
 ## 15. Phrase sheet
 
@@ -537,6 +603,7 @@ looks.
 | "Do it here" | It does the work in this session under the same rules |
 | "Run it", "start it in a new session" | Where the session can, it starts the prompt in a new session and leaves it to run |
 | "Run it and watch it", "…and keep me posted" | It starts the prompt in a new session and watches it against the done-list |
+| "Run it with several sessions", "you be the chairman" | This session leads one session per part. If the job does not split well it says so, and what it will cost |
 | "How's it going?" (while watching) | One look at the session's transcript and a short report: what it is working on and the done-list marks. The session is not asked anything |
 | "Stop watching" | The watch ends; the run goes on |
 | "Stop the run" | Its current turn is interrupted; you are told if a message is still waiting to run |
@@ -571,6 +638,10 @@ in a terminal, or for a prompt written for Codex or Cursor, paste it yourself. S
 **Why does the new session not see our conversation?**
 On purpose. The prompt is written to stand alone, and the conversation holds the extras that were
 left out. A session that saw them would tend to build them.
+
+**Why did it not suggest several sessions?**
+One of the three conditions failed: the job was not big enough, most parts would have waited for
+one another, or its parts share files. Ask for several sessions and they go in.
 
 **Can it update me every few minutes?**
 No. It looks when the session stops and whenever you ask, because timed checks only spend tokens.

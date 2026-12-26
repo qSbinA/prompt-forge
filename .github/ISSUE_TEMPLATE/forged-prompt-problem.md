@@ -33,7 +33,7 @@ Tick what fits:
 - [ ] It used sub-agents for trivial work
 - [ ] It lost track on a long run
 - [ ] The prompt was the wrong size for the task
-- [ ] Prompt Forge started or watched the run, and that part went wrong
+- [ ] Prompt Forge started, watched or led the run, and that part went wrong
 - [ ] Something else
 
 Describe what the agent did. If Prompt Forge started the run in a new session, say whether it was

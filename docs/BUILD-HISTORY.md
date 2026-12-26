@@ -4,7 +4,8 @@ This is the account of the work on each version, in the order it happened: what 
 was examined, what was read, how the draft changed, how it was checked, and what was not done. The
 reasons behind the design are in [DESIGN.md](DESIGN.md). This file is the record of the process, so
 that the next person or the next Claude session can repeat it, improve on it, or see where it was
-weak. Version 1.1 comes first; [version 2.1](#version-21-the-run-step) follows it.
+weak. Version 1.1 comes first, then [version 2.1](#version-21-the-run-step) and
+[version 2.2](#version-22-the-chairman).
 
 ## How version 1.1 was made
 
@@ -29,6 +30,7 @@ weak. Version 1.1 comes first; [version 2.1](#version-21-the-run-step) follows i
 - [What was not done](#what-was-not-done)
 - [What to do differently next time](#what-to-do-differently-next-time)
 - [Version 2.1: the run step](#version-21-the-run-step)
+- [Version 2.2: the chairman](#version-22-the-chairman)
 
 ---
 
@@ -514,3 +516,132 @@ expectations, and 119 passed at the time they ran. Both failures were the same r
   can, so the end of the work does not wait on a sign-in.
 - **Budget the line count from the start.** By the end, the agent notes were rewritten several
   times to stay under 500 lines.
+
+## Version 2.2: the chairman
+
+| | |
+|---|---|
+| Date | 26 December 2026 |
+| Built by | Claude (Opus 5.6), in a Claude Code session in the Claude desktop app's Code tab, for the owner, running its own sub-agents through workflows |
+| Starting point | Version 2.1 from this repository |
+| Result | Version 2.2: a third way to run a prompt, `references/chairman.md`, new checks and this documentation |
+
+### 2.2: the request
+
+The owner asked for the skill to be able to run a prompt not only as one session it checks on, but
+as several sessions with one chairman, for better work and faster work, with the focus on quality.
+They pointed to a finished run as an example of what they meant, and said it was not a model to
+copy: one session had led 13 others through the rebuild of an application and had built nothing
+itself.
+
+### 2.2: step 1, reading the example
+
+The transcripts of the lead and the 13 sessions were read, never changed. One workflow of nine
+sub-agents did it in about seven minutes: five readers (the lead's time, the lead's follow-ups, two
+waves of worker sessions, the briefs) and four who tried to refute what the readers found.
+
+What held is in the table in [D22](DESIGN.md#d22-several-sessions-under-a-chairman). In figures:
+about four and a half hours from start to end, about 15 hours of session work inside it, five
+context compactions in the lead, and two waits of about 50 minutes each that nobody needed. Of 49
+findings, 39 held and 10 did not. The refuted ones were kept out of the skill, among them:
+
+- that merging several finished branches together would have saved ten minutes;
+- that most follow-up messages came from interfaces (7 of 16);
+- that sending review findings as one list would have saved a round;
+- that long reading lists caused the early compactions, and that a missing brief line caused one of
+  the failed merges.
+
+A documentation agent read the current pages on agent teams, sub-agents, worktrees, cross-session
+messages and costs (S28 to S32).
+
+### 2.2: step 2, writing it
+
+The method had room for about 120 tokens. The conditions and a pointer went into step 4, cuts
+elsewhere paid for them, and the rest became a second file, which D01 had named as the next step
+once the file was nearly full.
+
+### 2.2: step 3, four rounds of tests
+
+Fresh agents read only the skill and wrote what the user would see, or what they would do as lead.
+Judges did not know which version wrote what. They read the results; nothing was built.
+
+| Round | What was tried | What came out | What changed |
+|---|---|---|---|
+| 1 | A lending system for a makerspace (2.1 and 2.2), a database move, a small script "with several sessions", a research job; leading through ten events (2.1 and 2.2) | The database move stayed in one session, the small script got two with a warning that it would be slower, the research got six. The lending system was split into four, and the judge preferred version 2.1's one session: nearly every part waited for one small core. In the leading test 2.2 was narrowly better | Three parts must be able to run at the same time. One session gets an early review of the core. Gaps in the leading rules were closed: the report rule in every brief, a clean final checkout, a red test traced before it is assigned |
+| 2 | The lending system again, alone and with "run it with several sessions"; a five-part gym system (2.1 and 2.2); the reference file missing; the ten events again | 2.2's one-session lending prompt beat 2.1's on quality and was slightly faster. Asked for outright, sessions were used. Without the file, the skill said so and used one session. The gym system: near tie on quality, 2.1 faster | A part others build on delivers a thin working version first, in place of stand-ins nobody owned. The refuter is for costly parts. Checks are run before a merge |
+| 3 | The gym system again, two judges | Both preferred the chairman on quality (60 and 65% sure) and the one session on speed (by 20 to 40%). They missed requirements the prompt had squeezed out to fit | The chairman block no longer counts toward the ceiling. New folders, missing tools, shared ports and an owner for whole-system pieces were covered |
+| 4 | The gym system a last time, and the lead's whole first turn in an empty folder, checked against the real tool definitions | The judge preferred the chairman on quality (65 to 70% sure) and the one session on speed (by a quarter to a third). No tool call in the first turn would have been refused. A first attempt at this round was lost to a dropped connection | Shared file formats belong to the interfaces, a core part reports twice, real branch names go on the board, missing tools are named in the offer (since step 4, on the card). These last edits were not rehearsed again |
+
+### 2.2: step 4, a small real trial
+
+The owner then named the example run's one major flaw: the lead kept asking for lines to be typed.
+The transcript agreed. Its starts were refused in a turn the owner had not begun, so four sessions
+waited for "start the four wave 2 sessions" and later one more for "start the repairs session", and
+at the end it was planning a third line. The draft of 2.2 still allowed one such request. It was
+replaced by one card at the start, and the new start was tried for real, on Remote Control as in the
+example.
+
+One chairman and four sessions built a throwaway text tool: a core, a command line, an HTML report
+and a spare.
+
+| What had to work | What happened |
+|---|---|
+| Sessions can be opened after a card is answered in the same turn | All four opened, over Remote Control |
+| A finished part wakes the chairman | The first report arrived 12 seconds after its commit, while the chairman was idle and other sessions existed |
+| A session on standby takes its brief by message | Both did, and built their part |
+| Late work needs no new session | The spare took a repair the core session had found after its merge |
+| The user types nothing after the card | Nothing was typed or approved until the four sessions had finished, about three minutes after they opened |
+
+One rule came out of it: a part is merged after its report, not when its branch looks ready. One
+session's first commit had a syntax error that its report warned about.
+
+What the trial does not show: the job was tiny, the chairman checked the parts itself without the
+separate reviewers, it had made the work folders by hand, and everything ran in auto mode. In a mode
+that asks before edits, each session would still stop for approvals.
+
+### 2.2: step 5, the start on a big job
+
+Four fresh agents then took the new start to a clinic's booking system in five parts, on paper: one
+acted out the delivery and first turn, one led through eight late events chosen to tempt it into
+asking the user, and a judge checked each. No late event led to a request. The gaps were at the two
+ends of the run. In a mode that asks before commands, the first look itself would have raised
+approvals, so the mode is now named in the offer. Allowed installs could have come up again later,
+so they are done straight after the card. The final report listed requests, so it now states facts.
+Private data got rules of its own. Repeated on the corrected text, both judges passed it: one card
+with everything on it, and no later request. They still suggested one-line improvements, such as
+recommending the choice that exposes least private data and naming first in the final report what
+does not work. Those were added and not rehearsed again.
+
+### 2.2: the numbers
+
+| | Version 2.1 | Version 2.2 |
+|---|---|---|
+| `SKILL.md` lines | 495 | 499 |
+| Estimated tokens before "Agent notes" | about 4,881 | about 4,999 |
+| `references/chairman.md` | none | 266 lines, about 4,690 tokens, read only for several sessions |
+
+| Workflow | Sub-agents | Tokens | Time |
+|---|---|---|---|
+| Reading the example (step 1) | 9 | about 2.26 million | about 7 minutes |
+| Round 1 | 9 | about 0.86 million | about 5 minutes |
+| Round 2 | 8 | about 0.79 million | about 5 minutes |
+| Round 3 | 3 | about 0.26 million | about 4 minutes |
+| Round 4 | 3 | about 0.29 million | about 5 minutes |
+| The start on a big job (step 5) | 4 | about 0.42 million | about 5 minutes |
+| Step 5 repeated on the corrected text | 4 | about 0.42 million | about 5 minutes |
+| Review of the documentation against the skill | 1 | about 0.22 million | about 3 minutes |
+
+### 2.2: what was not done
+
+- **No big job was led under these rules.** The example ran before they existed, and the trial was
+  small.
+- **Quality was judged on paper.** Nobody built the same system both ways and counted the faults.
+- **One forge per ask and version.** Another run of the same ask may come out differently.
+- **No terminal route** and no trigger test, as before.
+
+### 2.2: what to do differently next time
+
+- **Test the choice, not only the result.** The first draft led well and still chose wrong when to
+  lead. A near miss among the test asks showed it.
+- **Ask the forging agent what was unclear.** Its list in round 3 found more than the judges did.
+- **Have findings refuted before they become rules.** Ten of 49 did not hold.

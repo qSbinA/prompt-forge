@@ -5,7 +5,8 @@ rough idea into a right-sized prompt for an autonomous agent.
 
 ## What matters most
 
-- The product is `skill/prompt-forge/SKILL.md`. It stays a single, self-contained file.
+- The product is `skill/prompt-forge/SKILL.md`. It holds the whole method. One reference file,
+  `references/chairman.md`, is read only when a job is split across several sessions.
 - Its purpose is small prompts. A change that makes forged prompts longer or heavier needs
   evidence from a real run.
 - Read `docs/DESIGN.md` before changing behaviour. It records why each rule exists and what was
@@ -25,8 +26,8 @@ rough idea into a right-sized prompt for an autonomous agent.
 2. Make the smallest edit that fixes it, then cut anything the edit made redundant.
 3. Update the matching section of `docs/USAGE.md`, add or amend a decision in `docs/DESIGN.md`,
    and add a line to `CHANGELOG.md`.
-4. Change the version in `VERSION` and in both places in `SKILL.md` together. `docs/MAINTAINING.md`
-   says which digit to change.
+4. Change the version in `VERSION`, in both places in `SKILL.md` and near the top of
+   `references/chairman.md` together. `docs/MAINTAINING.md` says which digit to change.
 5. Run the checks again, and re-forge any example the change affects.
 
 The full procedure is in `docs/MAINTAINING.md`.
@@ -36,12 +37,12 @@ The full procedure is in `docs/MAINTAINING.md`.
 - At the top of `SKILL.md`, use only `name`, `description`, `license`, `compatibility`, `metadata`
   and `allowed-tools`. The description is at most 1,024 characters and has no angle brackets.
 - Keep `SKILL.md` under 500 lines, with the method (everything before "Agent notes") inside roughly
-  5,000 tokens. Since 2.1 it is at 495 lines and about 4,880 tokens, so cut before you add.
+  5,000 tokens. Both are full since 2.2 (499 lines, about 4,999 tokens), so cut before you add.
 - Name the desktop app's session tools (`start_session`, `SendMessage` and the rest) only in "Agent
-  notes", with the month they were checked. The method speaks of capabilities, and a check rejects
-  those names before "Agent notes".
+  notes" and in the tools section of `chairman.md`, with the month they were checked. The method
+  speaks of capabilities, and a check rejects those names before "Agent notes".
 - Do not move content out of `SKILL.md` into other files. The chat review card can replace that
-  one file only.
+  one file only, so the skill has to work when a reference file is missing or old.
 - `archive/` is history. Do not edit it.
 - Check product documentation again before changing the agent notes. Do not rely on memory.
 - Keep secrets, tokens and personal details out of the repository.
