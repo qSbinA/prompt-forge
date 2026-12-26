@@ -1,7 +1,7 @@
 # Installing Prompt Forge
 
-Prompt Forge is a single folder, `prompt-forge/`, with one file inside it, `SKILL.md`. Installing
-it means putting that folder where Claude looks for skills.
+Prompt Forge is a single folder, `prompt-forge/`, holding `SKILL.md` and `references/chairman.md`.
+Installing it means putting that folder where Claude looks for skills.
 
 The menu names below were checked against Anthropic's help pages in November 2026. If a label has
 moved since then, the linked pages are the authority:
@@ -13,16 +13,16 @@ and, for Claude Code, [Extend Claude with skills](https://code.claude.com/docs/e
 
 Use either route.
 
-- **Download it.** Take `prompt-forge-2.1.zip` from the
-  [v2.1 release](https://github.com/sbina6/prompt-forge/releases/tag/v2.1) on the repository's
-  Releases page.
+- **Download it.** Take `prompt-forge-2.2.zip` from the
+  v2.2 release on the repository's
+  [Releases page](https://github.com/sbina6/prompt-forge/releases).
 - **Build it.** From a copy of this repository:
 
   ```text
   python3 tools/package_skill.py
   ```
 
-  The file appears at `dist/prompt-forge-2.1.zip`. On Windows, type `python` for `python3`. The
+  The file appears at `dist/prompt-forge-2.2.zip`. On Windows, type `python` for `python3`. The
   script refuses to build a zip that the Claude apps would reject.
 
 The zip holds the `prompt-forge` folder at its top level. That layout matters: the upload expects
@@ -101,12 +101,14 @@ version near the top.
 
 - **With a zip:** upload the new version's zip, or replace the folder in `~/.claude/skills/`.
 - **In a chat:** ask Claude to update Prompt Forge. It shows a review card and you save the change
-  from there. The card can replace `SKILL.md` only, which is one reason the skill is a single file.
+  from there. The card can replace `SKILL.md` only, so `references/chairman.md` does not arrive that
+  way. Everything else then works, and for a job that needs several sessions the skill says the file
+  is missing and writes the prompt for one session. Use the zip to get both files.
 
-### Coming from version 1.1
+### Coming from version 1.1 or 2.1
 
-Version 2.1 changes only `SKILL.md`, so any of the routes above replaces it cleanly. Nothing else
-needs to be removed.
+Version 2.2 changes `SKILL.md` and adds `references/chairman.md`. Upload the zip or replace the
+folder. Nothing has to be removed.
 
 ### Coming from version 1.0
 

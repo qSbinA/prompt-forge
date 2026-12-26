@@ -4,6 +4,53 @@ Every notable change to Prompt Forge. The rules for version numbers are in
 [docs/MAINTAINING.md](docs/MAINTAINING.md#version-numbers), and the reasons behind the changes are
 in [docs/DESIGN.md](docs/DESIGN.md).
 
+## [2.2] - 2026-12-26
+
+Prompt Forge can now run a big job in several sessions at once, with the session you are in as
+chairman. The aim is better work first, faster work second.
+
+### Added
+
+- **Sessions under a chairman.** A third way to run a prompt, next to "left to run" and "watched".
+  When a job is Large, has three or more sizeable parts that can run at the same time with their own
+  files and checks, and the points where they meet can be written down first, the prompt gives each
+  part its own session. One session leads them: it plans, briefs, answers, reviews and merges, and
+  builds nothing itself. You can also ask for it outright; the cost is then named, and the better
+  way if there is one.
+- **A review of every part** by someone who didn't build it, before the part is merged. Where a
+  fault would be costly, a second reader tries to refute each finding. Parts that depend on each
+  other are also run together for real.
+- **One card at the start, then nothing to type.** The chairman asks once for every permission it
+  needs until the end, opens all sessions in that same turn, spares included, and afterwards may not
+  ask you to type, confirm or start anything. Any long prompt now asks its questions once, at the
+  start.
+- **Less waiting.** Each session reports to the chairman itself, a part starts as soon as what it
+  needs is merged, and all sessions are opened at the start.
+- **`references/chairman.md`**, the guidance for writing and leading such a run. It is read only for
+  those jobs. It rests on a real run of one session leading 13 others, read from its transcripts.
+- A repair-table row for a big job that was slow and got shallow, checks for the new section and
+  file, a usage section, decision D22, sources S26 to S33, and new evaluation asks.
+
+### Changed
+
+- The skill is no longer a single file. The whole method is still in `SKILL.md`, and a copy without
+  the new file says so and writes the prompt for one session.
+- One review at the end stays the rule for a single session, with a second one right after the core
+  when everything else stands on it. A chairman adds one per part.
+- Several sentences were shortened to make room. The method is about 4,999 of its roughly 5,000
+  tokens, and the file 499 of 500 lines.
+
+### Known limits
+
+- The chairman was acted out by fresh agents, compared on paper by blind judges, and tried once for
+  real with four sessions on a tiny job. It has not yet led a big one under this wording. On a job
+  with several big parts, one round was a near tie on quality; after corrections three judges leaned
+  towards the chairman (60 to 70% sure), and expected it to take a fifth to two fifths longer than
+  one session with sub-agents.
+- Several sessions need the Claude desktop app's Code tab. Elsewhere the same prompt falls back to
+  sub-agents, or to one part after another.
+- Updating through the chat review card brings only `SKILL.md`. Use the zip for both files.
+
 ## [2.1] - 2026-12-10
 
 Prompt Forge can now run the prompt it wrote. Where the session can start another one, it offers to

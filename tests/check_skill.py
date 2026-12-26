@@ -108,6 +108,9 @@ def main() -> int:
         "run offer, launch and watch": [
             "5. If you can start a session the user can open", "start it fresh", "To watch, look only when",
         ],
+        "sessions under a chairman": [
+            "### Sessions under a chairman", "Choose it when all three hold", "write the prompt from `references/chairman.md`",
+        ],
     }
     for label, keys in needles.items():
         missing = [k for k in keys if k not in body]
@@ -120,6 +123,39 @@ def main() -> int:
              "list_start_targets", "notify_when_idle", "list_sessions", "wrap_up"]
     named = [t for t in tools if t in method]
     report("no session-tool names before 'Agent notes'", not named, str(named) if named else "")
+
+    # --- the chairman reference ------------------------------------------------
+    # Loaded only when a job is split across several sessions (DESIGN.md D22).
+    chair_path = sm.SKILL_DIR / "references" / "chairman.md"
+    report("references/chairman.md exists", chair_path.is_file())
+    if chair_path.is_file():
+        chair = chair_path.read_text(encoding="utf-8")
+        clines = chair.splitlines()
+        info(f"chairman.md: {len(clines)} lines, about {len(chair) // 4} tokens")
+        report("chairman.md stays under 280 lines", len(clines) < 280, f"{len(clines)} lines")
+        report("chairman.md names the skill's version", f"version {version}" in chair)
+        clong = [i + 1 for i, l in enumerate(clines) if len(l) > 100 and not l.startswith("|")]
+        report("chairman.md prose lines are at most 100 characters", not clong, f"lines {clong}" if clong else "")
+        report("chairman.md has no tabs or trailing spaces", "\t" not in chair and all(l == l.rstrip() for l in clines))
+        report("chairman.md has no shouted mandates",
+               not re.findall(r"\b(NEVER|ALWAYS|MUST|ONLY|CRITICAL|IMPORTANT|DO NOT)\b", chair))
+        cblocks = re.findall(r"```text\n(.*?)```", chair, re.S)
+        report("chairman.md has the prompt block and the brief", len(cblocks) == 2, str(len(cblocks)))
+        if cblocks:
+            cwords = sm.words(cblocks[0])
+            report("the chairman block is at most 950 words", cwords <= 950, f"{cwords} words")
+        cparts = ["## 1. Split the job", "## 2. The prompt", "## 3. The two files every session gets",
+                  "## 4. Chairing it from this session", "## 5. Tools, by place"]
+        cmissing = [k for k in cparts if k not in chair]
+        report("chairman.md has its five sections", not cmissing, f"missing {cmissing}" if cmissing else "")
+        ask_once = ["Ask me once, on one question card", "don't ask me to type, confirm or start anything",
+                    "Still in this turn, open a session for every part", "spares for repairs"]
+        flat = " ".join(chair.split())
+        amissing = [k for k in ask_once if k not in flat]
+        report("the chairman asks once and opens every session in that turn", not amissing,
+               f"missing {amissing}" if amissing else "")
+        cnamed = [t for t in tools if t in chair.split("## 5. Tools, by place")[0]]
+        report("no session-tool names before its tools section", not cnamed, str(cnamed) if cnamed else "")
 
     info(f"SKILL.md: {lines} lines, {sm.words(text)} words")
     print("\nRESULT:", "ALL PASS" if ok else "SOME FAILED")

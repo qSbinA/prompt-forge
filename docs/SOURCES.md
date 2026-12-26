@@ -1,12 +1,13 @@
 # Sources
 
 The pages the design relies on. S1 to S18 were read for version 1.1 on 21 November 2026; S7 and S8
-were read again, and S19 to S25 added, for version 2.1 on 10 December 2026. Each entry says in a
-sentence or two what was taken from it; the pages themselves are the authority, and they change.
+were read again, and S19 to S25 added, for version 2.1 on 10 December 2026; S26 to S32 were added,
+and S21 and S22 read again, for version 2.2 on 26 December 2026. Each entry says in a sentence or
+two what was taken from it; the pages themselves are the authority, and they change.
 [DESIGN.md](DESIGN.md) refers to these entries by number.
 
-When the agent notes are refreshed, re-read S4 to S8, S13, S14 and S19 to S25, and update the dates
-here. See [MAINTAINING.md](MAINTAINING.md#refreshing-the-agent-notes).
+When the agent notes are refreshed, re-read S4 to S8, S13, S14, S20 to S25 and S28 to S32, and
+update the dates here. See [MAINTAINING.md](MAINTAINING.md#refreshing-the-agent-notes).
 
 ## How current models respond to prompts
 
@@ -62,6 +63,19 @@ here. See [MAINTAINING.md](MAINTAINING.md#refreshing-the-agent-notes).
 | S23 | [CLI reference](https://code.claude.com/docs/en/cli-reference.md), Claude Code docs | Starting a session with an initial prompt, `--bg`, and the values `--permission-mode` accepts. |
 | S24 | [Permission modes](https://code.claude.com/docs/en/permission-modes.md), Claude Code docs | How auto mode is turned on, where it is available, and that a session started with `claude --bg` takes its mode from `--permission-mode` when given. |
 | S25 | [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web.md), Claude Code docs | Cloud sessions run independently of the session or terminal that started them, and no channel back to that session is described. |
+
+## Several sessions under a chairman (version 2.2)
+
+| # | Source | What was taken from it |
+|---|---|---|
+| S26 | A real run in December 2026, read from its transcripts: one session leading 13 others through the rebuild of an application in about four and a half hours. Five independent readers went through the lead's session, the worker sessions and the briefs; four more tried to refute what they found | Most rules in `references/chairman.md`. The transcripts are private; [BUILD-HISTORY.md](BUILD-HISTORY.md#version-22-the-chairman) has the figures and the findings that did not hold. |
+| S27 | The session tools as their definitions read on 26 December 2026 (`start_session`, `list_sessions`, `get_session`, `list_events`, `SendMessage`, `mark_chapter`), and the app's instructions to that session about sessions it starts | The desktop-app notes in `chairman.md`: starts are refused in a turn that another session's message or an automatic event began (seen in S26 too), and the app's own note comes only when no started session is still working. That a session's message wakes an idle chairman was shown in S33. |
+| S33 | A small real trial on 26 December 2026: one chairman and four sessions in the Claude desktop app, over Remote Control, building a throwaway text tool | That starts are accepted after a question card answered in the same turn; that a report by message wakes the idle chairman; that standby sessions and a spare take their briefs by message. Read from the chairman's own session; the figures are in [BUILD-HISTORY.md](BUILD-HISTORY.md#22-step-4-a-small-real-trial). |
+| S28 | [Agent teams](https://code.claude.com/docs/en/agent-teams.md), Claude Code docs | Teammates in a terminal: experimental and switched on by a setting, no worktree of their own, no teams inside teams, a start of three to five, not for sequential or same-file work. |
+| S29 | [Sub-agents](https://code.claude.com/docs/en/sub-agents.md) and [Run agents in parallel](https://code.claude.com/docs/en/agents.md), Claude Code docs | What separates sub-agents, teams and sessions; worktrees for sub-agents. |
+| S30 | [Worktrees](https://code.claude.com/docs/en/worktrees.md), Claude Code docs | One worktree per session keeps parallel edits apart. |
+| S31 | [Run Claude Code programmatically](https://code.claude.com/docs/en/headless.md), Claude Code docs | Resuming a session from a script. Read, not used: no terminal route is offered. |
+| S32 | [Manage costs](https://code.claude.com/docs/en/costs.md), Claude Code docs | Several full contexts multiply token use, so the price is named before the run. |
 
 ## Version 1.0
 

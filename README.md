@@ -1,15 +1,18 @@
 # Prompt Forge
 
-**Version 2.1** · a skill for Claude
+**Version 2.2** · a skill for Claude
 
-Prompt Forge turns a rough idea into a prompt that an autonomous AI agent can run well. You say
-what you want built, researched, designed or automated. It gives you a prompt to paste into Claude
-Code, Cursor, Codex or a Claude chat. The prompt is sized to the task, makes the agent prove its
-result, and uses sub-agents and loops only where they pay off. In the Claude desktop app's Code tab
-it can also start the prompt in a new session for you, and watch that session against the prompt's
-done-list.
+Prompt Forge turns a rough idea into a prompt that an autonomous AI agent can run well. You say what
+you want built, researched, designed or automated. It gives you a prompt to paste into Claude Code,
+Cursor, Codex or a Claude chat. The prompt is sized to the task, makes the agent prove its result,
+and uses sub-agents and loops only where they pay off. In the Claude desktop app's Code tab it can
+also run the prompt for you: in a new session, left to run or watched against the prompt's
+done-list, or, for a big job, in several sessions at once with your session leading them as
+chairman.
 
-The whole skill is one file: [`skill/prompt-forge/SKILL.md`](skill/prompt-forge/SKILL.md).
+The skill is [`skill/prompt-forge/SKILL.md`](skill/prompt-forge/SKILL.md), plus one reference file,
+[`references/chairman.md`](skill/prompt-forge/references/chairman.md), that it reads only when a job
+is split across several sessions.
 Everything else in this repository explains how to use it, why it is built the way it is, and how
 to change it safely.
 
@@ -42,7 +45,8 @@ to change it safely.
    - where the session can start another one, a one-line offer to run the prompt for you.
 4. Paste the prompt into your agent as the first message of a fresh session. Or, in the Claude
    desktop app's Code tab, take the offer: it starts the prompt in a new session and either leaves
-   it to run or watches it, reporting when the app says it stopped and whenever you ask.
+   it to run or watches it, reporting when the app says it stopped and whenever you ask. For a big
+   job that splits into parts, the offer is to run it as chairman of several sessions.
 
 ## What it does
 
@@ -58,6 +62,7 @@ to change it safely.
 | Prompt repair | Give it a prompt that misbehaved and it returns the smallest fix. | [Fixing a prompt](docs/USAGE.md#13-fixing-a-prompt-that-misbehaved) |
 | Prompt or result | If you ask for the thing itself, it asks once whether you want a prompt or the work done here. | [Prompt or result](docs/USAGE.md#3-prompt-or-result) |
 | Self-test | It reads its own draft as the receiving agent would, and for big prompts hands that read to a fresh sub-agent. | [How it works](#how-it-works) |
+| Several sessions, one chairman | A big job with three or more separate parts gets a session per part. Your session leads them: it briefs, answers, reviews and merges, and has every part checked by someone who didn't build it. | [Several sessions](docs/USAGE.md#several-sessions-under-a-chairman) |
 | Run it for you | In the Claude desktop app's Code tab it can start the prompt in a new session, left to run or watched. When it watches, it checks the session's work against the done-list and tells you what is shown, what is only claimed and what needs you. | [Running the prompt](docs/USAGE.md#14-running-the-prompt) |
 
 ## How it works
@@ -73,6 +78,7 @@ flowchart LR
     H --> W["5 Write<br/>write, cut, test, deliver"]
     W --> O(["Prompt, run notes,<br/>assumptions, left out"])
     O -. "if you take the offer" .-> N(["A new session,<br/>left to run or watched"])
+    O -. "a big job in parts" .-> C(["This session as chairman,<br/>one session per part"])
 ```
 
 One idea sits behind all five: **current agents do what the prompt says, all of it.** A prompt
@@ -116,11 +122,12 @@ each, including one request run through both version 1.0 and version 1.1.
 
 | Path | What is in it |
 |---|---|
-| [`skill/prompt-forge/SKILL.md`](skill/prompt-forge/SKILL.md) | The skill. This is the only file Claude needs. |
+| [`skill/prompt-forge/SKILL.md`](skill/prompt-forge/SKILL.md) | The skill |
+| [`skill/prompt-forge/references/chairman.md`](skill/prompt-forge/references/chairman.md) | How a chairman leads several sessions. Read only for those jobs. |
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Installing and updating in the Claude apps and in Claude Code |
 | [`docs/USAGE.md`](docs/USAGE.md) | Every feature and how to use it |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Why each rule exists, the alternatives that were rejected, the known limits |
-| [`docs/BUILD-HISTORY.md`](docs/BUILD-HISTORY.md) | How versions 1.1 and 2.1 were built, step by step, and what was and was not tested |
+| [`docs/BUILD-HISTORY.md`](docs/BUILD-HISTORY.md) | How versions 1.1, 2.1 and 2.2 were built, step by step, and what was and was not tested |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | How to change the skill, test it and release a version |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | The documentation the design relies on, with the date each page was checked |
 | [`examples/`](examples/README.md) | Four asks with the full prompts and the reasoning |
@@ -133,16 +140,22 @@ each, including one request run through both version 1.0 and version 1.1.
 
 ## Status and limits
 
-- Version 2.1 is dated 10 December 2026 and is published as the
-  [v2.1 release](https://github.com/sbina6/prompt-forge/releases/tag/v2.1), with its zip. It adds
-  the run step to version 1.1, released on 21 November 2026.
+- Version 2.2 is dated 26 December 2026. It adds the chairman to version 2.1, published on
+  10 December 2026 as the
+  [v2.1 release](https://github.com/sbina6/prompt-forge/releases/tag/v2.1).
+- Most of the chairman's rules come from a real run of one session leading 13 others. The new
+  wording was acted out by fresh agents and compared on paper by blind judges. On a job with several
+  big parts, one round was a near tie on quality; after corrections three judges leaned towards the
+  chairman (60 to 70% sure). All expected one session with parallel sub-agents to finish sooner. A
+  small real trial with four sessions ran from one question card to the end with nothing more to
+  type. It has not yet led a big job.
 - Version 1.1 was checked with the scripts in [`tests/`](tests) and with four dry runs written by
   following the skill by hand. Version 2.1's run step was also acted out by fresh agents, from the
   skill text alone, in five rounds of scenarios, with reviews for facts, fit and consistency
   between them. It has not yet been tried in a real watched run.
-- Neither version has had the independent evaluation described in docs/MAINTAINING.md, and no
+- No version has had the independent evaluation described in docs/MAINTAINING.md, and no
   forged prompt has yet been run end to end with its outcome recorded. The details are in
-  [docs/BUILD-HISTORY.md](docs/BUILD-HISTORY.md#version-21-the-run-step).
+  [docs/BUILD-HISTORY.md](docs/BUILD-HISTORY.md).
 - The notes about specific agents and commands were checked in November 2026, and the notes on the
   Claude desktop app in December 2026. Those products change quickly;
   [docs/MAINTAINING.md](docs/MAINTAINING.md#refreshing-the-agent-notes) says how to refresh them.
@@ -151,6 +164,7 @@ each, including one request run through both version 1.0 and version 1.1.
 
 | Version | Date | Summary |
 |---|---|---|
+| 2.2 | 26 December 2026 | A third way to run a prompt: several sessions, one per part, with your session as chairman, and an independent review of every part |
 | 2.1 | 10 December 2026 | Runs the prompt for you in the Claude desktop app's Code tab: a new session, left to run or watched against the done-list |
 | 1.1 | 21 November 2026 | Right-sizing, the scope ledger, loops, sub-agents, all task types, prompt repair, one self-contained file |
 | 1.0 | 2026 | The original: software build prompts with a fixed, heavy structure. Archived in [`archive/v1.0/`](archive/v1.0/README.md). |
