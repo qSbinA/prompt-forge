@@ -88,7 +88,7 @@ def check_example(path: Path) -> None:
         parts = {
             "split": "tracks" in how,
             "brief": "brief" in how and "can't see this conversation" in how,
-            "return": "returns only" in how,
+            "return": "each returns" in how and "unproven" in how,  # a fixed result, gaps included (D25)
             "run": "parallel" in how and "at most" in how,
             "merge": "merge" in how and "spot check" in how,
             "fallback": "if you can't spawn sub-agents" in how,

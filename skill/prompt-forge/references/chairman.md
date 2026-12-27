@@ -1,39 +1,37 @@
 # Chairman: one lead session, many sessions under it
 
 Read this when `SKILL.md` step 4 ("Sessions under a chairman") says the job fits, or the user asks
-for several sessions. It belongs to version 2.2. Most rules come from a real run in which one lead
-session directed 13 others; the reasons say what happened there.
+for several sessions. It belongs to version 2.2.2. Most rules come from a real run in which one lead
+session directed 13 others; the reasons say what happened.
 
 The chairman plans, briefs, answers, reviews, joins and merges. Each part is built by a session of
 its own, with a full, fresh context. Quality comes from the split of roles: no part is merged on
 its builder's word. Speed comes from parts running side by side, and is lost whenever finished work
 waits for the chairman. So protect the review first, then hunt the waiting. Expect better work, not
-a record time: one session with parallel sub-agents was judged likely to finish sooner, with fewer
-checks.
+a record time.
 
 ## 1. Split the job
 
 - **A part** is a session's worth of work: too big to be one milestone of a longer session, with
   files only it edits and a check it can run alone. Merge smaller pieces into a neighbour. Steps
   that build on each other stay in one part.
-- **How many.** As many as there are such parts, usually three to six, with at most five working at
+- **How many.** As many as there are such parts, usually three to six, at most five working at
   once (standby and short repairs don't count). Fewer when builds are heavy or the machine is small.
-  More sessions than parts only adds joins.
-- **Order by need, not by round.** A part waits only for what it can't start without; a value or
-  format that can be written down now is no reason to wait. It starts when that is merged, whatever
-  else is still running.
-- **The part others build on goes first, thin.** When several parts talk to one (a server, a shared
-  core), have it deliver a small working version with real state, reviewed and merged early, and
-  start the others on that. Its session reports twice: DONE for the core, then it goes on with the
-  rest while the core is reviewed. A stand-in made from the written interface proves little and has
-  no owner; use one only for hardware or services you don't have.
+- **Order by need, not by round.** A part that needs only a value or format from another starts
+  now, from the written interface. A part that calls another's code waits until that is merged,
+  whatever else is still running.
+- **The part others call goes first, thin.** When several call one big part (a server, a shared
+  core), have it deliver a small working version with real state, reviewed and merged early. Its
+  session reports twice: DONE for the core, then it goes on with the rest while the core is
+  reviewed. A stand-in for it proves little and has no owner; use one only for hardware or services
+  you don't have.
 - **Too few at once?** If fewer than three parts can work at the same time, go back to one session
   with an early review of the core, unless the user asked for several outright: splitting would add
   cost and no speed.
 - **Owned files cover the done-list.** Walk each part's "passes when" and name every file it has to
   touch, settings and registries included. Grant a small edit in a shared file now; permission sent
   later arrives after the part has worked around it. Give the start command, sample data and the
-  run through all parts an owner too.
+  run through all parts an owner too; that run starts once two parts are merged, not last.
 - **Walk whole uses across all parts**, including one stopped midway, one that fails halfway and
   one that is refused. Two parts can each meet their brief and still cancel each other out.
 - **Models.** Leave the model alone for parts that need judgment. A narrow part with a scripted
@@ -65,23 +63,24 @@ yourself: nobody would check it.
 
 Set up, all in this first turn:
 1. Look, a few minutes at most: read [files], and check which tools, access, devices and accounts
-   the whole job needs and doesn't have yet.
+   the job still needs.
 2. Ask me once, on one question card, for everything you need from me until the end: how many
    sessions, spares included; what gets installed; what you'll touch outside the project ([devices,
    accounts, paid services]); [decisions only I can make]; whether to merge into [main], push, and
    archive the sessions at the end. Do the installs I allowed at once, licence and computer
    prompts first, without ending this turn. As soon as no prompt is left, tell me I can leave.
 3. Make branch `[job]` with a worktree for yourself; in a new folder, `git init` and a first commit
-   come before that. Run the existing checks and note the count per suite, so a silently skipped
-   test shows later.
+   come before that. Run the existing checks and note the count per suite, so a skipped test
+   shows later.
 4. Keep your memory in `[folder]/` on that branch: PROMPT.md (this text), PLAN.md (parts,
    interfaces, decisions), RULES.md (what binds every session), BOARD.md (session, branch, state,
-   last result, next step) and briefs/. Update the board at every change; after a compaction or in
-   a fresh session, read it first.
+   last result, open points, next step) and briefs/. Update the board at every change; after a
+   compaction or in a fresh session, read it first.
 5. Write the interfaces where parts meet, shared file formats included, as real files, and walk
    [two whole uses] through them, one of them stopped halfway. Only you change them; when one
    changes, tell every part it touches.
-6. Write every brief and commit. Check that no command a brief names breaks the brief's own limits.
+6. Write every brief and commit. Check that no command a brief names breaks a limit, and give each
+   limit the parts share one owner.
 7. Still in this turn, open a session for every part, later ones too, and [2] spares for repairs
    and late work: you may not be able to open any later. At most [5] work at once. A part that must
    wait, and each spare, gets one line: "Reply READY here and end your turn; your brief comes as a
@@ -94,7 +93,7 @@ the board and go on; if it can't be undone, costs money or reaches outside the p
 undone and report it at the end.
 
 Each time you wake, for any reason: look at the state of every session first, then act on each one
-that has finished or asked. Don't wait for the others, and never sit waiting for a build.
+that has finished or asked. Don't wait for the others or for a build.
 
 When a part reports, that is a claim:
 1. Only now, not when its branch looks ready, check its commits, its uncommitted files and the list
@@ -106,11 +105,11 @@ When a part reports, that is a claim:
    couldn't see: the other parts and shared rules.
 3. Send back what holds, each to be fixed with a test that fails first. Rerun those cases and read
    the fix; review again only what changed a lot.
-4. Merge, run all checks on the merged result, whatever the branch showed alone, and compare the
-   counts. If one turns red, run it alone to find which side is at fault; that side's owner fixes
-   it. Parts it doesn't affect go on.
+4. Merge, run all checks on the merged result and compare the counts. If one turns red, run it
+   alone to find which side is at fault; that side's owner fixes it.
 5. Once both sides of an interface are merged, have one of the two sessions run the real pair
-   together, awkward orders included, and list what doesn't fit.
+   together, awkward orders included, and list what doesn't fit. Where a fault there is costly, a
+   fresh sub-agent reads both sides too.
 6. Send every part whose needs are now met its brief, starting with "merge `[job]` into your branch
    first". Update the board. Tell me in at most five plain lines: what works, what is next.
 
@@ -120,8 +119,8 @@ Then one fresh sub-agent that built nothing runs "Done when" in a clean checkout
 gaps. Take `[folder]/` out of the branch in a last commit, run the checks once more, and merge,
 push and archive only as my answer said. Do any one-time step the result needs, such as an import,
 in the copy I'll open. Report in plain words, first anything I asked for that doesn't work yet: how
-to open the result, what works, what you decided, what is undone and what it would take. State
-these as facts, not as requests.
+to open the result, what works, what you decided, what is undone or open and what it would take.
+If you name a merge for me to do, say everything it brings. State these as facts, not requests.
 
 If you can't open separate sessions, build the parts with sub-agents in separate worktrees, at most
 four at once, under the same rules; without sub-agents, one part after another.
@@ -205,7 +204,8 @@ the one card, early, and all sessions open in the same turn:
   to the AI. In plain words and short: how many sessions and what for, what gets installed, where
   and with whose licence, what is touched outside the project, what happens to the result. What is
   private, paid or hard to undo is a choice of its own, never a clause inside the go-ahead. Say
-  that the computer has to stay awake and that the run uses several times one session's usage.
+  that the computer has to stay awake and online, and that the run uses several times one
+  session's usage.
 - A no is an answer: build without that item, or with sub-agents if the no is to the sessions. Write
   in PLAN.md which "Done when" items it changes, and tell the final reviewer.
 - A secret is typed by the user where it belongs (an env file you name on the card), not in chat.
@@ -227,8 +227,8 @@ While it runs:
 - **Write messages that stay true if read twenty minutes late:** a decision or a rule, not a
   snapshot of its files.
 - **A rule or decision that changed** is written to the shared files and committed first, then sent
-  to every part it touches, waiting briefs included. Stop a session in mid-turn only when the old
-  rule is destroying work.
+  to every part it touches, waiting briefs included. Stop a session in mid-turn only when it is
+  destroying work or about to break one of the user's limits.
 - **A decision the card missed** doesn't stop the run. Take the careful choice, build so that it can
   be changed, and list it in the final report.
 

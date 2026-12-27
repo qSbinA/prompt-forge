@@ -1,6 +1,6 @@
 # Prompt Forge
 
-**Version 2.2** · a skill for Claude
+**Version 2.2.2** · a skill for Claude
 
 Prompt Forge turns a rough idea into a prompt that an autonomous AI agent can run well. You say what
 you want built, researched, designed or automated. It gives you a prompt to paste into Claude Code,
@@ -127,7 +127,7 @@ each, including one request run through both version 1.0 and version 1.1.
 | [`docs/INSTALL.md`](docs/INSTALL.md) | Installing and updating in the Claude apps and in Claude Code |
 | [`docs/USAGE.md`](docs/USAGE.md) | Every feature and how to use it |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Why each rule exists, the alternatives that were rejected, the known limits |
-| [`docs/BUILD-HISTORY.md`](docs/BUILD-HISTORY.md) | How versions 1.1, 2.1 and 2.2 were built, step by step, and what was and was not tested |
+| [`docs/BUILD-HISTORY.md`](docs/BUILD-HISTORY.md) | How versions 1.1, 2.1, 2.2 and 2.2.2 were built, step by step, and what was and was not tested |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | How to change the skill, test it and release a version |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | The documentation the design relies on, with the date each page was checked |
 | [`examples/`](examples/README.md) | Four asks with the full prompts and the reasoning |
@@ -140,6 +140,12 @@ each, including one request run through both version 1.0 and version 1.1.
 
 ## Status and limits
 
+- Version 2.2.2 is dated 27 December 2026. Its rules come from six real runs, read from their
+  transcripts, and from a blind comparison of prompts on six asks. There its prompts won three, tied
+  three and lost none against 2.2. On a hard limit shared by helpers they were meant to win and only
+  tied, three times. The three wins come from the first draft: rules on shared logins, the first
+  done item and the trial changed afterwards, and the last wording on shared limits has not been
+  judged. The judges read the prompts; nobody has run one yet.
 - Version 2.2 is dated 26 December 2026. It adds the chairman to version 2.1, published on
   10 December 2026 as the
   [v2.1 release](https://github.com/sbina6/prompt-forge/releases/tag/v2.1).
@@ -153,8 +159,8 @@ each, including one request run through both version 1.0 and version 1.1.
   following the skill by hand. Version 2.1's run step was also acted out by fresh agents, from the
   skill text alone, in five rounds of scenarios, with reviews for facts, fit and consistency
   between them. It has not yet been tried in a real watched run.
-- No version has had the independent evaluation described in docs/MAINTAINING.md, and no
-  forged prompt has yet been run end to end with its outcome recorded. The details are in
+- No version has had the full evaluation described in docs/MAINTAINING.md, and no prompt from 2.2.2
+  has yet been run end to end. The details are in
   [docs/BUILD-HISTORY.md](docs/BUILD-HISTORY.md).
 - The notes about specific agents and commands were checked in November 2026, and the notes on the
   Claude desktop app in December 2026. Those products change quickly;
@@ -164,6 +170,7 @@ each, including one request run through both version 1.0 and version 1.1.
 
 | Version | Date | Summary |
 |---|---|---|
+| 2.2.2 | 27 December 2026 | Less waiting, limits that hold for every helper, and nothing open lost before the report: rules from six real runs |
 | 2.2 | 26 December 2026 | A third way to run a prompt: several sessions, one per part, with your session as chairman, and an independent review of every part |
 | 2.1 | 10 December 2026 | Runs the prompt for you in the Claude desktop app's Code tab: a new session, left to run or watched against the done-list |
 | 1.1 | 21 November 2026 | Right-sizing, the scope ledger, loops, sub-agents, all task types, prompt repair, one self-contained file |

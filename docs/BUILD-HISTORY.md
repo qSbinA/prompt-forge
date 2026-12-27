@@ -4,8 +4,9 @@ This is the account of the work on each version, in the order it happened: what 
 was examined, what was read, how the draft changed, how it was checked, and what was not done. The
 reasons behind the design are in [DESIGN.md](DESIGN.md). This file is the record of the process, so
 that the next person or the next Claude session can repeat it, improve on it, or see where it was
-weak. Version 1.1 comes first, then [version 2.1](#version-21-the-run-step) and
-[version 2.2](#version-22-the-chairman).
+weak. Version 1.1 comes first, then [version 2.1](#version-21-the-run-step),
+[version 2.2](#version-22-the-chairman) and
+[version 2.2.2](#version-222-learning-from-real-runs).
 
 ## How version 1.1 was made
 
@@ -31,6 +32,7 @@ weak. Version 1.1 comes first, then [version 2.1](#version-21-the-run-step) and
 - [What to do differently next time](#what-to-do-differently-next-time)
 - [Version 2.1: the run step](#version-21-the-run-step)
 - [Version 2.2: the chairman](#version-22-the-chairman)
+- [Version 2.2.2: learning from real runs](#version-222-learning-from-real-runs)
 
 ---
 
@@ -243,19 +245,20 @@ describes how to do them.
 
 The owner had just used the skill, in the desktop app, to forge a Large prompt. They then asked, in
 a separate message, for the prompt to be started in a new session and for the forging session to
-check on it and report progress. The skill had no step for that, and the forging session
-improvised (the case is in [D21](DESIGN.md#d21-running-the-prompt-from-here-left-to-run-or-watched)).
-The owner then asked for the behaviour to be built into the skill: it should be able to ask whether
-to run the prompt as a new session, or as a new session that it checks on and reports progress
-from. They also asked for everything to be documented here and for the number 2.1.
+check on it and report progress. The skill had no step for that, and the forging session improvised
+(the case is in [D21](DESIGN.md#d21-running-the-prompt-from-here-left-to-run-or-watched)). The owner
+then asked for the behaviour to be built into the skill: it should be able to ask whether to run the
+prompt as a new session, or as a new session that it checks on and reports progress from. They also
+asked for everything to be documented here and for the number 2.1.
 
 ### 2.1: step 1, scouting
 
-The repository was cloned and read in the order [MAINTAINING.md](MAINTAINING.md#notes-for-claude-sessions)
-asks: `CLAUDE.md`, `DESIGN.md`, `SKILL.md` in full, the usage guide and the checks. The baseline was
-438 lines and about 4,496 estimated tokens before "Agent notes", so the method had about 500
-tokens of room. One problem turned up at once: the check for leftover "v2" labels from the 1.1
-build matched "version 2.1" as well. Its pattern was narrowed to bare "v2" and "version 2".
+The repository was cloned and read in the order
+[MAINTAINING.md](MAINTAINING.md#notes-for-claude-sessions) asks: `CLAUDE.md`, `DESIGN.md`,
+`SKILL.md` in full, the usage guide and the checks. The baseline was 438 lines and about 4,496
+estimated tokens before "Agent notes", so the method had about 500 tokens of room. One problem
+turned up at once: the check for leftover "v2" labels from the 1.1 build matched "version 2.1" as
+well. Its pattern was narrowed to bare "v2" and "version 2".
 
 ### 2.1: step 2, a judged design panel
 
@@ -645,3 +648,152 @@ does not work. Those were added and not rehearsed again.
   lead. A near miss among the test asks showed it.
 - **Ask the forging agent what was unclear.** Its list in round 3 found more than the judges did.
 - **Have findings refuted before they become rules.** Ten of 49 did not hold.
+
+## Version 2.2.2: learning from real runs
+
+| | |
+|---|---|
+| Date | 27 December 2026 |
+| Built by | Claude, in a Claude Code session in the Claude desktop app's Code tab, for the owner, running its own sub-agents through workflows |
+| Starting point | Version 2.2 from this repository |
+| Result | Version 2.2.2: changed rules in both files, a check per new rule, and this documentation. No longer than 2.2 |
+
+### 2.2.2: the request
+
+The owner asked for an analysis of how the skill really performs, from six real runs, and for a
+rebuild where the evidence supports it: better results with less waiting, everything that works
+kept, and no longer than before. They gave four observations from one run as leads to check, and set
+the test: a blind comparison with 2.2 on six new asks, which 2.2.2 may not lose, and must win on the
+last two.
+
+### 2.2.2: step 1, reading six runs
+
+One reader per run read the first prompt, the turning points and the final report. A second agent
+tried to refute every finding that would have changed the skill. Of 43 findings, 9 held, 26 were
+weakened (true, but smaller or differently caused) and 8 fell. A finding could change the skill if
+it was seen in at least two runs, or in one with a serious cost.
+
+The runs lasted from about half an hour to over seven hours. Four were led by one session with
+sub-agents, two by a chairman. Which version had made a prompt could be shown for one run only. For
+the others it rests on the owner's word, or on date and shape.
+
+What held up: in all six runs the size and the choice between one session and several were right, or
+at least defensible. A fresh reviewer found serious faults in work whose own checks were green every
+time one was used. The runs with a prompt from 2.x needed no step from the user after the start.
+
+What cost time or trust is in decisions [D23](DESIGN.md#d23-waiting-is-designed-out) to
+[D26](DESIGN.md#d26-the-joints-come-early).
+
+Of the owner's four leads, two held (uneven tracks, a lead whose context was nearly full), one was
+half right (a limit had been loosened by the lead, not miscounted across helpers), and one could not
+be shown for that run but was seen in another (a skipped fresh read). The full context did no
+visible harm, so no rule came of it.
+
+### 2.2.2: step 2, writing it
+
+All edits were made by one session, since they share one file. The first draft was about 200 words
+too long. Two passes of cuts brought it under 2.2 again; the changelog lists what went.
+
+Each new rule got a check that looks for its wording. A script then took every phrase out of a copy,
+one at a time, and the matching check failed each time (48 of 48). A second script started from the
+difference to 2.2 and took out every added clause: 70 of 74 were noticed. The other four are
+rewordings of old text.
+
+### 2.2.2: step 3, the blind comparison
+
+The rubric and three asks of each kind were written before any prompt was forged. For each ask, one
+fresh agent forged with 2.2 and one with 2.2.2. Three judges scored both answers on eight criteria,
+without knowing which was which and with the order changed between judges. A judge's vote needed a
+lead of at least 3 of 72 points, and two of three votes decided.
+
+| Ask | Round | 2.2, mean of 72 | 2.2.2, mean of 72 | Votes for 2.2 / 2.2.2 / tie | Result | Prompt words, 2.2 and 2.2.2 |
+|---|---|---|---|---|---|---|
+| Micro: a small script | 1 | 65.7 | 67.8 | 0 / 1 / 2 | tie | 150, 149 |
+| Small: a printable planner | 1 | 64.3 | 64.7 | 0 / 0 / 3 | tie | 369, 360 |
+| Research: a comparison for a trip | 1 | 49.8 | 60.5 | 0 / 3 / 0 | 2.2.2 | 826, 798 |
+| Medium: a booking app | 1 | 55.8 | 61.0 | 0 / 3 / 0 | 2.2.2 | 836, 799 |
+| Large: a migration with uneven parts | 1 | 57.5 | 62.3 | 0 / 2 / 1 | 2.2.2 | 1,555, 1,600 |
+| A hard limit shared by helpers | 1 | 56.2 | 54.7 | 1 / 0 / 2 | tie | 1,129, 1,206 |
+| The same kind, new ask | 2 | 58.8 | 59.8 | 0 / 0 / 3 | tie | 988, 832 |
+| The same kind, new ask | 3 | 58.8 | 59.2 | 0 / 0 / 3 | tie | 1,305, 1,168 |
+
+Over the six asks of round 1 the mean was 58.2 for 2.2 and 61.8 for 2.2.2, about 5% of the scale.
+**The target was not fully met:** 2.2.2 lost no ask and won the large one, but it was meant to win
+the shared limit too, and tied in each of the three rounds that were allowed.
+
+Each tie on the shared limit had a cause in the skill's text, and each was corrected:
+
+| Round | What held 2.2.2 back | Correction |
+|---|---|---|
+| 1 | "Keep whatever shares one login or device together" put the slow half of the job on one helper, while the others finished in minutes. 2.2's prompt split it | One owner signs in and makes changes, several may read, after a trial with two |
+| 2 | The limit rested on a price nobody had compared with the provider's own count, and the done-list proved the counts, not the result | A small trial compares the two while the user is there; the first done item proves the main result |
+| 3 | The trial became a stop sign: the whole job waited for the user's answer, free work too | If the counts agree, the run goes on; if not, or if the count can't be seen, only spending waits for the user |
+
+After each correction used asks were forged again, to see whether the wording did what it should:
+five times after round 1, nine after round 2, eight and then five after round 3. The first wording
+of the third correction didn't say what happens when nobody answers. Several forging agents pointed
+that out, so it was rewritten once more. With the final wording four of five prompts go on alone
+when the counts agree. The fifth still waits for the user's yes, because only the user can judge how
+a name sounds. The third correction came after the last round, so no judge has seen it.
+
+### 2.2.2: step 4, the final review
+
+One fresh agent compared the finished work with the owner's list and nothing else. It recomputed
+every score from the judges' files and found them right. It confirmed the missed target and found
+nine smaller gaps, all corrected:
+
+- the Codex note still asked for "wait for all", against the new rule;
+- the larger example no longer told the reviewer to run the checks;
+- parts of new rules had no check, because the first script only tried phrases the checks already
+  knew. That is why there is a second one;
+- the usage guide and two examples still described older behaviour;
+- the changelog and README didn't say that three rules changed after the wins;
+- the owner's private notes had gaps in the findings and in the table of changes.
+
+These corrections change a few words in the skill. They were checked by the scripts, not by judges.
+
+### 2.2.2: the numbers
+
+| | Version 2.2 | Version 2.2.2 |
+|---|---|---|
+| `SKILL.md` words | 5,420 | 5,420 |
+| `SKILL.md` lines | 499 | 497 |
+| Estimated tokens before "Agent notes" | about 4,999 | about 4,989 |
+| `references/chairman.md` words | 3,373 | 3,373 |
+| Words in the chairman prompt block | 929 | 946 |
+
+| Workflow | Sub-agents | Tokens | Time |
+|---|---|---|---|
+| Reading the runs, first four | 8 | about 2.17 million | about 10 minutes |
+| Reading the runs, last two | 4 | about 1.32 million | about 9 minutes |
+| Comparison, round 1 | 30 | about 3.00 million | about 5 minutes |
+| Wording test after round 1 | 5 | about 0.63 million | about 5 minutes |
+| Comparison, round 2 | 5 | about 0.52 million | about 5 minutes |
+| Wording test after round 2 | 9 | about 1.14 million | about 5 minutes |
+| Comparison, round 3 | 5 | about 0.52 million | about 5 minutes |
+| Wording tests after round 3, two | 8 and 5 | about 1.71 million | about 7 and 4 minutes |
+| Final review | 1 | about 0.29 million | about 7 minutes |
+
+### 2.2.2: what was not done
+
+- **No prompt from 2.2.2 has been run.** The comparison shows better prompts on paper, not better or
+  faster builds.
+- **One forge per ask and version.** Another run of the same ask may come out differently.
+- **The judges are the same kind of model as the forgers**, so they may share blind spots.
+- **The final text was not judged as a whole.** The other five kinds were forged once, with the
+  first draft. The rules on shared logins, the first done item and the trial changed after that, and
+  the owner's plan was to rerun only the kind that failed.
+- **The chairman's new rules were not in the comparison.** None of the six asks was a case for
+  several sessions. They rest on the runs alone.
+- Version 2.2's small real trial did not include the reviews of each part, and they have still not
+  been tried on their own.
+- No terminal route and no trigger test, as before.
+
+### 2.2.2: what to do differently next time
+
+- **Test a rule against its opposite.** The rule about shared logins came from one run and a careful
+  second reader, and still did harm on another job.
+- **Have findings refuted before they become rules**, as in 2.2. Of 43, eight fell and 26 shrank
+  once a second reader checked them.
+- **Record the version in the prompt's answer or its session name.** It took longer to find out
+  which version had made a prompt than to judge the prompt.

@@ -40,7 +40,7 @@ every case anyone thinks of. Version 1.0 grew that way.
 | The version number | `VERSION`, twice in `SKILL.md`, once in `references/chairman.md` | See [Version numbers](#version-numbers) |
 | How to use each feature | `docs/USAGE.md` | Has to match the skill; the skill wins any disagreement |
 | Why each rule exists | `docs/DESIGN.md` | Add a decision when behaviour changes |
-| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1 and 2.2 builds; add a section for each later build |
+| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1, 2.2 and 2.2.2 builds; add a section for each later build |
 | Sources and the date they were read | `docs/SOURCES.md` | Update when the agent notes are refreshed |
 | Worked examples | `examples/` | Each declares its size, loop, delegation and review in its first line |
 | Checks | `tests/` | Standard library only; PyYAML is used if it is installed |
@@ -91,9 +91,10 @@ different decision from the one you started with, so go back to step 2.
 | Behaviour changes inside the same method | A new loop kind; different ceilings; a new rule in a step | 2.1 → 2.2 |
 | A change of method | The five steps are replaced | → 3.0 |
 
-Version 2.1 is an exception the owner chose. By this table, adding the run step would have been
-1.2; the owner numbered it 2.1, and there is no 2.0. See [DESIGN.md](DESIGN.md#d20-the-version-number).
-Later changes follow the table again, starting from 2.1; 2.2 did.
+Version 2.1 is an exception the owner chose. By this table, adding the run step would have been 1.2;
+the owner numbered it 2.1, and there is no 2.0. See [DESIGN.md](DESIGN.md#d20-the-version-number).
+2.2 followed the table. 2.2.2 is a second exception: it adds rules inside the same method, which the
+table calls 2.3, and the owner numbered it 2.2.2. Later changes follow the table again.
 
 The number appears in these places. The first five are enforced by a check.
 
@@ -157,8 +158,10 @@ Version 1.1 was checked by its author and by scripts. Version 2.1's run step was
 fresh agents in five rounds of scenarios and reviewed for facts, fit and consistency; see
 [BUILD-HISTORY.md](BUILD-HISTORY.md#version-21-the-run-step). Version 2.2's chairman was acted out
 the same way, compared on paper by blind judges and tried once with four real sessions on a tiny
-job. The evaluation below has not been done for any
-version, and with a chaired run of a big job it is the most valuable next piece of work.
+job. Version 2.2.2 came from six real runs, and its prompts were compared with 2.2's by blind judges
+on six new asks; see [BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs). The
+full evaluation below has not been done for any version, and with a real run of a 2.2.2 prompt it is
+the most valuable next piece of work.
 
 ### An independent evaluation
 
@@ -228,10 +231,12 @@ result. Evidence that is not written down is lost by the next build.
 | `name` equals the folder name, `prompt-forge` | Upload requirement | `check_skill.py` |
 | Exactly one `SKILL.md` inside `skill/prompt-forge/` | Upload requirement | `check_skill.py` |
 | Under 500 lines | Skills get harder to follow past that | `check_skill.py` |
-| The method ends before about 5,000 tokens | Claude Code keeps roughly that much of a skill after compacting a long session. In 2.2 the method is at about 4,999, so it is full: make room by cutting before adding | `check_skill.py` (an estimate) |
+| The method ends before about 5,000 tokens | Claude Code keeps roughly that much of a skill after compacting a long session. In 2.2.2 the method is at about 4,990, so it is full: make room by cutting before adding | `check_skill.py` (an estimate) |
+| `SKILL.md` has no more words than 2.2 (5,420) | Lines and tokens alone let the text get denser unseen | `check_skill.py` |
+| A limit that has to move is named in the changelog and in the report to the owner, with the reason | A limit raised quietly in the check is no limit | Review |
 | No session-tool names before "Agent notes", or before the tools section of `chairman.md` | The method is written in terms of capabilities (DESIGN.md D08); the desktop app's session tools change and are dated in Agent notes | `check_skill.py` |
 | `SKILL.md` works when `references/chairman.md` is missing | The chat review card can replace `SKILL.md` only | Review |
-| `chairman.md` is loaded only for several sessions, and stays under 250 lines | A second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
+| `chairman.md` is loaded only for several sessions, and stays under 280 lines | A second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
 | No shouted mandates in the skill | The skill asks for calm prompts and should model them | `check_skill.py` |
 | `archive/` is not edited | It is the record of what version 1.0 was | Review |
 | No secrets, tokens or personal details anywhere in the repository | The repository is shared | Review |

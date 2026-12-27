@@ -37,7 +37,8 @@ The full procedure is in `docs/MAINTAINING.md`.
 - At the top of `SKILL.md`, use only `name`, `description`, `license`, `compatibility`, `metadata`
   and `allowed-tools`. The description is at most 1,024 characters and has no angle brackets.
 - Keep `SKILL.md` under 500 lines, with the method (everything before "Agent notes") inside roughly
-  5,000 tokens. Both are full since 2.2 (499 lines, about 4,999 tokens), so cut before you add.
+  5,000 tokens, and no more words than 2.2 had (5,420). All three are full, so cut before you add.
+  If a limit has to move, say so in the changelog and in your report.
 - Name the desktop app's session tools (`start_session`, `SendMessage` and the rest) only in "Agent
   notes" and in the tools section of `chairman.md`, with the month they were checked. The method
   speaks of capabilities, and a check rejects those names before "Agent notes".
