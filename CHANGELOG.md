@@ -4,6 +4,72 @@ Every notable change to Prompt Forge. The rules for version numbers are in
 [docs/MAINTAINING.md](docs/MAINTAINING.md#version-numbers), and the reasons behind the changes are
 in [docs/DESIGN.md](docs/DESIGN.md).
 
+## [2.2.2] - 2026-12-27
+
+Better runs with less waiting. Six real runs were read from their transcripts to see where prompts
+from this skill help and where they fail, and the rules were changed where the evidence was strong
+enough. The skill is no longer than 2.2.
+
+### Changed
+
+- **Slow checks.** A check longer than about ten minutes starts from a clean state, reports its
+  first failure at once, and runs beside any it shares nothing with.
+- **The review comes earlier:** after the quick checks and before the slow ones, so those run once,
+  on reviewed work. Whatever its fixes touch is rerun.
+- **Even tracks.** Sub-agents get about equal work, and a track with far more to do is split. Behind
+  a shared login or device one owner signs in and makes changes, and several may read, after a trial
+  with two.
+- **Helpers are checked and merged as they report.** The lead no longer waits for all of them.
+- **Limits hold for everybody.** The brief carries your limits word for word. A limit on the whole
+  job is one number with one owner, or is divided. A small trial compares it with the provider's own
+  count while you are still there. If they agree, the run goes on; if not, or if the count can't be
+  seen, only spending waits for you. A check that spends it runs once and saves its answer for later
+  checks. The forge tests that no command in the prompt breaks a limit.
+- **Nothing open gets lost.** Warnings and open points go into the state note when they come up, and
+  the final report lists them, with failed rounds and checks that covered only a part.
+- **The done-list proves the result, not only the counts.** Its first item shows that the main
+  result is right, the way you will use it. Every requirement has a check, or a line saying it stays
+  unproven. Something that goes live is used once on the live system.
+- **Requirements are checked against what exists** before the prompt is written.
+- **The answer shows its own steps:** a counted word total, and for a Large prompt whether a fresh
+  agent read it.
+- **Several sessions:** the run through all parts starts once two are merged. A costly joint gets a
+  fresh reader. A part that needs only a format starts at once, and one that calls another's code
+  waits. A session about to break one of your limits may be stopped. Advice to merge says everything
+  the merge brings. The card says the computer has to stay online too.
+
+### Added
+
+- A repair-table row for prompts that led to long waits or kept needing the user.
+- A check for each new rule that fails when the rule is taken out, and one that `SKILL.md` has no
+  more words than 2.2.
+- Decisions D23 to D26, source S34, and a section in the build history.
+
+### Removed
+
+No feature was removed. To make room, these reasons and repeats went; the rules they belonged to
+stay:
+
+- in Route, the note that optional commands can be offered (still in Agent notes), and in Scope the
+  warning not to start building while describing;
+- why each part of a loop matters, why `/goal` needs shown output, and why the watcher doesn't poll;
+- the warning that chasing every review remark over-engineers a build (the reviewer is still told to
+  report only gaps that break a requirement);
+- "wait for all" in the delegation block, replaced by the rule above;
+- in the chairman guide, the line that one session with sub-agents would likely finish sooner. It
+  rested on paper estimates, and one of the runs points the other way.
+
+### Known limits
+
+- A blind comparison judged prompts, not finished builds. 2.2.2 won three of six asks (research, an
+  app, a large job with uneven parts), tied three and lost none. One target was missed: on a hard
+  limit shared by helpers it was meant to win, and it tied in all three rounds. The three wins come
+  from the first draft: rules on shared logins, the first done item and the trial changed
+  afterwards, and the last wording on shared limits has not been judged.
+- Each version forged each ask once, so chance plays a part.
+- No job has been run with a prompt from 2.2.2 yet.
+- By the table in `docs/MAINTAINING.md` these changes would be version 2.3. The owner chose 2.2.2.
+
 ## [2.2] - 2026-12-26
 
 Prompt Forge can now run a big job in several sessions at once, with the session you are in as

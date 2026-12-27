@@ -116,6 +116,54 @@ def main() -> int:
         missing = [k for k in keys if k not in body]
         report(label, not missing, f"missing {missing}" if missing else "")
 
+    # Rules added in 2.2.2, each from a fault seen in a real run or in the blind comparison
+    # (DESIGN.md D23 to D26).
+    flat_body = " ".join(body.split())
+    new_rules = {
+        "slow checks start clean, report early and overlap": [
+            "A check longer than about ten minutes starts from a clean state",
+            "reports its first failure at once", "runs beside any it shares nothing with"],
+        "the review comes before the slow checks": [
+            "after the quick checks pass and before the slow ones", "so those run once, on reviewed work",
+            "then rerun what its fixes touch", "the slow end-to-end run last",
+            "Once everything is merged and the quick checks pass, have one fresh sub-agent run them and review"],
+        "limits reach the helpers whole": [
+            "the user's limits word for word", "A limit on the whole job (sign-ins, calls, money) is one number with one owner, or divided",
+            "A small trial, while the user is there, compares it with the provider's own count",
+            "if they agree, go on", "if not, or it can't be seen, only spending waits for the user",
+            "A check that spends it runs once and saves its answer for later checks",
+            "no command in the brief breaks it",
+            "Does any check or command break a stated limit?"],
+        "warnings and open points are written down and closed": [
+            "A warning or open point goes into the note the moment it comes up",
+            "closed or reported at the end", "with what is unproven, not a transcript",
+            "warnings and open points go in as they come up", "its check output and what is unproven",
+            "each returns its table and what is unproven"],
+        "tracks are about equal in work": [
+            "named tracks about equal in work", "Split a track that has far more to do than the rest",
+            "one owner signs in and makes changes, several may read, after a trial with two"],
+        "helpers are merged as they report": [
+            "The lead checks and merges each as it reports", "Merge each as it reports"],
+        "the main result itself is proven": [
+            "The first proves the main result right, the way the user will use it"],
+        "every requirement has a check": [
+            "give every entry a check or a line saying it stays unproven", "once on the live system if it goes live"],
+        "requirements act on something that exists": [
+            "check that what each requirement acts on exists today; if it doesn't, ask"],
+        "the report shows failed rounds and part-checks": ["failed rounds and part-checks included", "is still open"],
+        "word count and fresh read are shown": [
+            "Count the words, with a tool if you have one", "for Large whether a fresh agent read it"],
+        "the fix table covers waiting": [
+            "| Long waits, or it kept needing me | uneven tracks, slow checks in a row, asks spread over the run |",
+            "| even the tracks, overlap the checks, ask once at the start |"],
+        "a small core means one session": ["for one small core (a milestone, not a session's work)"],
+    }
+    for label, keys in new_rules.items():
+        missing = [k for k in keys if k not in flat_body]
+        report(label, not missing, f"missing {missing}" if missing else "")
+    # The old rule and the new one can't both stand.
+    report("nothing tells the lead to wait for all helpers", "wait for all" not in flat_body.lower())
+
     # The method is written in terms of capabilities (DESIGN.md D08). Session tools are named only
     # in "Agent notes", which carries the date it was checked.
     method = text[:core_end] if core_end > 0 else text
@@ -154,10 +202,25 @@ def main() -> int:
         amissing = [k for k in ask_once if k not in flat]
         report("the chairman asks once and opens every session in that turn", not amissing,
                f"missing {amissing}" if amissing else "")
+        chair_rules = {
+            "the run through all parts starts early": ["that run starts once two parts are merged, not last"],
+            "costly joints get a fresh reader": ["Where a fault there is costly, a fresh sub-agent reads both sides too"],
+            "shared limits have one owner": ["give each limit the parts share one owner"],
+            "the board holds open points": ["last result, open points, next step", "what is undone or open"],
+            "merge advice names what it brings": ["If you name a merge for me to do, say everything it brings"],
+            "a session can be stopped before it breaks a limit": ["about to break one of the user's limits"],
+            "the card says to stay online": ["stay awake and online"],
+            "format or call decides who waits": [
+                "needs only a value or format from another starts now, from the written interface", "A part that calls another's code waits"],
+        }
+        for label, keys in chair_rules.items():
+            cr_missing = [k for k in keys if k not in flat]
+            report(f"chairman: {label}", not cr_missing, f"missing {cr_missing}" if cr_missing else "")
         cnamed = [t for t in tools if t in chair.split("## 5. Tools, by place")[0]]
         report("no session-tool names before its tools section", not cnamed, str(cnamed) if cnamed else "")
 
-    info(f"SKILL.md: {lines} lines, {sm.words(text)} words")
+    # No denser than 2.2: lines and tokens alone would not show it.
+    report("SKILL.md has at most 5,420 words", sm.words(text) <= 5420, f"{lines} lines, {sm.words(text)} words")
     print("\nRESULT:", "ALL PASS" if ok else "SOME FAILED")
     return 0 if ok else 1
 

@@ -2,8 +2,9 @@
 
 The pages the design relies on. S1 to S18 were read for version 1.1 on 21 November 2026; S7 and S8
 were read again, and S19 to S25 added, for version 2.1 on 10 December 2026; S26 to S32 were added,
-and S21 and S22 read again, for version 2.2 on 26 December 2026. Each entry says in a sentence or
-two what was taken from it; the pages themselves are the authority, and they change.
+and S21 and S22 read again, for version 2.2 on 26 December 2026. S34 was added for version 2.2.2 on
+27 December 2026; no web page was read for it. Each entry says in a sentence or two what was taken
+from it; the pages themselves are the authority, and they change.
 [DESIGN.md](DESIGN.md) refers to these entries by number.
 
 When the agent notes are refreshed, re-read S4 to S8, S13, S14, S20 to S25 and S28 to S32, and
@@ -76,6 +77,12 @@ update the dates here. See [MAINTAINING.md](MAINTAINING.md#refreshing-the-agent-
 | S30 | [Worktrees](https://code.claude.com/docs/en/worktrees.md), Claude Code docs | One worktree per session keeps parallel edits apart. |
 | S31 | [Run Claude Code programmatically](https://code.claude.com/docs/en/headless.md), Claude Code docs | Resuming a session from a script. Read, not used: no terminal route is offered. |
 | S32 | [Manage costs](https://code.claude.com/docs/en/costs.md), Claude Code docs | Several full contexts multiply token use, so the price is named before the run. |
+
+## Six real runs (version 2.2.2)
+
+| # | Source | What was taken from it |
+|---|---|---|
+| S34 | Six real runs from December 2026, read from their transcripts on 27 December 2026: four led by one session with sub-agents, two by a chairman, from about half an hour to over seven hours. Some prompts came from 2.2 or an earlier version, one run had none. One reader per run, then a second one who tried to refute each finding | Decisions [D23](DESIGN.md#d23-waiting-is-designed-out) to [D26](DESIGN.md#d26-the-joints-come-early). The transcripts are private; [BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs) has the figures and what did not hold. |
 
 ## Version 1.0
 

@@ -36,7 +36,7 @@ Row format: name · category · address · what they stock (brands or lines) · 
 - You opened the source page for at least 15 rows spread across categories and the details matched. List the ones that didn't, and fix them.
 
 ## How to work
-Split the twelve categories into four tracks of three and run them as parallel sub-agents, at most four at once. Give each one the area, the dates, its three categories and the row format; they can't see this conversation, so put everything in the brief. Each returns only its tables. If you can't spawn sub-agents, work through the tracks yourself in order.
+Split the twelve categories into four tracks of three and run them as parallel sub-agents, at most four at once. Give each one the area, the dates, its three categories, the row format and the boundaries below; they can't see this conversation, so put everything in the brief. Each returns its tables and what is unproven. If you can't spawn sub-agents, work through the tracks yourself in order.
 
 Merge the tables, remove duplicates, and do the 15-row spot check yourself. Then loop: find the thinnest category, run one more targeted search round for it (other search terms, German-language terms, trade directories, map listings), and add what is new. Stop when two rounds in a row add nothing new, or after five rounds.
 
@@ -47,7 +47,7 @@ Only the directory: no ranking, no recommended picks, no route plan, no price co
 Give me directory.md, the row count per category, the spot-check result, and the gaps: categories that stayed thin and what would fill them.
 ````
 
-The prompt is 554 words.
+The prompt is 560 words.
 
 **Run notes**
 
@@ -87,7 +87,7 @@ itself.
 
 **Sub-agents.** Two of the four tests hold: the work is a fan-out over twelve categories, and the tracks
 share no files and need nothing from each other. The delegation block has all six parts: the split
-(four tracks of three categories), the brief (area, dates, categories, row format), the return (tables
+(four tracks of three categories), the brief (area, dates, categories, row format, boundaries), the return (tables
 only), the run (parallel, at most four), the merge (the lead de-duplicates and spot-checks) and the
 fallback (work through the tracks in order).
 

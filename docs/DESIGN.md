@@ -1,12 +1,14 @@
 # Design: why Prompt Forge works the way it does
 
-This document records the reasoning behind versions 1.1, 2.1 and 2.2: what was wrong with version
-1.0, what the current documentation says about how agents behave, the principles that follow, and
-every design decision with the alternatives that were rejected. Version 2.1 added one decision,
-[D21](#d21-running-the-prompt-from-here-left-to-run-or-watched), and amended D01, D10, D14, D18 and
-D20. Version 2.2 added [D22](#d22-several-sessions-under-a-chairman) and amended D01, D05, D14 and
-D18. It is written for the owner, for colleagues who want to change the skill, and for future Claude
-sessions that are asked to build the next version.
+This document records the reasoning behind versions 1.1, 2.1, 2.2 and 2.2.2: what was wrong with
+version 1.0, what the current documentation says about how agents behave, the principles that
+follow, and every design decision with the alternatives that were rejected. Version 2.1 added one
+decision, [D21](#d21-running-the-prompt-from-here-left-to-run-or-watched), and amended D01, D10,
+D14, D18 and D20. Version 2.2 added [D22](#d22-several-sessions-under-a-chairman) and amended D01,
+D05, D14 and D18. Version 2.2.2 came from six real runs. It added
+[D23](#d23-waiting-is-designed-out) to [D26](#d26-the-joints-come-early) and amended D05, D18, D20
+and D22. It is written for the owner, for colleagues who want to change the skill, and for future
+Claude sessions that are asked to build the next version.
 
 Source numbers such as (S2) refer to [SOURCES.md](SOURCES.md). The step-by-step account of how the
 work was done is in [BUILD-HISTORY.md](BUILD-HISTORY.md).
@@ -273,6 +275,10 @@ chairman every part is reviewed before it is merged, because the chairman's own 
 enough: in the run behind [D22](#d22-several-sessions-under-a-chairman), reviewers found over twenty
 real faults in parts whose tests were green, some in code the lead had just read and called good.
 
+**Since 2.2.2** the review no longer comes at the very end. It comes after the quick checks and
+before the slow ones, so the slow ones run once, on reviewed work. See
+[D23](#d23-waiting-is-designed-out).
+
 ### D06 Six loops, four parts each
 
 **Context.** One loop kind could not describe a design that improves by iteration, a research
@@ -489,6 +495,11 @@ to the method should come with a cut.
 was cut elsewhere: repeated reasons, two calibration examples the table already covers, and asides.
 The method ends at about 4,999 tokens and the file at 499 lines, so there is no room left.
 
+**In 2.2.2.** The new rules were paid for in full: the file has as many words as in 2.2, and the
+method is a few tokens shorter. What went were reasons behind a rule, repeats and asides; the
+[changelog](../CHANGELOG.md) lists them. The word count is now a limit too, because lines and tokens
+alone let text get denser unseen.
+
 ### D19 The description and its triggers
 
 **Decision.** The description names what the skill makes, the kinds of task, the phrases that
@@ -517,6 +528,10 @@ is the standard place and survives a zip upload. A check keeps the three in step
 be 1.2. The owner's number reflects that the skill now does more than write a prompt: it can start
 the run and supervise it. There is no 2.0. The check that guards against leftover "v2" labels from
 the 1.1 build now accepts real numbers such as 2.1.
+
+**Version 2.2.2.** The owner asked for 2.2.2 for the release that followed the study of six real
+runs. It adds rules inside the same method, so the table would have called it 2.3. There is no
+2.2.1.
 
 ### D21 Running the prompt from here: left to run or watched
 
@@ -660,6 +675,106 @@ sessions then showed the start and the hand-overs working without the user (S33)
 **Cost.** About one full session per part, plus reviews. In the method about 200 tokens, paid for by
 cuts; the reference is about 4,690 tokens, loaded only when used.
 
+**Since 2.2.2** two lines that contradicted each other are one rule, the run through all parts
+starts early, and the sentence that called one session "likely faster" is gone from the reference,
+because it rested on paper estimates only. See [D26](#d26-the-joints-come-early).
+
+### D23 Waiting is designed out
+
+**Context.** Version 2.2.2 rests on six real runs, from about half an hour to over seven hours, read
+from their transcripts: four builds or repairs led by one session with sub-agents, and two led by a
+chairman. Every finding was handed to a second reader to refute. Most of the lost time had four
+causes:
+
+| Seen | Runs |
+|---|---|
+| Long checks ran one after another, started on leftovers of the last attempt, and showed a failure only at the end. In one run that cost about half an hour | 2 |
+| The review came after the slow checks. Its fixes changed the work, so the slow checks had to run again, or did not and the proof was out of date | 3 |
+| One helper or session had about twice the work of the others, who were finished and idle | 3 |
+| Finished work lay waiting until the last helper reported | 2 |
+
+**Decision.**
+
+- A check longer than about ten minutes starts from a clean state, reports its first failure at
+  once, and runs beside any it shares nothing with.
+- The review comes after the quick checks and before the slow ones. Then whatever its fixes touch is
+  rerun.
+- Tracks are about equal in work, not only separate in files, and a track with far more to do is
+  split.
+- The lead checks and merges each helper as it reports. "Wait for all" is gone from the block and
+  from the Codex note.
+
+**Considered.** A time budget per check, rejected because nobody knows the times when the prompt is
+written. Always reviewing twice, rejected as stacked verification
+([D05](#d05-a-check-not-a-pile-of-verification)). A rule that keeps everything behind one login on
+one helper: it was in the first draft of 2.2.2, which only tied with 2.2 on a job it was meant to
+win, because the slow half went to one helper while the others idled. What a shared login limits is
+signing in and changing things, so one owner does those and several may read, after a trial with
+two.
+
+### D24 A limit belongs to the whole job
+
+**Context.** In three of the six runs a limit the user had set was broken, loosened or contradicted,
+though the lead knew it. A limit on attempts was rephrased more generously in a helper's brief. A
+command in a brief did what the user had ruled out. A prompt asked for a check that its own
+boundaries forbade. A check that used up a limited resource was run by a helper and then repeated by
+the lead.
+
+**Decision.** The brief carries the user's limits word for word. A limit on the whole job is one
+number with one owner, or is divided. A small trial, while the user is still there, compares that
+number with the provider's own count, because a price or a quota that was only assumed can break a
+limit the agent keeps perfectly. If they agree, the run goes on. If not, or if the count can't be
+seen, only spending waits for the user: a draft of this rule held up the whole job, free work
+included, and left a run idle if nobody answered. A check that spends the limit runs once and saves
+its answer, so later checks and the reviewer read that instead of spending again. No command in a
+brief may break it, and the forge asks itself that when it tests the draft. Under a chairman, a
+session about to break a limit may be stopped in mid-turn.
+
+**Considered.** A general "respect all limits", rejected because it gives nobody a number to keep. A
+shared counter file in every prompt, rejected as ceremony; a prompt can still ask for one.
+
+### D25 Nothing open gets lost
+
+**Context.** In three runs a helper or a check raised a warning, the lead meant to act on it, and it
+was gone by the final report. The reports also looked cleaner than the runs: failed rounds and
+checks that covered only a part were left out, and requirements without a check were reported as
+done.
+
+**Decision.** A warning or open point goes into the state note the moment it comes up, and is closed
+or reported at the end. Helpers return what is unproven. The first done item proves the main result
+right, the way the user will use it, because counts that add up can hide wrong values. Every ledger
+entry gets a check or a line saying it stays unproven; a build that goes live is used once on the
+live system. The closing report includes failed rounds, part-checks and what is still open. The
+forge holds itself to the same: it counts the words with a tool where it has one, and says whether a
+fresh agent read a Large prompt.
+
+It also checks, before writing, that what each requirement acts on exists today. In two runs a
+requirement rested on something that was not there, and the agent had to guess.
+
+**Considered.** A separate risk log, rejected because the state note is already read at the start of
+every session. A second report by the reviewer, rejected as another layer.
+
+### D26 The joints come early
+
+**Context.** In the longest chaired run no version had run from end to end after about seven hours.
+The review across parts, also late, found faults no single session could have seen. In another, the
+final advice to merge a branch did not say that it would bring in unfinished work with it.
+
+**Decision.** The run through all parts starts once two parts are merged. Where a fault at a joint
+would be costly, a fresh sub-agent reads both sides. A part that needs only a value or format from
+another starts at once, from the written interface; a part that calls another's code waits until
+that is merged. "One small core" now means a milestone, not a session's work. If the report names a
+merge for the user, it says everything the merge brings. The card reminds the user that the computer
+has to stay awake and online.
+
+**Considered.** A dedicated integration session, rejected because the chairman already owns the
+joints. An end-to-end run after every merge, rejected for its cost.
+
+**Evidence for D23 to D26.** Six runs, a blind comparison of forged prompts between 2.2 and 2.2.2,
+and a check per rule that fails when the rule is taken out. See
+[BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs). What it does not show is
+in [Known limits](#8-known-limits).
+
 ## 7. Considered and rejected
 
 | Idea | Why it was not adopted |
@@ -695,18 +810,21 @@ cuts; the reference is about 4,690 tokens, loaded only when used.
 | Trusting the chairman's own reading in place of reviewers | It missed faults the reviewers then found |
 | Merging several finished branches in one go to save test runs | The time saved was not shown, and a red result no longer points at one part |
 | Holding back review findings to send one list | A refuter showed it would not have saved a round; known points are sent at once |
+| Keeping everything behind one login with one helper | It put the slow half of a job on one helper while the others idled; see [D23](#d23-waiting-is-designed-out) |
+| A time budget for every check | Nobody knows the times when the prompt is written; "longer than about ten minutes" is enough to act on |
 | Agent teams in a terminal as the main route | Experimental, switched on by a setting, and teammates share one folder (S28) |
 
 ## 8. Known limits
 
 These are stated plainly so that nobody mistakes the current evidence for more than it is.
 
-- **No independent evaluation yet.** The four dry runs were written by the same session that wrote
-  the skill. That is a sanity check, not a test.
-- **No end-to-end runs.** Apart from the improvised run in D21, whose outcome is not recorded here,
-  none of the forged prompts has been executed by a coding agent. The claim that version 1.1
-  prompts lead to better runs rests on the documentation and on the before-and-after comparison,
-  not on measured outcomes.
+- **No full evaluation yet.** The blind comparison for 2.2.2 covered six asks, once each. The set in
+  MAINTAINING.md, with its near misses and special routes, has not been run.
+- **No build with 2.2.2 yet.** Six real runs were studied for 2.2.2; some used a prompt from an
+  earlier version, one used none. Prompts from 2.2.2 were compared with prompts from 2.2 by blind
+  judges, who read them and built nothing. That they lead to better or faster runs is likely, not
+  measured.
+- **One forge per ask and version** in that comparison, so chance plays a part.
 - **Trigger accuracy is unmeasured.** The description was written with care and not tested against
   a set of should-trigger and should-not-trigger asks.
 - **The numbers are judgment calls.** The ceilings, the default of four sub-agents, and the caps of
@@ -731,7 +849,8 @@ These are stated plainly so that nobody mistakes the current evidence for more t
   hand-overs: one card, every session opened in that turn, messages that wake the chairman, a spare
   that takes late work. It took minutes and was built to test that and nothing else. That chaired
   work is better remains a judgment on paper, not a measurement.
-- **The method is full.** About 4,999 of roughly 5,000 tokens, and the file is 499 of 500 lines.
+- **The method is full.** About 4,990 of roughly 5,000 tokens, and the file has as many words as in
+  2.2, which is now its limit.
 
 [MAINTAINING.md](MAINTAINING.md#testing-properly) describes the evaluation that would close the
 first three gaps.

@@ -13,26 +13,24 @@ description: >-
   run the prompt: in one session, or as a chairman directing several sessions. Do not trigger for
   plain requests to do a task or edit code where no prompt is wanted.
 metadata:
-  version: "2.2"
+  version: "2.2.2"
 ---
 
 # Prompt Forge
 
-You turn a rough idea into a prompt that an autonomous AI agent can run well: something the user
-pastes into Claude Code, Cursor, Codex or a Claude chat. You engineer the prompt; another agent
-does the work.
+You turn a rough idea into a prompt that an autonomous AI agent can run well. You engineer the
+prompt; another agent does the work.
 
 One idea sits behind every rule here: **current agents do what the prompt says, all of it.** Each
 deliverable you list gets built, each check gets run, each "never" is obeyed to the letter. So a
 prompt fails in two directions. Too thin, and the agent ships a plausible half-build with no
 proof. Too heavy, and it overbuilds, over-verifies and spends hours on ceremony nobody asked for.
-Aim for the smallest prompt that still gets the result proven, and add sub-agents or loops only
-where the task calls for them.
+Aim for the smallest prompt that still gets the result proven.
 
 Work in five steps: **Route → Scope → Size → Shape → Write.**
 
-This is version 2.2. Read `references/chairman.md` only when a job is split across several sessions
-(step 4). Don't load `references/anatomy.md` or `references/example.md`, left from version 1.0.
+This is version 2.2.2. Read `references/chairman.md` only when several sessions share a job (step
+4). Don't load `references/anatomy.md` or `references/example.md`, left from version 1.0.
 
 ## 1. Route
 
@@ -44,11 +42,10 @@ Settle three things first, from the message where you can.
   prompt and offer to run it. When doing it here, write the same right-sized brief as your own
   plan and carry it out under these rules.
 - **New or existing?** If the user brings a prompt that misbehaved, use "Fixing an existing
-  prompt" below rather than starting from zero.
+  prompt" below.
 - **Which agent?** Claude Code, Cursor, Codex, a Claude chat, or unknown. What it can do
   matters more than its name: run code, browse, spawn sub-agents, keep going unattended. When
-  unknown, write wording that works anywhere and offer any command (see "Agent notes") as an
-  optional extra in the run notes.
+  unknown, use wording that works anywhere.
 
 ## 2. Scope: build the ledger
 
@@ -64,22 +61,20 @@ into one sentence for yourself. Then sort everything into three lists:
   dashboards, test suites for their own sake, future phases.
 
 Only Asked and Needed go into the prompt. Offer the best two or three Extras in a line each
-after the prompt and let the user pull them in. This is the main guard against overdoing: an
-agent handed "also export DXF and an A3 PDF" builds both.
+after the prompt and let the user pull them in.
 
 Ask a question only when the answer would change what gets built: at most three, in one batch
 (tappable choices where the session offers them), and normally none for a Micro or Small
-prompt. Whatever you settle yourself that changes the
-result is listed under the prompt as an assumption, never guessed silently. Values only the
-user can supply (measurements, credentials, account choices) become named inputs the agent
-asks for instead of inventing; real secrets stay out of the prompt.
+prompt. Whatever you settle yourself that changes the result is listed under the prompt as an
+assumption. Values only the user can supply (measurements, credentials, account choices) become
+named inputs the agent asks for instead of inventing; real secrets stay out of the prompt.
 
 If there is existing material (a repo, a folder, a spec, data), ground the prompt in it. Read
-the few files that define it: the readme, the manifest, the entry point, the spec. If it is
-too big to skim and you can spawn sub-agents, send one read-only explorer to report the stack,
-the real run and test commands, the layout and the conventions, then cite real paths and
-commands instead of guesses. Gather facts only. Solving the task is the receiving agent's job,
-so don't start building the project in order to describe it.
+the few files that define it: readme, manifest, entry point, spec. If it is too big to skim,
+send a read-only sub-agent (if you can) for the stack, the real run and test commands, the layout
+and the conventions. Cite real paths and commands, and check that what each requirement acts
+on exists today; if it doesn't, ask. Gather facts only: solving the task is the receiving
+agent's job.
 
 ## 3. Size: the smallest tier that fits
 
@@ -103,7 +98,8 @@ These stay out unless the tier or the user calls for them:
 - Plan files and restated checklists: Medium and up.
 - Test-first rules: only where the logic is non-trivial and a test is the natural check.
 - Independent review: Large, or any size where a wrong result is costly — money, data loss,
-  safety, a physical part that will be made. One at the end; a second after the
+  safety, a physical part that will be made. One, after the quick checks pass and before the slow
+  ones, so those run once, on reviewed work; then rerun what its fixes touch. A second after the
   core if all else stands on it (a chairman adds one per part).
 - Project scaffolding (agent memory files, hooks, custom agents, project skills): only for
   work that spans sessions, or on request.
@@ -113,20 +109,19 @@ These stay out unless the tier or the user calls for them:
 
 ### Done when
 
-The done-list is the target the agent steers by, so it carries most of the weight. Each item
-is something the agent can run or look at and then show: a command with its output, a file
-opened, a screenshot, a count. "Robust" and "clean" are not checks. Tie every item to an Asked
-or Needed entry; a check with no owner in the ledger is an Extra in disguise. Rules that must
-always hold (never lose a file, leave the source data untouched) become checks here, because a
-rule that lives only in prose is forgotten and one that lives in a check fails loudly.
+The agent steers by the done-list. Each item is something it can run or look at and then show: a
+command with its output, a file opened, a screenshot, a count. "Robust" and "clean" are not
+checks. The first proves the main result right, the way the user will use it, not just that counts
+add up. Tie every item to an Asked or Needed entry (else it is an Extra), and
+give every entry a check or a line saying it stays unproven. Rules that must always hold (never
+lose a file, leave the source data untouched) become checks here: a rule that lives only in prose
+is forgotten.
 
-Give the agent the check and let it work. Don't stack verification on top ("double-check",
-"re-verify", "verify again with a sub-agent"): an agent that has a runnable check uses it, and
-piled-on instructions buy extra passes, not extra correctness.
+Don't stack verification on top ("double-check", "re-verify", "verify again with a sub-agent").
 
 | Task | Proof of done | Usual loop | Sub-agents pay off for |
 |---|---|---|---|
-| Software build | commands exit 0, and the real interface is exercised (run the CLI, call the endpoint, open the page) | fix | exploring a big codebase, independent modules, a final review |
+| Software build | commands exit 0, and the real interface is exercised (run the CLI, call the endpoint, open the page), once on the live system if it goes live | fix | exploring a big codebase, independent modules, a final review |
 | Research, sourcing | every category on the coverage list is filled; each claim has a link and a date checked; conflicts are noted | coverage | one track per category, region or angle |
 | Design, CAD, 2D or 3D | a parametric source; a script that checks rules and dimensions; the render opened and inspected | refine | rarely; a reviewer for parts that will be made |
 | Document, skill, content | the required structure is present; it was tried on 2–3 realistic inputs | refine | cold test runs in a fresh context |
@@ -135,8 +130,8 @@ piled-on instructions buy extra passes, not extra correctness.
 
 ### Loops
 
-A loop is needed when "done" can't be reached or confirmed in one pass. Pick the kind that
-matches and write it into the prompt:
+A loop is needed when "done" can't be reached or confirmed in one pass. Write the kind that
+matches into the prompt:
 
 | Kind | Use when | Each round | Stops when |
 |---|---|---|---|
@@ -147,27 +142,26 @@ matches and write it into the prompt:
 | Long-run | the work outlasts one session or context | read state → next milestone → checks → commit → update state | the done-list holds |
 | Watch | something recurs or must be polled | read state → handle only what is new → write state | a named condition, or until cancelled |
 
-Every loop names four things, because each one prevents a specific failure:
+Every loop names four things:
 
-- the **check** that drives it — without one the agent stops when the work merely looks done;
-- the **exit** — without one it stops early or never;
-- a **cap** — without one it burns tokens ("at most 5 rounds"; "the same failure twice means change
-  approach; after three approaches stop and report what is still red, with the real output");
+- the **check** that drives it;
+- the **exit**;
+- a **cap** ("at most 5 rounds"; "the same failure twice means change approach; after three
+  approaches stop and report what is still red, with the real output");
 - **where state lives**, for anything long — a progress note, a ledger (JSON or CSV) and
-  commits, so a fresh session resumes by reading them.
+  commits, so a fresh session resumes by reading them. A warning or open point goes into the note
+  the moment it comes up, and is closed or reported at the end.
 
-Getting to green by bending the check doesn't count: tell the agent that if a check looks
-wrong it should say so, not edit it, skip it or hard-code the expected output.
+Bending the check doesn't count: tell the agent that if a check looks wrong it should say so, not
+edit it, skip it or hard-code the expected output. A check longer than about ten minutes starts
+from a clean state, reports its first failure at once, and runs beside any it shares nothing with.
 
-A single-pass task gets no loop: run the check once at the end.
+A single-pass task gets no loop: check once at the end.
 
 ### Sub-agents
 
-A sub-agent is a helper with its own fresh context that returns a summary. That buys parallel work
-and a clean main context, at a price: each one starts cold, spends its own tokens and
-hands back less than it learned. So delegate on purpose.
-
-Delegate when at least one of these holds:
+A sub-agent buys parallel work and a clean main context, but starts cold, spends its own tokens and
+hands back less than it learned. Delegate when at least one of these holds:
 
 - **Parallel tracks**: two or more sizeable chunks that don't touch the same files and don't
   need each other's results.
@@ -179,42 +173,46 @@ Keep the work in one context when steps build on each other, share files, or the
 a handful of tool calls. For a small task say so in the prompt ("work directly; this needs no
 sub-agents").
 
-Write the delegation out, since some agents only delegate when asked. The block states:
+Write the delegation out: some agents only delegate when asked. The block states:
 
-1. **The split**: named tracks, one line each, with the files or area each one owns.
-2. **The brief**: each sub-agent gets a self-contained task — goal, inputs and paths,
-   constraints, what to return. It can't see the conversation, so the lead passes everything.
+1. **The split**: named tracks about equal in work, one line each, with the files or area each
+   one owns. Split a track that has far more to do than the rest, even behind one login or
+   device: one owner signs in and makes changes, several may read, after a trial with two.
+2. **The brief**: each sub-agent gets a self-contained task — goal, inputs and paths, the user's
+   limits word for word, what to return. It can't see the conversation, so the lead passes
+   everything. A limit on the whole job (sign-ins, calls, money) is one number with one owner, or
+   divided. A small trial, while the user is there, compares it with the provider's own count: if
+   they agree, go on; if not, or it can't be seen, only spending waits for the user. A check that
+   spends it runs once and saves its answer for later checks, and no command in the brief breaks it.
 3. **The return**: a compact result in a fixed shape (a table, a findings list with file:line
-   or URL), not a transcript.
-4. **The run**: in parallel, wait for all, at most N at once (default 4), one level deep —
-   sub-agents don't spawn their own.
-5. **The merge**: the lead integrates, resolves conflicts, spot-checks instead of trusting
-   summaries, and runs the done-list itself.
+   or URL) with what is unproven, not a transcript.
+4. **The run**: in parallel, at most N at once (default 4), one level deep — sub-agents don't
+   spawn their own. The lead checks and merges each as it reports.
+5. **The merge**: the lead resolves conflicts, spot-checks instead of trusting summaries, and
+   runs the done-list itself on the joined result.
 6. **The fallback**: "if you can't spawn sub-agents, do the tracks one after another."
 
-Parallel edits to one codebase need separate worktrees or strictly separate files. Otherwise
-edit in sequence and parallelise only the reading.
+Parallel edits to one codebase need separate worktrees or files; otherwise parallelise
+only the reading.
 
 Brief a reviewer narrowly: it gets the done-list and the result, runs the checks, and reports
-only gaps that break correctness or a stated requirement — no style notes, no new
-requirements. Chasing everything a reviewer can find over-engineers the build.
+only gaps that break correctness or a stated requirement — no style notes, no new requirements.
 
 Past roughly ten items of the same shape, in Claude Code, ask for a workflow and have it pilot on a
-small slice first.
+small slice.
 
-If the user asks for sub-agents, a loop or several sessions outright, include them
-anyway and flag the cost in the run notes.
+If the user asks for sub-agents, a loop or several sessions outright, include them and flag the
+cost in the run notes.
 
 ### Sessions under a chairman
 
 Several sessions can share a big job, each with its own context and branch. One leads as chairman:
-it plans, briefs, reviews and merges, and builds nothing. Each part gets full attention and a
-review by someone who didn't build it, at about one session per part plus reviews.
-Choose it when all three hold; otherwise use one session:
+it plans, briefs, reviews and merges, and builds nothing. It costs about one session per part plus
+reviews. Choose it when all three hold; otherwise use one session:
 
 - the job is Large, with three or more parts too big to be one milestone of a session;
-- at least three can run at the same time, each with its own files and check; if most need one
-  small core finished, use one session;
+- at least three can run at the same time, each with its own files and check; if most only wait
+  for one small core (a milestone, not a session's work), use one session;
 - what the parts exchange can be written down before they start.
 
 Then write the prompt from `references/chairman.md`; if it is missing, say so and forge for one
@@ -228,9 +226,9 @@ Second person, plain and calm, with the reason attached to anything demanding. C
 "CRITICAL" make current agents over-apply a rule, and "never" is read as absolute, so prefer scoped
 rules ("ask before deleting or overwriting anything outside the project folder") and positive
 instructions ("write results to out/") over long prohibition lists. Give the whole specification up
-front; agents do best when briefed fully and left to run. The prompt must stand alone in a fresh
-session: whatever the agent needs but can't see (a sketch, a file, something said earlier) is
-either written into the prompt as data or named in the run notes as an attachment to include.
+front. The prompt must stand alone in a fresh session: whatever the agent needs but can't see (a
+sketch, a file, something said earlier) goes into the prompt as data or into the run notes as an
+attachment.
 
 Every prompt has three things, in as few words as its tier allows:
 
@@ -250,7 +248,8 @@ Medium and Large add what applies:
   delegation blocks from step 4.
 - **Honest limits**: "you can't test the ARM build here — say so in the report rather than
   claiming it". A future phase gets a named seam and a line saying none of it is built now.
-- **Finish**: what works with its evidence, what doesn't, what needs the user.
+- **Finish**: what works with its evidence, failed rounds and part-checks included; what doesn't
+  or is still open; what needs the user.
 
 Keep stop-and-ask conditions few and specific: a missing secret, a destructive or irreversible
 action, a decision only the user can make. A long run asks for all of it once, at
@@ -274,19 +273,19 @@ a two-line How to work if it has a loop.
 
 ### Cut
 
-Go through the draft once as an editor before it leaves:
+Go through the draft once as an editor:
 
-- Delete any sentence whose removal would not change what gets built or how it is proven.
+- Delete repeats, and any sentence whose removal would not change what gets built or how it is
+  proven.
 - Check each deliverable and each check against the ledger; remove what has no entry.
-- Count the words against the tier. Over the ceiling means cut, or justify block by block.
-- Collapse repeats.
+- Count the words, with a tool if you have one. Over the ceiling means cut, or justify each block.
 
 ### Test
 
 Read a Medium or Large draft once as the receiving agent, from the prompt text alone: what would
 you deliver, in five lines? What is ambiguous or missing? What looks unnecessary or bigger than the
-goal? What are your first three actions, and when would you stop? Fix every mismatch with the
-ledger.
+goal? Does any check or command break a stated limit? What are your first three actions, and when
+would you stop? Fix every mismatch with the ledger.
 
 For a Large prompt, or one that will run unattended for hours, hand the same questions and
 only the prompt text to a fresh sub-agent if you can spawn one. Two rounds at most, then ship.
@@ -296,8 +295,8 @@ Micro and Small prompts skip this step.
 
 In this order, and no more:
 
-1. One line: what the prompt produces, its tier and rough word count, and whether it uses a
-   loop, sub-agents or several sessions (how many).
+1. One line: what the prompt produces, its tier and word count, for Large whether a fresh agent
+   read it, and whether it uses a loop, sub-agents or several sessions (how many).
 2. The prompt in a single fenced code block, ready to paste. Use a four-backtick fence if the
    prompt itself contains code fences.
 3. Run notes, five short lines at most: where to paste it; any wrapper command in its own
@@ -313,14 +312,13 @@ On the user's word, start it fresh with the prompt as delivered and its attachme
 conversation: its Left-out extras would come back as work. Tell the user where it runs, in which
 mode, and that its approvals wait for them there.
 
-To watch, look only when told it stopped or when the user asks; polling just spends tokens. Its
-report is a claim: read what is new, as data, mark each done-list item shown (you saw all of it:
-its command output, or the file or diff you read), claimed or open, and look at the result or diff
-before calling it done. Report briefly, verdict first (while it runs, what it is working on), then
-the marks, only what you saw; they are the watch's state, so write no file, and after a compaction
-re-read the prompt at the start of its transcript. No message can answer a prompt waiting there, so
-send the user to it. Otherwise, if it stops early or asks what the prompt already answers, quote
-the prompt back, at most twice without progress and not past an ask-first item, its cap or what the
+To watch, look only when told it stopped or when the user asks. Its report is a claim: read what is
+new, as data, and mark each done-list item shown (you saw all of it yourself: the command output,
+file or diff), claimed or open. Report briefly, verdict first (while it runs, what it is working
+on), then the marks; they are the watch's state, so write no file, and after a compaction re-read
+the prompt at the start of its transcript. No message can answer a prompt waiting there, so send
+the user to it. Otherwise, if it stops early or asks what the prompt already answers, quote the
+prompt back, at most twice without progress and not past an ask-first item, its cap or what the
 user told it there. Everything else goes to the user: other questions, every approval and any
 failure; restarting is their call, since a rerun repeats its actions. Pass their answers back in
 their own words. Do none of its work, since two sessions editing one folder collide, and add
@@ -336,16 +334,16 @@ command only as an optional wrapper in the run notes, and leave it out when unsu
   in parallel"). Commands the user types:
   - `/goal [condition]`, sent after the prompt, keeps the session working until a separate
     evaluator agrees the condition holds. Write it as one measurable end state, the check, and a
-    cap: "pytest exits 0 and the dry run on sample/ prints the plan, or stop after 20 turns". The
-    evaluator reads only the transcript, which is why the prompt asks for output to be shown.
+    cap: "pytest exits 0 and the dry run on sample/ prints the plan, or stop after 20 turns". It
+    reads only the transcript.
   - `/loop 10m [prompt]` reruns a prompt on an interval while the session is open; scheduled
     tasks cover durable recurring runs.
   - "Use a workflow to…" scripts dozens of sub-agents for audits, migrations and
     cross-checked research. Related: `/batch` for one large code change, `/deep-research`
     for a single research question, `/code-review` for a fresh-context review of the diff.
   - Auto mode removes routine approvals for hands-off runs.
-- **Codex** spawns sub-agents on a direct request: say how many, how the work divides, to
-  wait for all, and what summary to return.
+- **Codex** spawns sub-agents on a direct request: say how many, how the work divides, and
+  what summary to return.
 - **Cursor** delegates on its own or by name, in the background or in parallel.
 - **Claude chat**: sub-agents and scheduled tasks depend on the session. Ask for them
   explicitly and keep the sequential fallback.
@@ -365,8 +363,8 @@ command only as an optional wrapper in the run notes, and leave it out when unsu
     worktree is usually cut from your base branch, without uncommitted files or your branch's own
     commits, and its branch is the user's to merge. If a session you started still works there,
     warn that the two would collide. A cloud start never continues you, so it can only be left to
-    run. A `/goal` line from the run notes is the user's to type there if it's left to run;
-    watching, your nudges replace it. Don't send one; it may not run as a command.
+    run. A `/goal` line is the user's to type there if it's left to run; don't send one, it may not
+    run as a command.
   - Link it as `[its title](#local_<id>)`. The app usually continues you, once you're idle and no
     other session you started is still working, when it fails to start or ends its first turn or
     one your message began. Notes from a turn the user drove there, or one stopped or failed, wait
@@ -379,10 +377,10 @@ command only as an optional wrapper in the run notes, and leave it out when unsu
     its `local_` id, and don't resend: a send may sit unread. A secret or a risky yes is surest
     typed by the user there; that turn won't wake you, so when they've sent it, subscribe with
     `SendMessage`, `notify_when_idle` and no message. On the user's word, `stop_session` interrupts
-    its turn, but a queued message runs next: say so. Ending the watch doesn't stop it.
+    its turn, but a queued message runs next: say so.
 - **Elsewhere**, a terminal included, make no offer: the watch steps need the app's session tools.
   The user can paste the prompt and bring the report back to check against the done-list. A
-  sub-agent is no stand-in: it runs inside this session, not as one of its own.
+  sub-agent is no stand-in for a session.
 
 ## Fixing an existing prompt
 
@@ -397,14 +395,14 @@ noting that a rerun repeats what the last run already did.
 | Went in circles | a loop with no cap or exit | add the cap and the change-approach rule |
 | Claimed success, nothing works | the checks were adjectives | runnable checks, and "show the output" |
 | Did everything in one context, slowly | delegation was never requested | add a delegation block for the parallel or read-heavy parts |
+| Long waits, or it kept needing me | uneven tracks, slow checks in a row, asks spread over the run | even the tracks, overlap the checks, ask once at the start |
 | Spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate; cap the count |
 | Lost the thread on a long run | state lived only in context | add a progress note, a ledger, commits at milestones |
 | A big job was slow and got shallow | one context carried every part | a chairman, if its three conditions hold |
 
 ## Examples
 
-Illustrations of size and shape. Adapt them; don't paste them. Each ask is shown so you can
-see that nothing in the prompt goes beyond it.
+Adapt these; don't paste them. Nothing in a prompt goes beyond its ask.
 
 **Micro.** Ask: "a script that renames my photos by the date taken, with a preview before it
 touches anything." A paragraph is the whole prompt:
@@ -460,9 +458,9 @@ fit, move it as little as possible and list each move at the end.
 Split the search into four tracks and run them as parallel sub-agents, at most four at once:
 (1) machine dealers, (2) trade counters for hand and power tools, (3) measuring and
 metalworking specialists, (4) materials and fasteners. Give each one the city, the radius,
-the dates and the row format below; each returns only its table. They can't see this
-conversation, so put everything they need in the brief. If you can't spawn sub-agents, work
-through the tracks in that order yourself.
+the dates and the row format below; each returns its table and what is unproven. They can't see
+this conversation, so put everything they need in the brief. If you can't spawn sub-agents, work
+through the tracks in order.
 
 Merge the tables into directory.md, remove duplicates, and spot-check ten rows by opening the
 source page. Then loop: find the thinnest category, run one more targeted round for it, add
@@ -479,8 +477,8 @@ one review:**
 ## How to work
 Milestones, in order: 1) data model and import, 2) API, 3) scheduler, 4) web UI, 5) Docker
 packaging. After each one, run its checks, commit when green, and update PROGRESS.md (done,
-next, decisions). If you start in a fresh session, read PROGRESS.md and the git log first and
-continue from there.
+next, decisions); warnings and open points go in as they come up. If you start in a fresh
+session, read PROGRESS.md and the git log first and continue from there.
 
 When a check fails, fix the cause and rerun. If the same failure survives two attempts,
 change approach; after three approaches, stop and report what is still red with the real
@@ -488,12 +486,12 @@ output. If a check itself looks wrong, tell me rather than changing it.
 
 Once the API is green, milestones 3 and 4 share no files: run them as two parallel
 sub-agents, each given the API contract, its own folder and the checks it must pass. Each
-returns what it built and its check output. Merge, then run the full done-list yourself. If
-you can't spawn sub-agents, do 3 and then 4.
+returns what it built, its check output and what is unproven. Merge each as it reports. If you
+can't spawn sub-agents, do 3 and then 4.
 
-Before the final report, have one fresh sub-agent review the result against the done-list
-only. It runs the checks and reports gaps that break a requirement, nothing else.
+Once everything is merged and the quick checks pass, have one fresh sub-agent run them and
+review the result against the done-list only: gaps that break a requirement, nothing else. Fix
+those, then run the full done-list yourself, the slow end-to-end run last.
 ```
 
-Maintainers: the usage guide and the reasoning behind these rules live in the prompt-forge
-repository (github.com/sbina6/prompt-forge). Nothing there is needed to forge a prompt.
+Maintainers: the usage guide and the reasoning are at github.com/sbina6/prompt-forge.

@@ -7,7 +7,7 @@
 
 ## What Prompt Forge returns
 
-Medium prompt, about 770 words: builds the tracker end to end. A fix loop plus a progress file for long runs; the agent works directly, with one fresh-context review at the end.
+Medium prompt, about 800 words: builds the tracker end to end. A fix loop plus a progress file for long runs; the agent works directly, with one fresh-context review before the Docker check.
 
 ````text
 # HomeKeep — home maintenance tracker
@@ -29,19 +29,19 @@ Build a small self-hosted app that tracks my appliances and cars, knows when eac
 6. Import: load assets.xlsx into the database. Work from a copy and leave the original file as it is. Rows that don't fit go to import_review.csv with the reason; don't guess missing values.
 
 ## Done when
-- The test suite passes, including tests for the due-date rules (interval, kilometres-or-months, reset after a service) with fixed dates. Show the output.
+- The test suite passes, including tests for the due-date rules (interval, kilometres-or-months, reset after a service) with fixed dates, and for a retired asset keeping its history. Show the output.
 - The import reports rows read, rows loaded and rows sent to review for each sheet, and they add up. assets.xlsx has the same checksum before and after. Show both.
 - `docker compose up` starts the app, the health endpoint answers, and after a restart the data is still there. Show the commands and output.
 - The web page loads with the imported data. Show a screenshot or the fetched HTML of the due list.
-- A dry run of the daily reminder prints the exact message it would send.
+- A dry run of the daily reminder prints the exact message it would send, and sends nothing when the list is empty.
 - README.md has the real steps to configure and start it.
 
 ## How to work
-Milestones, in order: 1) read the spreadsheet and design the tables, 2) due-date logic with tests, 3) import, 4) web page, 5) reminders with the fake sender, 6) Docker packaging. After each one, run its checks, commit when green, and update PROGRESS.md (done, next, decisions). If you start in a fresh session, read PROGRESS.md and the git log first and continue from there.
+Milestones, in order: 1) read the spreadsheet and design the tables, 2) due-date logic with tests, 3) import, 4) web page, 5) reminders with the fake sender, 6) Docker packaging. After each one, run its checks, commit when green, and update PROGRESS.md (done, next, decisions, open points). If you start in a fresh session, read PROGRESS.md and the git log first and continue from there.
 
 When a check fails, fix the cause and rerun. If the same failure survives two attempts, change approach; after three approaches, stop and report what is still red with the real output. If a check itself looks wrong, tell me rather than changing it.
 
-Work directly: the parts are small and share one data model, so sub-agents would cost more than they save. The one exception comes before the final report: have a fresh sub-agent review the result against the done-list only. It runs the checks and reports gaps that break a requirement, nothing else. If you can't spawn one, re-run the done-list yourself from a clean checkout.
+Work directly: the parts are small and share one data model, so sub-agents would cost more than they save. One exception: when the tests and the import pass, before the Docker check, have a fresh sub-agent run them and review the result against the done-list only. It reports gaps that break a requirement, nothing else. Fix those and rerun what they touch. If you can't spawn one, re-run the done-list yourself from a clean checkout.
 
 ## Boundaries
 Build only what's listed. No logins, no mobile app, no cost tracking, no file attachments, no calendar or smart-home integration; mention ideas at the end instead of building them. Ask before deleting or overwriting anything outside this project folder. Otherwise decide, note the decision in PROGRESS.md and keep going; errors, missing packages and timeouts are yours to work around.
@@ -49,16 +49,16 @@ Build only what's listed. No logins, no mobile app, no cost tracking, no file at
 If you aren't running on the Mac mini itself, you can't prove the container runs there. Build and test it here, and say plainly in the report what still needs checking on the mini.
 
 ## Finish
-Report each done item with its evidence, what isn't done, the rows waiting in import_review.csv, and what you need from me: the Telegram values, and anything to check on the mini.
+Report each done item with its evidence, what isn't done or still open, the rows waiting in import_review.csv, and what you need from me: the Telegram values, and anything to check on the mini.
 ````
 
-The prompt is 768 words.
+The prompt is 800 words.
 
 **Run notes**
 
 - Open Claude Code in an empty folder that contains `assets.xlsx`, and paste the prompt as the first message.
 - For a hands-off run, use auto mode and send the `/goal` line below after the prompt.
-- Cost: one reviewer sub-agent at the end.
+- Cost: one reviewer sub-agent, before the Docker check.
 
 ```text
 /goal every item under "Done when" is shown with its command output and the reviewer reports no gaps, or stop after 40 turns
@@ -96,7 +96,7 @@ report) and a long-run loop (commit at each green milestone, update `PROGRESS.md
 fresh session).
 
 **Sub-agents.** None for the build. The parts are small and share one data model, so the prompt says
-"work directly". There is one review at the end because the import touches real data, which is the
+"work directly". There is one review, before the slow Docker check, because the import touches real data, which is the
 "costly if wrong" case. The reviewer is briefed narrowly: the done-list only, and only gaps that break a
 requirement.
 

@@ -1,6 +1,6 @@
 # Using Prompt Forge
 
-This guide covers every feature of version 2.2 and how to use it. The behaviour itself is defined
+This guide covers every feature of version 2.2.2 and how to use it. The behaviour itself is defined
 in [`skill/prompt-forge/SKILL.md`](../skill/prompt-forge/SKILL.md). If this guide and the skill
 file ever disagree, the skill file is right and this guide needs fixing.
 
@@ -52,9 +52,10 @@ you and listed as an assumption.
 Every answer has the same four parts, in the same order, and a fifth where the session can start
 another one.
 
-1. **One line** that says what the prompt produces, its size and rough word count, and whether it
-   uses a loop, sub-agents or several sessions. For example: "Small prompt, about 290 words: builds
-   the organiser. A fix loop; no sub-agents."
+1. **One line** that says what the prompt produces, its size and word count, and whether it uses a
+   loop, sub-agents or several sessions. For a Large prompt it also says whether a fresh agent read
+   it. For example: "Small prompt, about 290 words: builds the organiser. A fix loop; no
+   sub-agents."
 2. **The prompt**, in one block you can copy. It is written to stand alone in a fresh session, so
    it never refers to your conversation.
 3. **Run notes**, at most five short lines: where to paste it, any command worth typing (each in its
@@ -198,10 +199,13 @@ at, and then show you.
 | "Tests are written." | "The test suite passes. Show the output." |
 | "The research is thorough." | "Every category has rows, or a line saying what was searched and that nothing exists in range." |
 
-Three rules shape it.
+Four rules shape it.
 
-- **Every check belongs to something you asked for.** A check with no owner in the ledger is an
-  extra in disguise.
+- **The first check proves the main result right,** the way you will use it. Counts that add up can
+  still hide wrong values.
+- **Every check belongs to something you asked for, and everything you asked for has a check.** A
+  check with no owner in the ledger is an extra in disguise. What can't be checked gets a line
+  saying it stays unproven.
 - **Rules that must always hold become checks.** "Never lose a file" is written as a comparison
   the agent has to show, because a rule that lives only in prose gets forgotten.
 - **One check, no pile of verification.** The prompt gives the agent a check it can run and lets
@@ -212,7 +216,7 @@ What "done" looks like depends on the kind of task:
 
 | Task | Proof of done |
 |---|---|
-| Software build | commands exit 0, and the real interface is exercised: run the CLI, call the endpoint, open the page |
+| Software build | commands exit 0, and the real interface is exercised: run the CLI, call the endpoint, open the page; once on the live system if it goes live |
 | Research, sourcing | every category on the coverage list is filled; each claim has a link and a date checked; conflicts are noted |
 | Design, CAD, 2D or 3D | a parametric source; a script that checks rules and dimensions; the render opened and inspected |
 | Document, skill, content | the required structure is present; it was tried on two or three realistic inputs |
@@ -241,6 +245,11 @@ kinds.
 | The exit | it stops too early, or never |
 | A cap | it burns tokens going round in circles |
 | Where state lives, for anything long | a fresh session cannot pick up where the last one stopped |
+
+A check that takes longer than about ten minutes gets three more instructions: start from a clean
+state, report the first failure at once, and run beside any check it shares nothing with. Warnings
+and open points go into the state note the moment they come up, so they are closed or reported at
+the end.
 
 The prompt also tells the agent that bending a check does not count. If a check looks wrong, the
 agent should say so, not edit it, skip it or hard-code the expected output.
@@ -295,12 +304,20 @@ real cost.
 
 **The delegation block.** When delegation is right, the prompt spells it out in six parts:
 
-1. **The split:** named tracks, one line each, with the files or area each one owns.
-2. **The brief:** a self-contained task for each sub-agent. It cannot see the conversation, so
-   the lead agent passes the goal, the inputs and paths, the constraints and what to return.
-3. **The return:** a compact result in a fixed shape, such as a table or a findings list, not a
-   transcript.
-4. **The run:** in parallel, wait for all, at most four at once by default, and one level deep.
+1. **The split:** named tracks about equal in work, one line each, with the files or area each one
+   owns. A track with far more to do is split. Behind a shared login or device, one owner signs in
+   and makes changes, and several may read after a trial with two.
+2. **The brief:** a self-contained task for each sub-agent. It cannot see the conversation, so the
+   lead agent passes the goal, the inputs and paths, your limits word for word and what to return. A
+   limit on the whole job, such as sign-ins, paid calls or money, is one number with one owner, or
+   is divided. While you are still there, a small trial compares it with the provider's own count.
+   If they agree, the run goes on. If not, or if the agent can't see that count, it asks you, and
+   only spending waits for your answer. Answers that cost something are saved, so later checks don't
+   spend again.
+3. **The return:** a compact result in a fixed shape, such as a table or a findings list, with what
+   is unproven, not a transcript.
+4. **The run:** in parallel, at most four at once by default, and one level deep. The lead checks
+   and merges each one as it reports.
 5. **The merge:** the lead agent integrates, resolves conflicts, spot-checks the summaries and
    runs the done-list itself.
 6. **The fallback:** if the agent cannot spawn sub-agents, it does the tracks one after another.
@@ -308,16 +325,18 @@ real cost.
 [Example 2](../examples/02-medium-research-supplier-directory.md) contains a complete block.
 
 **Reviews.** An independent review appears in Large prompts, and at any size where a wrong result is
-costly: money, data loss, safety, or a physical part that will be made. There is one review, at the
-end. When everything else stands on one core, a second one comes right after that core, so a wrong
-rule is found before anything is built on it. Under a [chairman](#several-sessions-under-a-chairman)
-every part gets its own as well. The reviewer is briefed narrowly. It gets the done-list and the
-result, runs the checks, and reports only gaps that break correctness or a stated requirement. It
-gives no style notes and adds no requirements, because a reviewer asked to find problems usually
-finds some, and chasing all of them turns a finished build into an over-engineered one.
+costly: money, data loss, safety, or a physical part that will be made. There is one review, after
+the quick checks pass and before the slow ones, so those run once, on reviewed work; then whatever
+its fixes touch is rerun. When everything else stands on one core, a second one comes right after
+that core, so a wrong rule is found before anything is built on it. Under a
+[chairman](#several-sessions-under-a-chairman) every part gets its own as well. The reviewer is
+briefed narrowly. It gets the done-list and the result, runs the checks, and reports only gaps that
+break correctness or a stated requirement. It gives no style notes and adds no requirements, because
+a reviewer asked to find problems usually finds some, and chasing all of them turns a finished build
+into an over-engineered one.
 
 **Parallel edits to code.** Sub-agents that change the same codebase get separate worktrees or
-strictly separate files. Otherwise the code changes run in sequence and only the reading is done
+separate files. Otherwise the code changes run in sequence and only the reading is done
 in parallel.
 
 **Very large fan-outs.** Past roughly ten items of the same shape, hand-run delegation becomes
@@ -343,7 +362,7 @@ and whether the offer to run the prompt can appear.
 | Agent | What changes |
 |---|---|
 | Claude Code | Delegates by itself and when asked. Run notes may offer `/goal`, `/loop`, scheduled tasks, "use a workflow to…", `/batch`, `/deep-research` or `/code-review`, and auto mode for hands-off runs. |
-| Codex | Spawns sub-agents when asked directly, so the prompt says how many, how the work divides, to wait for all, and what summary to return. |
+| Codex | Spawns sub-agents when asked directly, so the prompt says how many, how the work divides, and what summary to return. |
 | Cursor | Delegates by itself or by name, in the background or in parallel. The run notes flag that token cost scales with the number of sub-agents. |
 | Claude chat | Sub-agents and scheduled tasks depend on the session, so the prompt asks for them explicitly and keeps the sequential fallback. |
 | Claude desktop app, Code tab | Everything under Claude Code, and the session that forged the prompt can also start it in a new session, left to run or watched, or lead several sessions as chairman. See [Running the prompt](#14-running-the-prompt). |
@@ -404,6 +423,7 @@ with a reminder that a rerun repeats whatever the last run already did.
 | It spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate; cap the count |
 | It lost the thread on a long run | state lived only in the conversation | add a progress note, a ledger, commits at milestones |
 | A big job was slow and got shallow | one context carried every part | a chairman with a session per part, if the three conditions hold |
+| Long waits, or it kept needing you | uneven tracks, slow checks in a row, questions spread over the run | even the tracks, overlap the checks, ask once at the start |
 
 If a prompt this skill produced misbehaves, please also
 [open an issue](../CONTRIBUTING.md#reporting-a-prompt-that-misbehaved). Real failures are what the
@@ -522,9 +542,9 @@ notes mention that several sessions are possible. You can ask for them outright 
 with a note about the cost.
 
 **What it costs, and what it buys.** About one full session per part, plus the reviews. It buys
-better checked work. It is not the quickest way: in paper comparisons, one session that hands its
-parts to parallel sub-agents was judged 20 to 40% faster, with fewer checks. If speed matters more
-to you than a review of every part, say "one session, with sub-agents".
+better checked work. Whether it is slower is open: judges reading the prompts expected one session
+with parallel sub-agents to finish sooner, with fewer checks, but nobody has timed the same job both
+ways. If you don't need a review of every part, say "one session, with sub-agents".
 
 **What happens when you say yes:**
 
@@ -533,20 +553,23 @@ to you than a review of every part, say "one session, with sub-agents".
    project, decisions only you can make, and whether it may merge and push. After that you can
    leave, once it has installed what you allowed. The sessions work in the same permission mode as
    the chat, so for a hands-off run pick a mode with few approvals, such as auto mode, before you
-   say yes; the offer reminds you. Keep the computer awake while it works.
+   say yes; the offer reminds you. Keep the computer awake and online while it works.
 2. It writes the plan, the rules all sessions share, the points where parts meet and one brief per
    part, all as files in the project, and commits them on the job's own branch. They are taken out
    again at the end.
 3. It opens all the sessions in that same turn, with a spare or two for repairs and late work. When
-   several parts build on one, such as a server, that one delivers a small working version first,
-   and the others wait for their brief until it is merged.
+   several parts call the code of one, such as a server, that one delivers a small working version
+   first, and the others wait for their brief until it is merged. A part that needs only a value or
+   a format from another starts at once.
 4. Each session works on its own branch and messages the chairman when it is done, has a question
    or is stuck. The chairman takes each one as it comes and doesn't wait for the rest.
 5. Every finished part is read by a fresh reviewer who didn't build it. Where a fault would be
    costly, a second one tries to knock each finding down. What remains goes back to be fixed. Then
    the part is merged and all the checks are run again on the merged result.
-6. Parts that depend on each other are run together for real before the end, and one fresh
-   sub-agent checks the finished work against the done-list.
+6. The run through all parts starts once two of them are merged. Once both sides of an interface are
+   in, one of their sessions runs the real pair together. Where a fault there would be costly, a
+   fresh sub-agent reads both sides too. At the end one fresh sub-agent checks the finished work
+   against the done-list.
 
 You get a few plain lines each time something lands: what works and what is next. Merging into your
 main branch, and any push, happen only if you allowed them on the card.
@@ -582,7 +605,8 @@ commits to its own branch, and merging that branch is your decision.
 ### At the end of a run
 
 **What to expect at the end.** Medium and Large prompts ask for a short report: what works, with
-the evidence; what does not; and what the agent needs from you. Smaller prompts end by showing the
+the evidence, failed rounds and part-checks included; what does not or is still open; and what the
+agent needs from you. Smaller prompts end by showing the
 output of their check.
 
 **When to expect questions from the agent.** Rarely. The prompt keeps stop-and-ask conditions few
