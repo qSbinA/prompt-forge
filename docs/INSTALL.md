@@ -13,16 +13,16 @@ and, for Claude Code, [Extend Claude with skills](https://code.claude.com/docs/e
 
 Use either route.
 
-- **Download it.** Take `prompt-forge-2.2.3.zip` from the
-  v2.2.3 release on the repository's
-  [Releases page](https://github.com/sbina6/prompt-forge/releases).
+- **Download it.** Take `prompt-forge-2.2.4.zip` from the
+  v2.2.4 release on the repository's
+  [Releases page](https://github.com/qSbinA/prompt-forge/releases).
 - **Build it.** From a copy of this repository:
 
   ```text
   python3 tools/package_skill.py
   ```
 
-  The file appears at `dist/prompt-forge-2.2.3.zip`. On Windows, type `python` for `python3`. The
+  The file appears at `dist/prompt-forge-2.2.4.zip`. On Windows, type `python` for `python3`. The
   script refuses to build a zip that the Claude apps would reject.
 
 The zip holds the `prompt-forge` folder at its top level. That layout matters: the upload expects
@@ -57,7 +57,7 @@ it, so the upload in step 2 may be all you need. To install it directly instead,
 macOS and Linux:
 
 ```bash
-git clone https://github.com/sbina6/prompt-forge
+git clone https://github.com/qSbinA/prompt-forge
 mkdir -p ~/.claude/skills
 cp -r prompt-forge/skill/prompt-forge ~/.claude/skills/
 ```
@@ -65,7 +65,7 @@ cp -r prompt-forge/skill/prompt-forge ~/.claude/skills/
 Windows PowerShell:
 
 ```powershell
-git clone https://github.com/sbina6/prompt-forge
+git clone https://github.com/qSbinA/prompt-forge
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force prompt-forge\skill\prompt-forge "$HOME\.claude\skills\"
 ```
@@ -89,8 +89,8 @@ Ask this:
 Prompt forge: a prompt for a script that renames my photos by the date taken.
 ```
 
-A working install answers with one line of summary, a single paragraph of roughly 100 words in a
-copyable block, and a few short notes. In the Claude desktop app's Code tab it may add one line
+A working install answers with one line of summary, a single paragraph of 100 to 150 words in a
+copyable block that opens with what you want and what great looks like, and a few short notes. In the Claude desktop app's Code tab it may add one line
 offering to run the prompt in a new session. If you get a long multi-section specification for that
 ask, version 1.0 is still installed.
 
@@ -105,9 +105,9 @@ version near the top.
   way. Everything else then works, and for a job that needs several sessions the skill says the file
   is missing and writes the prompt for one session. Use the zip to get both files.
 
-### Coming from version 2.2 or 2.2.2
+### Coming from version 2.2, 2.2.2 or 2.2.3
 
-Version 2.2.3 changes both files, `SKILL.md` and `references/chairman.md`. Upload the zip or replace
+Version 2.2.4 changes both files, `SKILL.md` and `references/chairman.md`. Upload the zip or replace
 the folder, so that they match.
 
 ### Coming from version 1.1 or 2.1

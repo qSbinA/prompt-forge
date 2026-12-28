@@ -7,13 +7,13 @@
 
 ## What Prompt Forge returns
 
-Micro prompt, about 100 words: one script and one check at the end. No loop, no sub-agents.
+Micro prompt, about 140 words: one script and one check at the end. No loop, no sub-agents.
 
 ````text
-Write a Python 3 script, heic2jpg.py, that converts every .heic file in a folder I pass as an argument into a .jpg with the same name in the same folder. Leave the original files untouched, and skip any file whose .jpg already exists. Print one line per file (converted, skipped, or failed with the reason) and a count at the end. Use Pillow with pillow-heif; one file; no config, GUI or extra options. When it's written, run it on a temp folder with three sample HEIC images, run it a second time, and show me both outputs.
+I want to turn every HEIC photo in a folder into a JPG. Great means I point it at a folder once and every picture is there, looking as good as the original and the right way up. Write a Python 3 script, heic2jpg.py, that takes the folder as an argument and saves a .jpg with the same name next to each .heic. Keep the originals, and skip a photo that already has its .jpg. Print one line per file, with the reason if it failed. Use Pillow with pillow-heif. Then try it twice on a temp folder with three sample HEIC images, one taken sideways, and show me both outputs. "Every picture is there": count them. "As good as the original and the right way up": open each JPG beside its original and compare colours, detail and direction.
 ````
 
-The prompt is 97 words.
+The prompt is 139 words.
 
 **Run notes**
 
@@ -21,6 +21,7 @@ The prompt is 97 words.
 
 **Assumptions**
 
+- Great means: one go, every picture there, as good as the original and the right way up.
 - The original files are kept.
 - Each JPG is written next to its source file.
 
@@ -28,17 +29,25 @@ The prompt is 97 words.
 
 - Converting subfolders as well.
 - A setting for JPG quality.
-- Copying the photo's date into the JPG.
+- Keeping the photo's date, so the JPGs sort by when they were taken.
 
 ## Why it came out this way
+
+**The goal.** The first two sentences say what the user wants and what great looks like. The user didn't
+say the second part, so it is listed as an assumption. It earns its place at once: "the right way up"
+is what a plain converter gets wrong with photos taken sideways, and a script can pass every check
+about file counts and still do that.
 
 **The ledger**
 
 - **Asked:** a script; HEIC to JPG; a whole folder at once.
-- **Needed:** three sample images and two runs, because that is what shows the script works and that
-  running it twice does no harm. Keeping the originals, because a converter that deleted photos would
-  be a nasty surprise; it is stated as an assumption so the user can overrule it.
-- **Extras:** subfolders, a quality setting, metadata copying, a GUI, parallel conversion.
+- **Needed:** three sample images, one of them sideways, each compared with its original. The prompt
+  quotes the two promises it made, "every picture is there" and "as good as the original and the right way
+  up", and says how each is checked. A second run, because running it
+  twice should do no harm. Keeping the originals, because nobody wants to
+  lose photos to a converter; it is an assumption the user can overrule.
+- **Extras:** subfolders, a quality setting, metadata copying, a GUI, parallel conversion. They are
+  offered under the prompt. The prompt itself doesn't list them as forbidden: it says what to build.
 
 **Size.** One artifact that can be checked at a glance, so Micro: a single paragraph with no headings.
 

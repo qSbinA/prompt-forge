@@ -1,6 +1,6 @@
 # Design: why Prompt Forge works the way it does
 
-This document records the reasoning behind versions 1.1, 2.1, 2.2, 2.2.2 and 2.2.3: what was wrong with
+This document records the reasoning behind versions 1.1, 2.1, 2.2, 2.2.2, 2.2.3 and 2.2.4: what was wrong with
 version 1.0, what the current documentation says about how agents behave, the principles that
 follow, and every design decision with the alternatives that were rejected. Version 2.1 added one
 decision, [D21](#d21-running-the-prompt-from-here-left-to-run-or-watched), and amended D01, D10,
@@ -8,8 +8,10 @@ D14, D18 and D20. Version 2.2 added [D22](#d22-several-sessions-under-a-chairman
 D05, D14 and D18. Version 2.2.2 came from six real runs. It added
 [D23](#d23-waiting-is-designed-out) to [D26](#d26-the-joints-come-early) and amended D05, D18, D20
 and D22. Version 2.2.3 came from the first runs of its prompts. It added
-[D27](#d27-the-machine-decides-too) to [D29](#d29-teams-a-third-level) and amended D20, D22 and D24. It is written for the owner, for colleagues who want to change the skill, and for future
-Claude sessions that are asked to build the next version.
+[D27](#d27-the-machine-decides-too) to [D29](#d29-teams-a-third-level) and amended D20, D22 and D24. Version 2.2.4 added
+[D30](#d30-limits-come-from-the-user) and [D31](#d31-the-goal-comes-first), and amended D02 to D05, D22,
+D24 and D27 to D29. It is written for the owner, for anyone who wants to change the skill, and for
+future Claude sessions that are asked to build the next version.
 
 Source numbers such as (S2) refer to [SOURCES.md](SOURCES.md). The step-by-step account of how the
 work was done is in [BUILD-HISTORY.md](BUILD-HISTORY.md).
@@ -125,12 +127,12 @@ read.
 | Left alone, recent models add files, abstractions and flexibility that were not requested. The recommended counter is an explicit instruction to keep to the request. | S1 | The "build only what's listed" line in every prompt ([D04](#d04-a-three-part-spine)) |
 | For the newest Opus-class models, instructions such as "add a final verification step" or "verify with a sub-agent" cause wasted effort and should be removed. The models work best when given the whole specification up front and left to run. | S2 | Give a check and let the agent work; give the full specification at the start ([D05](#d05-a-check-not-a-pile-of-verification)) |
 | The same guidance suggests telling the model to deliver what was asked at the scope intended, and to raise a better idea in a sentence without acting on it. | S2 | "Mention other ideas at the end instead of building them" |
-| Models can delegate too much or too little. The advice is to say when delegation is worth it, when it is not, what it costs, and how to brief a sub-agent. | S1, S2, S3 | The four tests, the "work directly" line and the delegation block ([D07](#d07-sub-agents-on-purpose)) |
+| Models can delegate too much or too little. The advice is to say when delegation is worth it, when it is not, what it costs, and how to brief a sub-agent. | S1, S2, S3 | The four tests and the delegation block ([D07](#d07-sub-agents-on-purpose)) |
 | A sub-agent receives its task message and not the conversation. It returns a summary, and it spends its own tokens. | S4, S13 | The brief, the return and the merge parts of the delegation block |
 | Codex spawns sub-agents when it is asked to. | S14 | Delegation is always written out explicitly |
 | A single agent often does better than a multi-agent design on quality, cost and speed, and a design should start from the simplest pattern that could work. | S12 | One context is the default; delegation has to pass a test |
 | A loop needs a stop condition that can be verified and an explicit cap, and the simplest mechanism that fits should be chosen. | S11, S6 | The four parts every loop names ([D06](#d06-six-loops-four-parts-each)) |
-| The `/goal` evaluator judges the condition from the conversation alone. It does not run commands or read files. | S7 | Prompts ask for output to be shown; goal lines are written as a measurable end state with a cap |
+| The `/goal` evaluator judges the condition from the conversation alone. It does not run commands or read files. | S7 | Prompts ask for output to be shown; goal lines are written as a measurable end state with a way out |
 | For long work: structured state in files, free-form progress notes, and git as the checkpoint. | S1 | The state part of the long-run loop |
 | Giving the agent a check it can run is the most valuable thing a prompt can contain. | S9 | The done-list carries most of the weight ([D05](#d05-a-check-not-a-pile-of-verification)) |
 | A reviewer that is asked to find gaps usually reports some, and chasing all of them leads to over-engineering. | S9 | The narrow reviewer brief |
@@ -139,19 +141,21 @@ read.
 
 ## 5. Principles
 
-1. **The smallest prompt that still gets the result proven.** Every sentence in a prompt is work
-   the agent will do.
-2. **Nothing goes in without an owner in the ask.** A deliverable or a check has to trace to
+1. **The goal comes first, and everything serves it.** The agent thinks most about what the prompt
+   talks about most, so that has to be what the user wants and how good it could be (since 2.2.4,
+   [D31](#d31-the-goal-comes-first)).
+2. **No longer than the job needs.** Every sentence in a prompt is work the agent will do.
+3. **Nothing goes in without an owner in the ask.** A deliverable or a check has to trace to
    something the user said, or to something that request cannot succeed without.
-3. **A check beats an instruction.** Agents steer by what they can run. A rule becomes real when
+4. **A check beats an instruction.** Agents steer by what they can run. A rule becomes real when
    it is a check.
-4. **Loops and sub-agents have a price.** They are used on purpose, and each comes with its exit,
+5. **Loops and sub-agents have a price.** They are used on purpose, and each comes with its exit,
    its cap, its brief and its fallback.
-5. **Explain, do not shout.** A reason lets the agent make the small decisions itself. Capitals
+6. **Explain, do not shout.** A reason lets the agent make the small decisions itself. Capitals
    and absolutes make it over-apply.
-6. **Capability first, commands second.** The prompt says what to do in plain words that work in
+7. **Capability first, commands second.** The prompt says what to do in plain words that work in
    any agent. Product commands are optional extras in the run notes.
-7. **The method in one file.** `SKILL.md` has to work alone, because a chat review card can replace
+8. **The method in one file.** `SKILL.md` has to work alone, because a chat review card can replace
    only that file.
 
 ## 6. Decisions
@@ -208,6 +212,11 @@ must have an entry.
 **Cost.** A useful extra now waits for the user to ask. That is intended. Offering it in a line
 costs the user one word; building it unasked can cost hours.
 
+**Since 2.2.4** Needed is what an Asked item can't do without, in its smallest form. It also covers what
+keeps the people using the result safe. A feature that only the picture of great asks for is an Extra, and an Extra that is paid
+or permanent but would clearly make the result better becomes a question instead of a line under Left
+out. See [D31](#d31-the-goal-comes-first).
+
 ### D03 Four sizes with word ceilings
 
 **Context.** Version 1.0 had three sizes and the smallest was one or two pages.
@@ -227,6 +236,10 @@ tiny script came to 97 words, a file organiser to 293, a research sweep to 554 a
 app build to 768. Each sat inside its size with room to spare, except the app build, which is close
 to the Medium ceiling. The numbers have not been tuned on a larger set. See
 [Known limits](#8-known-limits).
+
+**Since 2.2.4** the numbers say what a job of that size usually needs, and there are no ceilings. Seven of
+eight one-session Large prompts had come out within ten words of 1,600, whatever the job: writers
+filled and trimmed to the number. See [D31](#d31-the-goal-comes-first).
 
 **How words are counted.** Every count in this repository splits the text on whitespace, so a
 free-standing dash, bullet or heading mark counts as a word. The figures are therefore slightly
@@ -248,6 +261,9 @@ checklist and a test-first loop.
 
 **Why the reason is part of the Goal.** An agent that knows what the result is for makes the many
 small decisions itself, and makes them well.
+
+**Since 2.2.4** the third part is "Your call", the room the agent has to make the result great, in
+place of a list of what is out of scope. See [D31](#d31-the-goal-comes-first).
 
 ### D05 A check, not a pile of verification
 
@@ -280,6 +296,11 @@ real faults in parts whose tests were green, some in code the lead had just read
 before the slow ones, so the slow ones run once, on reviewed work. See
 [D23](#d23-waiting-is-designed-out).
 
+**Since 2.2.4** the amount of checking follows what a mistake would cost, a reviewer also names the one
+change that would improve the result most, and a chairman reviews by that measure too: a part seen at a
+glance is tried, a part where a fault is costly gets a fresh reader. See
+[D31](#d31-the-goal-comes-first).
+
 ### D06 Six loops, four parts each
 
 **Context.** One loop kind could not describe a design that improves by iteration, a research
@@ -310,7 +331,8 @@ only when asked (S2, S3, S14).
 **Decision.** Delegation has to pass one of four tests: parallel tracks, heavy reading, fresh eyes
 or fan-out. When it does, the prompt writes a block with six parts: the split, the brief, the
 return, the run, the merge and the fallback. The default is at most four at once and one level
-deep. When it does not, a small job gets a line telling the agent to work directly. If the user
+deep. When it does not, the prompt leaves delegation out (until 2.2.4 a small job also got a
+line telling the agent to work directly). If the user
 asks for sub-agents outright, they are included and the cost is flagged.
 
 **Considered.** Leaving delegation to the agent, rejected because behaviour differs between agents
@@ -459,6 +481,12 @@ it.
 **Why they are generic.** Examples steer strongly. Examples taken from one person's projects would
 pull every later prompt towards those projects.
 
+**Since 2.2.4** three examples are whole: Micro, Small and Medium. The fourth is a "How to work" block for
+research, with parallel tracks and a coverage loop. The block for a larger build made way for the Medium
+one, a booking page for a street's shared cargo bike. A block of procedure can't show the goal steering
+anything. The whole prompt shows each promise coming back in Done when, in its own words, and
+requirements of a line each.
+
 ### D17 What was removed from version 1.0
 
 | Removed | Why |
@@ -536,6 +564,8 @@ runs. It adds rules inside the same method, so the table would have called it 2.
 
 **Version 2.2.3.** Again rules inside the same method, which the table would call 2.3. The owner
 asked for 2.2.3.
+
+**Version 2.2.4.** The owner asked for 2.2.4 and calls it a beta.
 
 ### D21 Running the prompt from here: left to run or watched
 
@@ -686,6 +716,10 @@ because it rested on paper estimates only. See [D26](#d26-the-joints-come-early)
 **Since 2.2.3** a fourth condition asks what the machine can carry, and very large jobs get teams. See
 [D27](#d27-the-machine-decides-too) and [D29](#d29-teams-a-third-level).
 
+**Since 2.2.4** the number of big pieces that can be built side by side decides the shape, the sessions
+open before the questions are asked, and the checking of a part follows what a mistake in it would
+cost. The run's memory is a folder beside the project, not files on its branch. See [D31](#d31-the-goal-comes-first).
+
 ### D23 Waiting is designed out
 
 **Context.** Version 2.2.2 rests on six real runs, from about half an hour to over seven hours, read
@@ -720,6 +754,9 @@ signing in and changing things, so one owner does those and several may read, af
 two.
 
 ### D24 A limit belongs to the whole job
+
+*Amended by [D30](#d30-limits-come-from-the-user) and [D31](#d31-the-goal-comes-first): the goal goes to
+every helper first, and what the user set goes to whoever does the work it touches.*
 
 **Context.** In three of the six runs a limit the user had set was broken, loosened or contradicted,
 though the lead knew it. A limit on attempts was rephrased more generously in a helper's brief. A
@@ -784,6 +821,9 @@ in [Known limits](#8-known-limits).
 
 ### D27 The machine decides too
 
+*No longer in force. [D30](#d30-limits-come-from-the-user) made the machine a plain fact, and in
+[D31](#d31-the-goal-comes-first) the work alone decides the shape.*
+
 **Context.** One large app ask was forged four times with 2.2.2. Two prompts used one session with
 helpers and two a chairman with five sessions, on a computer with about 1 GB to spare. Only the
 chairman guide spoke of a small machine, and it is read after the choice.
@@ -795,6 +835,9 @@ limit counts as no. The run notes name the condition that decided, with its numb
 forge. **Cost.** A strong machine that nobody described gets one session; the note says what it needs.
 
 ### D28 A limit is a gate
+
+*Amended by [D30](#d30-limits-come-from-the-user) (only the user's numbers) and
+[D31](#d31-the-goal-comes-first) (RULES.md opens with the goal).*
 
 **Context.** Two of those four prompts let a disk line be crossed and cleaned up afterwards, and one
 left four of the user's limits out of the helpers' rules. A run that began with 5 of 8 calls used
@@ -808,6 +851,9 @@ little is left for both. Each file or piece that several tracks need has one own
 Requirements, and about three shared pieces per prompt still had no named owner.
 
 ### D29 Teams: a third level
+
+*Amended by [D31](#d31-the-goal-comes-first): the work decides when, a leader owns an area's result and
+not just its tasks, and the prompt's table has a row per leader.*
 
 **Context.** The owner asked for a bigger pyramid: a chairman, team leaders and workers. More than about
 six parts is also more than one chairman reviews well.
@@ -824,11 +870,123 @@ open each one, but about twenty sessions would need a copy of the project each. 
 [BUILD-HISTORY.md](BUILD-HISTORY.md#version-223-prompts-run-for-the-first-time). Teams passed every check
 on a small job and took about four times as long; they have not been run in the desktop app.
 
+### D30 Limits come from the user
+
+*Written for a beta that was never released. [D31](#d31-the-goal-comes-first) keeps its rule, says it in
+a few positive words, and replaces the way it chose the shape.*
+
+**Context.** The owner saw that finished prompts limited the sessions in ways nobody had asked for, and
+that this came in while the skill was being upgraded. It did: D24 and D28 taught it to pass limits on
+and to gate them, D27 let the machine shrink the team, and the text held fixed numbers for helpers,
+rounds and builds. An agent obeys an invented limit like a real one.
+
+**Decision.** A prompt carries the limits the user named and no others. The one line the writer may add
+is about what is permanent, costs money or exposes private data. A number is a gate only when the user
+gave it. The machine is a fact in Context, and nothing says how much may run at once. Helpers get the
+limits that touch their part. The Test step asks who asked for each limit.
+
+**Fixed numbers, one by one.** Turned into a judgement: helpers at once, sessions at once, workers per
+leader, builds at a time, the length of a brief, the minutes of the first look, nesting of helpers.
+Dropped: counts of rounds in the refine and coverage loops. Kept: the same failure twice and three
+approaches, because they end an endless loop; three to six parts and three levels, because a chairman
+has to review them all; the forger's own limits (three questions, two readers, word ceilings), because
+they bind the skill and not the session.
+
+**This amends** D24 (limits go to the helpers they touch, not to all), D27 (the machine is no longer a
+condition; a number the user gave still is) and D28 (the gate is for the user's numbers only).
+
+**Cost.** A very large ask now becomes a pyramid of sessions even on a small computer, unless the user
+gave a number or asks for one session. Those prompts are more than twice as long, and that shape has
+not been tried on a real large job. See
+[BUILD-HISTORY.md](BUILD-HISTORY.md#224-the-beta-limits-only-from-the-user).
+
+### D31 The goal comes first
+
+**Context.** The owner's words: "Every session that gets a prompt from Prompt Forge should think about my
+goal and how good the result can be. In 2.2.3 the sessions went looking for limits, and that took their
+focus away." The beta behind [D30](#d30-limits-come-from-the-user) fought invented limits by describing
+them: the skill said "limit" 12 times where 2.2.3 said it 7 times. A writer who reads that is still
+thinking about limits, and so is the session that gets the prompt. Meanwhile only the limits were
+copied to the helpers word for word. The goal reached them as a line in the writer's own words, or not
+at all.
+
+Nineteen prompts forged with 2.2.3 and the beta show the effect. "Build only what is listed" stood in all
+15 build prompts, and nearly every large one told its reviewer to report only gaps. Asked for something
+"as good as you can", 2.2.3 wrote "use only free tools" and then listed a paid voice under Left out as
+"the biggest quality gain": it saw the best improvement and ruled it out unasked.
+
+**Decision.**
+
+- **A goal passage opens everything.** What the user wants, in their words, and what great looks like for
+  them, as a moment of using the result. The prompt opens with it, and so do every brief, RULES.md and
+  the progress note, copied and not retold. If the user didn't say what great is, the writer says it and
+  lists it as an assumption.
+- **One positive rule about what the user set.** It stands beside the work it touches and goes to whoever
+  does that work. The rest is the agent's judgment. What is permanent, paid or private waits for a yes.
+- **Room to aim higher.** "Your call" takes the place of "Boundaries". A small improvement to a listed
+  thing is made and named; new features and bigger changes are suggested. A reviewer reports what is
+  broken and the one change that would improve the result most, and the lead decides.
+- **The best paid or permanent improvement becomes a question,** with what the user would see or hear
+  differently. It is not ruled out for them.
+- **A missing answer** gets the choice that serves the goal best and can still be undone. "The careful
+  choice" invited sessions to play safe.
+- **Checking follows the cost of a mistake.** In a real run a small converter page took about 2 minutes to
+  build and about 5 to check, with 195 checks and 13 broken copies.
+- **The work chooses the team.** Count the big pieces that can be built side by side: fewer than three,
+  one session; three to six, a chairman; more, or pieces that split again, the pyramid. The prompt says
+  why. 2.2.3 always chose one lead for the same large ask, and the beta always the pyramid.
+- **A lighter chairman.** The text keeps what stops sessions from colliding. The sessions open first and
+  the questions follow in an ordinary message, because a question card keeps the turn open and the
+  reports of finished sessions wait behind it. The user sees the first screen early, and what they say
+  about it steers the rest. The run's files live beside the project, where every session sees a change at
+  once and nothing has to be cleaned out at the end.
+- **Usual lengths, no ceilings.** Of eight one-session Large prompts from 2.2.3 and the beta, seven came out
+  at 1,590 to 1,610 words, and four Medium and research ones at 800 to 803. Different jobs, one length:
+  the number wrote the prompt. The answer no longer states a word count either.
+- **Every promise in "great" gets a check that quotes its words,** when the ledger is made. "In ten seconds"
+  gets timed. What no run can show is written as a hope, or goes. A cold read of the four examples in
+  `examples/` had found the same gap in each: "as good as the original" or "forget about it" stood in the
+  goal, and no requirement or check carried it.
+- **The picture settles choices, and adds no features.** What only the picture asks for is an Extra.
+  Otherwise the writer's own idea of great would bring back what the ledger keeps out.
+- **A requirement is a line or two:** what it must do for the user. An agent that holds the goal designs the
+  rest. Detail stays where the user gave it or a wrong guess would be costly.
+- **The cut goes line by line.** A line stays only if the result would be worse without it. This and the
+  short requirements answer the small check, where the prompts had grown.
+
+**Fixed text was part of the cause.** The release check demanded dozens of exact phrases, so old wording
+survived every upgrade. It now checks places and meanings, and above all that the goal comes first. The
+cap of 5,420 words on `SKILL.md` went too: it made each sentence denser. The 500 lines and the 5,000
+tokens stay, because the second decides what is left of the method after a compaction.
+
+**Considered.** Deleting every word about limits, rejected because what the user did set has to reach the
+helper it concerns. A number of quality points per prompt, rejected as another thing to count. Letting
+builders add features that serve the goal, rejected because that is how version 1.0 overbuilt; they
+suggest them.
+
+**This amends** [D03](#d03-four-sizes-with-word-ceilings), [D04](#d04-a-three-part-spine),
+[D05](#d05-a-check-not-a-pile-of-verification), [D22](#d22-several-sessions-under-a-chairman), D24, D27,
+D28, D29 and D30.
+
+**Cost.** The prompts got longer: in the first round of the small check, before the shorter requirements and
+the line-by-line cut, by about 40% for a small ask, 60% for a medium one and
+90% for a large one, where the chairman's text is part of it. Each prompt and brief also carries the
+passage again, three to six sentences. And "what great looks
+like" may be guessed wrong; it is therefore the first assumption the user sees.
+
+**Evidence.** The 19 prompts, read by one session that knew their versions. Then a small
+blind check on four asks, with the text before the last changes: 2.2.4's prompts scored highest on the goal, 4.0 of 4 against 2.9 for 2.2.3, and
+lower on length, 2.9 against 3.5. Without the goal criterion the lead of 5.8 points shrinks to about 1.
+A second round put the shorter text against 2.2.3 on two new asks: a tie and a slight edge, 2.6 points on
+average, with the goal at 4.0 against 3.0. Without the goal criterion 2.2.3 is 1.4 points ahead, on length, on
+how soon the agent can start, and on the notes around the prompt.
+No real build has been compared yet. See [BUILD-HISTORY.md](BUILD-HISTORY.md#version-224-the-goal-comes-first).
+
 ## 7. Considered and rejected
 
 | Idea | Why it was not adopted |
 |---|---|
-| A hard word limit for every prompt | Large tasks need room; ceilings with an escape hatch keep the pressure without the damage |
+| A hard word limit for every prompt | Large tasks need room, and writers fill and trim to a number. Since 2.2.4 the sizes give what a job usually needs |
 | Always including a verifier sub-agent | Over-verification and cost; see [D05](#d05-a-check-not-a-pile-of-verification) |
 | Always asking which agent will run the prompt | One more question on every forge; capability-first wording makes it unnecessary |
 | Doing the task without asking when the ask names the thing itself | A silent assumption; see [D10](#d10-route-first-prompt-or-result) |
@@ -869,6 +1027,8 @@ These are stated plainly so that nobody mistakes the current evidence for more t
 
 - **No full evaluation yet.** The blind comparison for 2.2.2 covered six asks, once each. The set in
   MAINTAINING.md, with its near misses and special routes, has not been run.
+- **2.2.4 has had a small check only,** four asks with one forge each, judged by reading. No real build has
+  been compared yet, and the first large one with 2.2.4 is still ahead.
 - **Only a small practice project has been built** with prompts from 2.2.2 and 2.2.3. Every run passed,
   and so did plain requests. Large prompts were judged by reading. That they lead to better or faster
   large builds is likely, not measured.
@@ -876,7 +1036,7 @@ These are stated plainly so that nobody mistakes the current evidence for more t
 - **One forge per ask and version** in that comparison, so chance plays a part.
 - **Trigger accuracy is unmeasured.** The description was written with care and not tested against
   a set of should-trigger and should-not-trigger asks.
-- **The numbers are judgment calls.** The ceilings, the default of four sub-agents, and the caps of
+- **The numbers are judgment calls.** The usual lengths and the caps of
   two attempts and three approaches were chosen by reasoning and checked on six prompts.
 - **The agent notes will age.** They were checked in November 2026, and the desktop-app notes in
   December 2026.
@@ -898,8 +1058,7 @@ These are stated plainly so that nobody mistakes the current evidence for more t
   hand-overs: one card, every session opened in that turn, messages that wake the chairman, a spare
   that takes late work. It took minutes and was built to test that and nothing else. That chaired
   work is better remains a judgment on paper, not a measurement.
-- **The method is full.** About 4,990 of roughly 5,000 tokens, and the file has as many words as in
-  2.2, which is now its limit.
+- **The method is full,** at nearly 5,000 tokens. A new rule needs a cut.
 
 [MAINTAINING.md](MAINTAINING.md#testing-properly) describes the evaluation that would close the
 first three gaps.

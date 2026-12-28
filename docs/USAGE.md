@@ -1,8 +1,10 @@
 # Using Prompt Forge
 
-This guide covers every feature of version 2.2.3 and how to use it. The behaviour itself is defined
+This guide covers every feature of version 2.2.4 and how to use it. The behaviour itself is defined
 in [`skill/prompt-forge/SKILL.md`](../skill/prompt-forge/SKILL.md). If this guide and the skill
 file ever disagree, the skill file is right and this guide needs fixing.
+
+In a hurry? Read sections 1 and 2. The rest is for looking things up.
 
 **Contents**
 
@@ -37,32 +39,37 @@ Best prompt to make a to-scale 2D plan of my workshop from this sketch.
 Turn this idea into a prompt: a home maintenance tracker with reminders.
 ```
 
-You do not need to write a specification. These details help when you have them:
+You do not need to write a specification. One thing helps more than all others: **say what you hope
+for.** "I want to open it on my phone in the shop and know in five seconds what to buy" gives the agent
+something to aim at. It goes to the top of the prompt in your own words, and to every helper. These help
+too:
 
-- what you want at the end, and what you will use it for;
-- where it has to run, and anything it must not do;
+- what you will use it for, and what would make you happy with it;
+- where it has to run, and anything you want kept to;
 - which agent will run the prompt;
 - whether you will watch the run or leave it alone.
 
 Anything you leave out is either asked about, if it would change what gets built, or settled for
-you and listed as an assumption.
+you and listed as an assumption. If you didn't say what a great result looks like, the skill says it for
+you, and that is the first assumption to look at.
 
 ## 2. What comes back
 
 Every answer has the same four parts, in the same order, and a fifth where the session can start
 another one.
 
-1. **One line** that says what the prompt produces, its size and word count, and whether it uses a
+1. **One line** that says what the prompt produces, its size, and whether it uses a
    loop, sub-agents or several sessions. For a Large prompt it also says whether a fresh agent read
-   it. For example: "Small prompt, about 290 words: builds the organiser. A fix loop; no
+   it. For example: "A small prompt that builds the organiser. A fix loop; no
    sub-agents."
-2. **The prompt**, in one block you can copy. It is written to stand alone in a fresh session, so
+2. **The prompt**, in one block you can copy. It opens with what you want, in your words, and what a
+   great result looks like for you. It is written to stand alone in a fresh session, so
    it never refers to your conversation.
 3. **Run notes**, at most five short lines: where to paste it, any command worth typing (each in its
    own copyable block), and a warning about cost when sub-agents, several sessions or a workflow are
    involved.
-4. **Assumptions and Left out**: up to three lines of each. Assumptions are decisions made for
-   you. Left out lists the best extras that were kept out of the prompt.
+4. **Assumptions and Left out**: the few assumptions that matter, and up to three extras. Assumptions
+   are decisions made for you; what great looks like comes first if the skill had to write it. Left out lists the best extras that were kept out of the prompt.
 5. **An offer to run it**, only where the session you are in can start a session you can open, in
    the agent and folder the run notes name, and only if you have not already said how to run it.
    It is one line: start it in a new session and leave it to run, or start it and have Prompt
@@ -100,21 +107,21 @@ prompt](#14-running-the-prompt).
 Every prompt is one of four sizes. The skill picks the smallest that fits, and when a task sits
 between two it takes the smaller.
 
-| Size | Fits | Instruction words | Checks | Layout |
+| Size | Fits | Usual words | Checks | Layout |
 |---|---|---|---|---|
-| Micro | one artifact you can check at a glance: a one-file script, a single diagram or render, a lookup | up to 150 | 1–2 | a paragraph or two, no headings |
-| Small | one deliverable with a few parts or rules | 150–350 | 2–4 | Goal, Requirements, Done when, Boundaries |
-| Medium | a real app, tool or service; a multi-source report; a multi-part design | 350–800 | 4–7 | adds Context, How to work, Finish |
-| Large | multi-service systems, migrations, long unattended runs, strict invariants, sweeps over many items | 800–1,600 | 6–10 | adds state files, an orchestration plan, one independent review |
+| Micro | one artifact you can check at a glance: a one-file script, a single diagram or render, a lookup | around 100 | 1–2 | a paragraph or two, no headings |
+| Small | one deliverable with a few parts or rules | 200–350 | 2–4 | Goal, Requirements, Done when, Your call |
+| Medium | a real app, tool or service; a multi-source report; a multi-part design | 400–900 | 4–7 | adds Context, How to work, Finish |
+| Large | multi-service systems, migrations, long unattended runs, strict invariants, sweeps over many items | 800 and up | 6–10, more for several sessions | adds state files, an orchestration plan, one independent review |
 
 Some calibration points: a script that renames photos is Micro. A to-scale 2D plan from a sketch,
 or a folder organiser with undo, is Small. Mapping every supplier in a city, or a web app with a
 few screens, is Medium. A multi-service system with a data migration, or a 300-file code migration,
 is Large.
 
-**The word counts are ceilings, not targets.** Data and specifications you supply, such as a
-dimension table or a schema, do not count towards them. A prompt may go over its ceiling only when
-each extra block prevents a failure that can be named.
+**The word counts are what a job of that size usually needs.** They are neither targets nor ceilings: the
+size decides which parts a prompt has, and the job decides its length. Data and specifications you
+supply, such as a dimension table or a schema, come on top.
 
 **Choosing the size yourself.** Name it and the skill uses it:
 
@@ -128,10 +135,9 @@ Make it Small.
 
 | Left out by default | When it comes in | How to ask for it |
 |---|---|---|
-| Plan files and restated checklists | Medium and up | "have it write a plan first" |
 | Test-first rules | where the logic is not trivial and a test is the natural check | "test-first" |
-| An independent review | Large, or any size where a wrong result is costly | "add a review at the end" |
-| Project scaffolding: agent memory files, hooks, custom agents, project skills | work that spans sessions | "set up the project files too" |
+| An independent review | Large, or any size where a mistake costs money, data or safety | "add a review at the end" |
+| Project scaffolding: agent memory files, hooks, custom agents, project skills | on request | "set up the project files too" |
 | Documentation beyond a short readme | on request | "include full docs" |
 
 ## 5. The scope ledger and "Left out"
@@ -139,13 +145,16 @@ Make it Small.
 Before writing anything, the skill sorts everything into three lists.
 
 - **Asked:** what you said you want, with your constraints and the things you said to avoid.
-- **Needed:** what must exist for an Asked item to work, or to be shown to work. Each entry has a
-  reason. If the Asked items would succeed without it, it is not Needed.
+- **Needed:** what an Asked item can't do without to work, to be shown to work, or to be safe for the people
+  using it, such as a password where visitors share the wifi. It goes in in its smallest form, with a
+  reason.
 - **Extras:** everything else it thought of, such as more formats, more platforms, exports,
-  dashboards and future phases.
+  dashboards and future phases. A feature that only the picture of a great result asks for is an Extra too.
 
 Only Asked and Needed go into the prompt. The best two or three Extras appear under **Left out**
-after the prompt, a line each.
+after the prompt, a line each. A requirement in the prompt is usually a line or two that says what it must
+do for you, and the agent designs the rest from your goal. Where you gave detail, or a wrong guess would
+be costly, the detail goes in.
 
 This is the main guard against a prompt that makes the agent overbuild. An agent that is handed
 "also export a DXF and an A3 PDF" builds both, however small the original ask was.
@@ -169,7 +178,8 @@ same request under version 1.0 picked up eight items nobody asked for.
 
 **Questions.** The skill asks only when the answer would change what gets built. It asks at most
 three questions, in one batch, as tappable choices where the app offers them. A Micro or Small
-prompt normally comes with no questions at all.
+prompt normally comes with no questions at all. When something paid or permanent would clearly make the
+result better, it asks, and says what you would see or hear differently.
 
 **Assumptions.** Whatever it settles for you is listed under the prompt. To change one, say so:
 
@@ -181,7 +191,7 @@ Use Postgres, not SQLite.
 prompt names them as inputs, and tells the agent to ask you for them at the right moment and never
 to invent a value. Real secrets are kept out of the prompt itself. In
 [example 3](../examples/03-medium-build-home-maintenance-tracker.md) the agent builds against a
-fake Telegram sender and asks for the real token last.
+fake Telegram sender and asks for the real token in its first message, so nothing waits for it.
 
 **Things the agent cannot see.** A sketch, a file, or something you said earlier in the chat does
 not travel with the prompt automatically. Either the facts are written into the prompt as data, or
@@ -199,17 +209,22 @@ at, and then show you.
 | "Tests are written." | "The test suite passes. Show the output." |
 | "The research is thorough." | "Every category has rows, or a line saying what was searched and that nothing exists in range." |
 
-Four rules shape it.
+Six rules shape it.
 
 - **The first check proves the main result right,** the way you will use it. Counts that add up can
   still hide wrong values.
 - **Every check belongs to something you asked for, and everything you asked for has a check.** A
   check with no owner in the ledger is an extra in disguise. What can't be checked gets a line
   saying it stays unproven.
+- **Every promise in your picture of great has a check in its own words.** If great means "booked in ten
+  seconds", a booking gets timed. What no run can show is written as a hope, or left out.
+- **The last check looks at the whole.** From Medium up, the agent uses the result as you would, holds it
+  against what great looks like, and improves the weakest part.
 - **Rules that must always hold become checks.** "Never lose a file" is written as a comparison
   the agent has to show, because a rule that lives only in prose gets forgotten.
-- **One check, no pile of verification.** The prompt gives the agent a check it can run and lets
-  it work. It does not add "double-check" or "verify again with a sub-agent", because that buys
+- **The checking fits what a mistake would cost.** A page or a small script is used once and looked at.
+  An app or a report gets the whole done-list. Money, lost data, safety or a physical part also gets an
+  independent review. The prompt gives the agent a check it can run and lets it work. It does not add "double-check" or "verify again with a sub-agent", because that buys
   extra passes and no extra correctness.
 
 What "done" looks like depends on the kind of task:
@@ -231,9 +246,9 @@ kinds.
 | Kind | Used when | Each round | It stops when | How it reads in a prompt |
 |---|---|---|---|---|
 | Fix | a check can fail: tests, a build, a validator | run the check, fix the cause, rerun | every check passes | "When a check fails, fix the cause and rerun. If the same failure survives two attempts, change approach." |
-| Refine | quality comes from iterating: a render, a layout, a score, a draft | produce, inspect or measure, fix the worst problem | the bar is met, or two rounds bring no gain | "Render, open the image, fix the worst problem. Stop when it reads cleanly, or after four rounds." |
-| Queue | there are many items of the same shape | take the next item from a ledger file, do it, record the result | nothing is pending | "Work through items.csv one row at a time and record the result in the status column." |
-| Coverage | breadth matters: research, audits | search, add to the table, go after the thinnest category | every category is filled, or two rounds add nothing new | "Find the thinnest category and run one more round for it. Stop when two rounds in a row add nothing new, or after five rounds." |
+| Refine | quality comes from iterating: a render, a layout, a score, a draft | produce, inspect or measure, fix the worst problem | the bar is met, or two rounds bring no gain | "Render, open the image, fix the worst problem. Stop when it reads cleanly, or two rounds bring no gain." |
+| Queue | there are many items of the same shape | take the next item from a ledger file, do it, record the result | nothing is pending; a pile that outlasts the run is proven on a sample and left running | "Work through items.csv one row at a time and record the result in the status column." |
+| Coverage | breadth matters: research, audits | search, add to the table, go after the thinnest category | every category has had a round of its own, and the last two add nothing new | "Give every category one more round, thinnest first. Stop when each has had its round and the last two added nothing new." |
 | Long-run | the work outlasts one session | read state, do the next milestone, run checks, commit, update state | the done-list holds | "After each milestone, commit and update PROGRESS.md. In a fresh session, read it first." |
 | Watch | something recurs or has to be polled | read state, handle only what is new, write state | a named condition, or until cancelled | "Every 15 minutes, check the queue, handle new items only, and record what you handled." |
 
@@ -274,7 +289,7 @@ run notes offer one when it would help:
 | `/loop 10m [prompt]` | Reruns a prompt on an interval while the session is open | A watch loop that only needs to last a working session |
 | Scheduled tasks | Run a prompt on a schedule without an open session | A watch loop that has to keep going for days |
 
-A `/goal` line is sent after the prompt and looks like this:
+A `/goal` line is sent once the prompt's questions are answered, and looks like this:
 
 ```text
 /goal every item under "Done when" is shown with its command output, or stop after 40 turns
@@ -307,17 +322,12 @@ real cost.
 1. **The split:** named tracks about equal in work, one line each, with the files or area each one
    owns. A track with far more to do is split. Behind a shared login or device, one owner signs in
    and makes changes, and several may read after a trial with two.
-2. **The brief:** a self-contained task for each sub-agent. It cannot see the conversation, so the
-   lead agent passes the goal, the inputs and paths, your limits word for word and what to return. A
-   limit on the whole job, such as sign-ins, paid calls or money, is one number with one owner, or
-   is divided. While you are still there, a small trial compares how far the provider's own count rose.
-   If they agree, the run goes on. If not, or if the agent can't see that count, it asks you, and
-   only spending waits for your answer. Answers that cost something are saved, so later checks don't
-   spend again.
+2. **The brief:** it opens with your goal, copied and not retold, because a sub-agent cannot see the
+   conversation and chooses better when it knows what you hope for. Then come its task, the inputs and
+   paths, what you set for this part of the work, and what to return. It may suggest something better.
 3. **The return:** a compact result in a fixed shape, such as a table or a findings list, with what
    is unproven, not a transcript.
-4. **The run:** in parallel, at most four at once by default, and one level deep. The lead checks
-   and merges each one as it reports.
+4. **The run:** in parallel. The lead checks and merges each one as it reports.
 5. **The merge:** the lead agent integrates, resolves conflicts, spot-checks the summaries and
    runs the done-list itself.
 6. **The fallback:** if the agent cannot spawn sub-agents, it does the tracks one after another.
@@ -329,10 +339,10 @@ costly: money, data loss, safety, or a physical part that will be made. There is
 the quick checks pass and before the slow ones, so those run once, on reviewed work; then whatever
 its fixes touch is rerun. When everything else stands on one core, a second one comes right after
 that core, so a wrong rule is found before anything is built on it. Under a
-[chairman](#several-sessions-under-a-chairman) every part gets its own as well. The reviewer is
-briefed narrowly. It gets the done-list and the result, runs the checks, and reports only gaps that
-break correctness or a stated requirement. It gives no style notes and adds no requirements, because
-a reviewer asked to find problems usually finds some, and chasing all of them turns a finished build
+[chairman](#several-sessions-under-a-chairman) the parts where a fault is costly get their own. The
+reviewer gets your goal, the done-list and the result. It uses the result as you would, runs the checks,
+and reports what is broken and the one change that would improve the result most. The lead decides what
+to take. One improvement, because a reviewer asked for everything it can think of turns a finished build
 into an over-engineered one.
 
 **Parallel edits to code.** Sub-agents that change the same codebase get separate worktrees or
@@ -361,7 +371,7 @@ and whether the offer to run the prompt can appear.
 
 | Agent | What changes |
 |---|---|
-| Claude Code | Delegates by itself and when asked. Run notes may offer `/goal`, `/loop`, scheduled tasks, "use a workflow to…", `/batch`, `/deep-research` or `/code-review`, and auto mode for hands-off runs. |
+| Claude Code | Delegates by itself and when asked. Run notes may offer `/goal`, `/loop`, scheduled tasks, "use a workflow to…", and auto mode for hands-off runs. |
 | Codex | Spawns sub-agents when asked directly, so the prompt says how many, how the work divides, and what summary to return. |
 | Cursor | Delegates by itself or by name, in the background or in parallel. The run notes flag that token cost scales with the number of sub-agents. |
 | Claude chat | Sub-agents and scheduled tasks depend on the session, so the prompt asks for them explicitly and keeps the sequential fallback. |
@@ -415,14 +425,17 @@ with a reminder that a rerun repeats whatever the last run already did.
 
 | What you saw | Usual cause | The fix |
 |---|---|---|
-| It built far more than asked | open-ended deliverables, stacked verification, "be thorough" | cut to the ledger; add the build-only-what's-listed line; delete the re-verify instructions |
+| It played safe, or delivered something correct but dull | a list of duties and don'ts, with no why, no picture of great and no room | open with your goal, turn each don't into what is wanted, add "Your call" |
+| It spent longer checking than building | everything was checked as if it were costly | size the checking by what a mistake would cost |
+| It built far more than asked | open-ended deliverables, stacked verification, "be thorough" | cut to the ledger; new ideas become suggestions |
 | It stopped early and asked "want me to continue?" | no done-list, no loop | add checks and a fix or long-run loop; suggest a `/goal` line |
 | It went in circles | a loop with no cap or exit | add the cap and the change-approach rule |
 | It claimed success and nothing works | the checks were adjectives | checks that can be run, and "show the output" |
 | It did everything in one context, slowly | delegation was never requested | add a delegation block for the parallel or read-heavy parts |
-| It spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate; cap the count |
-| It lost the thread on a long run | state lived only in the conversation | add a progress note, a ledger, commits at milestones |
-| A big job was slow and got shallow | one context carried every part | a chairman with a session per part, if the four conditions hold |
+| It spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate |
+| It held back and kept checking limits you never set | limits the writer of the prompt added | keep what you set, delete the rest |
+| It lost the thread on a long run | state lived only in the conversation | a progress note that opens with the goal, a ledger, commits at milestones |
+| A big job was slow and got shallow | one context carried every part | a chairman, if three big pieces can be built side by side |
 | Long waits, or it kept needing you | uneven tracks, slow checks in a row, questions spread over the run | even the tracks, overlap the checks, ask once at the start |
 
 If a prompt this skill produced misbehaves, please also
@@ -440,7 +453,8 @@ Forge lead several sessions as chairman.
 1. Start a fresh session in your agent, in the right folder if files are involved.
 2. Attach anything the run notes tell you to attach.
 3. Paste the prompt as the first message.
-4. If the run notes give a command, such as a `/goal` line, send it after the prompt.
+4. If the run notes give a command, such as a `/goal` line, send it once the agent has asked its
+   questions and you have answered them.
 
 **Leaving it alone.** For a long build in Claude Code, auto mode removes the routine approvals and
 a `/goal` line keeps the session going until the done-list holds or the cap is reached. Both are
@@ -462,7 +476,7 @@ To choose before the prompt is written, say so in your ask: "…then run it in a
 is ready.
 
 **What the new session gets.** The prompt exactly as you saw it, its attachments, and a short
-background: the goal in a sentence, a note that the prompt is complete, and the paths of attached
+background: your goal and what great looks like, copied, a note that the prompt is complete, and the paths of attached
 files. It does not get the conversation in which the prompt was forged. That conversation holds the
 extras that were deliberately left out, and a session that saw them would tend to build them. Files
 are named by path. Anything that exists only in the chat, such as a pasted image, you are asked to
@@ -505,8 +519,8 @@ and a turn you start there does not reach the watcher.
   Now: starting the app for the curl check.
   Shown: pytest passes, 7 tests, including the two new ones.
   Open: the curl check of /export.csv, and "existing tests unchanged" until I read the diff.
-  Needs you: nothing. It asked about an Excel export; I pointed it back to the prompt's
-  "build only what's listed".
+  Needs you: nothing. It asked about an Excel export; I pointed it back to the prompt:
+  new features are suggested at the end.
   ```
 
 - **It keeps the run on the prompt.** If the session stops early, or asks something the prompt
@@ -525,75 +539,90 @@ and a turn you start there does not reach the watcher.
   Stopping the watch leaves the run going; "stop the run" interrupts its current turn, and you are
   told if a message from the watcher is still waiting to run next.
 
+### What you set, and what is left to the agent
+
+A prompt has three kinds of say:
+
+- **What you set** is written in your words, beside the work it touches, and goes to whoever does that
+  work. Name a number, such as disk to keep free or money to spend, and one owner reads it before each
+  step that uses it.
+- **What waits for you:** anything permanent, paid or private.
+- **Everything else is the agent's call,** under the heading "Your call". It makes each thing you asked
+  for as good as it can be. A small improvement that serves your goal it makes, and tells you. New
+  features and bigger changes it suggests at the end. Where an answer is missing, it takes the choice
+  that serves the goal best and can still be undone.
+
+So if something matters to you, say it: the computer watched, a program left alone, nothing pushed.
+What you don't mention is left to the agent. The skill adds no limits on helpers, sessions, money or your
+computer. Its only caps stop an agent from going in circles.
+
 ### Several sessions under a chairman
 
-For a big job, one session per part gives each part full attention and its own review. The session
+For a big job, one session per part gives each part full attention. The session
 you are in becomes the **chairman**: it plans, writes a brief for each part, opens the sessions,
-answers their questions, has each result checked, joins the parts and tells you where things stand.
-It builds nothing itself.
+answers their questions, judges what comes back, joins the parts and tells you where things stand. It
+leaves the parts to the others, so that it is free when they need it.
 
-**When it is used.** When all four hold: the job is Large and has at least three parts too big to
-be a milestone of one session; at least three of them can run at the same time, each with its own
-files and check; what the parts exchange can be written down before they start; and the computer can
-carry a copy and a test run of three parts at once, inside your limits. If that is unknown or close
-to a limit, it stays with one session, and the run notes say what decided. A phone app, a
-server and a device that meet at one API fit. A migration where each step needs the last, or an
-application whose parts all wait for one small core, stays in one session, because splitting it
-adds cost and saves no time. In that last case the prompt has the core reviewed early, and the run
-notes mention that several sessions are possible. You can ask for them outright and they go in,
-with a note about the cost.
+**When it is used.** The work decides. The skill counts the big pieces that can really be built side by
+side, each about a session's worth, in files of its own:
 
-**What it costs, and what it buys.** About one full session per part, plus the reviews. It buys
-better checked work. Whether it is slower is open: judges reading the prompts expected one session
-with parallel sub-agents to finish sooner, with fewer checks, but nobody has timed the same job both
-ways. If you don't need a review of every part, say "one session, with sub-agents".
+| Such pieces | Shape |
+|---|---|
+| fewer than three | one session, with sub-agents where they pay |
+| three to six | a chairman with a session for each |
+| more, or pieces that split again | the [pyramid](#the-pyramid): chairman, team leaders, workers |
+
+The prompt says in its first line of "How to work" why it has its shape, naming the pieces. A phone app,
+a server and a device that meet at one API fit. A migration where each step needs the last stays in one
+session, because splitting it adds cost and saves no time. The size of your computer is written in as a
+fact. If you want another shape, say so and you get it.
+
+**What it costs, and what it buys.** About one full session per part, plus some reviews. It buys full
+attention for each part. Whether it is slower is open: nobody has timed the same job both ways.
 
 **What happens when you say yes:**
 
-1. It takes a quick look at what the job needs, then asks you **once, on one card**, for every
-   permission until the end: how many sessions, what gets installed, what is touched outside the
-   project, decisions only you can make, and whether it may merge and push. After that you can
-   leave, once it has installed what you allowed. The sessions work in the same permission mode as
-   the chat, so for a hands-off run pick a mode with few approvals, such as auto mode, before you
-   say yes; the offer reminds you. Keep the computer awake and online while it works.
-2. It writes the plan, the rules all sessions share, the points where parts meet and one brief per
-   part, all as files in the project, and commits them on the job's own branch. They are taken out
-   again at the end.
-3. It opens all the sessions in that same turn, with a spare or two for repairs and late work. When
-   several parts call the code of one, such as a server, that one delivers a small working version
-   first, and the others wait for their brief until it is merged. A part that needs only a value or
-   a format from another starts at once.
-4. Each session works on its own branch and messages the chairman when it is done, has a question
-   or is stuck. The chairman takes each one as it comes and doesn't wait for the rest.
-5. Every finished part is read by a fresh reviewer who didn't build it. Where a fault would be
-   costly, a second one tries to knock each finding down. What remains goes back to be fixed. Then
-   the part is merged and all the checks are run again on the merged result.
-6. The run through all parts starts once two of them are merged. Once both sides of an interface are
-   in, one of their sessions runs the real pair together. Where a fault there would be costly, a
-   fresh sub-agent reads both sides too. At the end one fresh sub-agent checks the finished work
-   against the done-list.
+1. The offer names what you agree to: how many sessions and what for, what they use, and the permission
+   mode they work in, which is the mode of the chat. For a hands-off run pick one with few approvals,
+   such as auto mode, before you say yes. Keep the computer awake and online while it works.
+2. It writes your goal, the plan and what the parts exchange into a folder beside the project, and
+   opens a session for every part in that same turn, with a spare for repairs. Every session starts
+   with your goal in your words, then with what its part means for you.
+3. Then it tells you in one message what is under way and asks for what only you can give: keys, devices,
+   choices. Each question has a recommendation and says what happens if you don't answer, so you can
+   leave. Only a question that would change the parts themselves comes before the start.
+4. The first thing built is what you can judge best, such as the main screen with sample data. You get a
+   picture and how to open it while the rest goes on, and what you say about it steers the rest.
+5. Each session works on its own branch and messages the chairman when it is done or unsure. The chairman
+   takes each one as it comes and doesn't wait for the rest.
+6. A finished part is tried the way you would use it. How closely it is checked depends on what a mistake
+   would cost: a page is looked at, ordinary logic is also read by the chairman, and where money, data or
+   safety is at stake a fresh reviewer who built none of it reads it. What is broken goes back, and so
+   does the one improvement worth making. Then the part is merged and all checks run again.
+7. From the second merge on, the chairman walks through the joined parts as you would. At the end it
+   uses the whole, has the weakest place improved, and a fresh sub-agent runs the done-list.
 
-You get a few plain lines each time something lands: what works and what is next. Merging into your
-main branch, and any push, happen only if you allowed them on the card.
+Merging into your main branch, and any push, happen only as the prompt says or you allow. What is
+permanent, paid or private waits for your yes while the rest goes on.
 
-**Very large jobs: teams.** With more than six parts, or a part that itself splits into three or more
-sizeable pieces, a level is added: the chairman, two to five team leaders, and two to four workers at
-once under each. The leaders are sessions; their workers are sub-agents inside the leader's session,
-which end when their job is done. Your limits reach every worker word for word. Below that size teams
-only cost time: on a small practice job they took about four times as long as one lead with helpers.
-They have not yet been tried with real sessions, so try them on something small first.
-
-**You are not asked to type anything later.** The app opens sessions only in a turn you began
-yourself, which is why they are all opened at the start and late work goes to a spare. If something
-comes up that the card did not cover, the chairman takes the careful choice and tells you at the
-end. A step that can't be undone, costs money or reaches outside the project is left undone and
-reported.
+**You are not asked to type anything later.** The app opens sessions only in a turn you began yourself,
+which is why they all open at the start and late work goes to a spare. Your answers can come at any
+time.
 
 It works for more than code. For a big research job a part is a topic with its own file, and
-joining means looking for contradictions and gaps between them.
+joining means one voice, no contradictions and no gaps.
 
 **Outside the desktop app** the same prompt can be pasted anywhere. An agent that cannot open
-sessions builds the parts with sub-agents under the same rules, or one after another.
+sessions builds the parts with sub-agents the same way, or one after another.
+
+### The pyramid
+
+A very large job gets a level more: two to five team leaders between the chairman and the workers.
+Each leader owns an area you would recognise, such as "the shop" or "the money", pictures it
+finished, splits it among its own sub-agents, and reports each time something is usable. The
+chairman keeps the whole in view. Your goal goes down to every worker. Below that size it only costs
+time: on a small practice job it took about four times as long as one lead with helpers. It has not
+yet been run on a job that fills it.
 
 ### Where it is not offered
 
@@ -640,6 +669,7 @@ each time it looks.
 | "How's it going?" (while watching) | One look at the session's transcript and a short report: what it is working on and the done-list marks. The session is not asked anything |
 | "Stop watching" | The watch ends; the run goes on |
 | "Stop the run" | Its current turn is interrupted; you are told if a message is still waiting to run |
+| "Great would be …", "I'd love it if …" | It opens the prompt, in your words, and every helper gets it |
 | "Quick", "light", "full", "make it Small" | That size is used |
 | "Add the …" (an item from Left out) | The extra goes into the prompt |
 | "Drop the …" | The item comes out |
@@ -647,7 +677,7 @@ each time it looks.
 | "Use sub-agents for …" | A delegation block is added and the cost is flagged |
 | "No sub-agents" | The prompt tells the agent to work directly |
 | "Keep going until …" or "check every …" | A loop is added |
-| "Add a review at the end" | One narrowly briefed independent review |
+| "Add a review at the end" | One fresh reviewer: what is broken, and the one change that would improve it most |
 | "It's for Codex" (or Cursor, Claude Code, a Claude chat) | Wording and run notes fit that agent |
 | "This prompt made the agent … Fix it" | Diagnosis and the smallest repair |
 
@@ -657,6 +687,10 @@ each time it looks.
 Usually, yes. Current agents carry out everything a prompt says, so every extra sentence is extra
 work, and some of it is work you did not want. If a run shows that something was missing, say
 what, and it gets added. If you want the heavier treatment from the start, ask for "full".
+
+**The result was correct but dull. What can I do?**
+Look at the first lines of the prompt. If they don't say what you were hoping for, tell the skill in
+your own words and it opens the prompt with that.
 
 **It asked whether I want a prompt or the result. Why?**
 Because the ask named the thing itself and the session could have produced it. Say "a prompt to…"
@@ -673,8 +707,9 @@ On purpose. The prompt is written to stand alone, and the conversation holds the
 left out. A session that saw them would tend to build them.
 
 **Why did it not suggest several sessions?**
-One of the three conditions failed: the job was not big enough, most parts would have waited for
-one another, or its parts share files. Ask for several sessions and they go in.
+Fewer than three big pieces could be built at the same time: the job was not big enough, most parts
+would have waited for one another, or its parts share files. The prompt says so in a line. Ask for
+several sessions and they go in.
 
 **Can it update me every few minutes?**
 No. It looks when the session stops and whenever you ask, because timed checks only spend tokens.

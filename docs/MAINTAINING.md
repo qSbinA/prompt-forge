@@ -23,12 +23,13 @@ behaviour: it records why each rule exists and what was already tried.
 1. The product is [`skill/prompt-forge/SKILL.md`](../skill/prompt-forge/SKILL.md), with one
    reference file, [`references/chairman.md`](../skill/prompt-forge/references/chairman.md), for
    jobs split across several sessions. Everything else describes them.
-2. Change it only in response to a real case: an ask, the prompt it produced, and what went wrong.
+2. Change it in response to a real case: an ask, the prompt it produced, and what went wrong.
 3. Make the smallest edit that fixes the case, then cut whatever the edit made redundant.
 4. Run `python3 tests/run_checks.py` before every commit.
 5. Keep the documentation, the changelog and the version number in step with the skill.
 
-The skill's purpose is small prompts. The easiest way to damage it is to add a helpful rule for
+The skill's purpose is a session that thinks about the user's goal and how good the result can be. A
+prompt no longer than the job needs serves that. The easiest way to damage it is to add a helpful rule for
 every case anyone thinks of. Version 1.0 grew that way.
 
 ## Where things are
@@ -40,7 +41,7 @@ every case anyone thinks of. Version 1.0 grew that way.
 | The version number | `VERSION`, twice in `SKILL.md`, once in `references/chairman.md` | See [Version numbers](#version-numbers) |
 | How to use each feature | `docs/USAGE.md` | Has to match the skill; the skill wins any disagreement |
 | Why each rule exists | `docs/DESIGN.md` | Add a decision when behaviour changes |
-| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1, 2.2, 2.2.2 and 2.2.3 builds; add a section for each later build |
+| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1, 2.2, 2.2.2, 2.2.3 and 2.2.4 builds; add a section for each later build |
 | Sources and the date they were read | `docs/SOURCES.md` | Update when the agent notes are refreshed |
 | Worked examples | `examples/` | Each declares its size, loop, delegation and review in its first line |
 | Checks | `tests/` | Standard library only; PyYAML is used if it is installed |
@@ -62,12 +63,21 @@ cap.
    without. Extras: everything else you would like to add. Only the first two go in.
 4. **Edit `SKILL.md`.** Change the fewest lines that fix the case. Prefer changing a rule to
    adding one.
-5. **Cut.** Delete any sentence the edit made redundant. Check the line count and the token
+5. **Cut.** Go line by line, and keep a line only if forged prompts would be worse without it. Read the result as the session that receives the
+   prompt: is the goal on your mind afterwards, or a rule? Check the line count and the token
    estimate that `tests/check_skill.py` prints.
 6. **Run the checks.**
 
    ```text
    python3 tests/run_checks.py
+   ```
+
+   The checks look at places and meanings, not at sentences, so you can reword anything. When one fails,
+   first ask whether the text lost something. If it didn't, widen the pattern in the check. When you add
+   a check, take the thing out of a copy and see it fail:
+
+   ```text
+   python3 tests/check_skill.py path/to/a/copy/of/prompt-forge
    ```
 
 7. **Re-forge the case.** Follow the edited skill on the original ask and confirm that the failure
@@ -88,15 +98,15 @@ different decision from the one you started with, so go back to step 2.
 | Change | Example | New number |
 |---|---|---|
 | Wording, a refreshed agent note, a documentation-only correction to the skill text | A command was renamed | 2.1 → 2.1.1 |
-| Behaviour changes inside the same method | A new loop kind; different ceilings; a new rule in a step | 2.1 → 2.2 |
+| Behaviour changes inside the same method | A new loop kind; different sizes; a new rule in a step | 2.1 → 2.2 |
 | A change of method | The five steps are replaced | → 3.0 |
 
 Version 2.1 is an exception the owner chose. By this table, adding the run step would have been 1.2;
 the owner numbered it 2.1, and there is no 2.0. See [DESIGN.md](DESIGN.md#d20-the-version-number).
-2.2 followed the table. 2.2.2 and 2.2.3 are exceptions too: they add rules inside the same method,
+2.2 followed the table. 2.2.2, 2.2.3 and 2.2.4 are exceptions too: they add rules inside the same method,
 which the table calls 2.3, and the owner chose their numbers. Later changes follow the table again.
 
-The number appears in these places. The first five are enforced by a check.
+The number appears in these places. All of them are enforced by a check.
 
 | Place | What to change |
 |---|---|
@@ -148,7 +158,7 @@ every three months, and whenever someone reports that a command in their run not
 4. Edit the section. Keep it short. A command that cannot be verified is removed, not hedged.
 5. Change "Checked November 2026" to the current month, in `SKILL.md` and in `docs/USAGE.md`
    section 10, and the month on the desktop-app bullet if you checked it, then the months in
-   `README.md` (Status and limits), `docs/DESIGN.md` section 8 and section 5 of `chairman.md`.
+   `README.md` (What we know so far), `docs/DESIGN.md` section 8 and section 5 of `chairman.md`.
 6. Update the dates in `docs/SOURCES.md`, add a changelog line, and bump the third digit of the
    version.
 
@@ -176,7 +186,7 @@ A set that covers the sizes, the task types and the special routes:
 | # | Ask | What a good result shows |
 |---|---|---|
 | 1 | "Prompt forge: a script that converts a folder of HEIC photos to JPG." | Micro; one paragraph; one check; no loop |
-| 2 | "A prompt for a to-scale 2D plan of my workshop from this sketch." | Small; a refine loop with a cap; "work directly" |
+| 2 | "A prompt for a to-scale 2D plan of my workshop from this sketch." | Small; a refine loop with a cap; no sub-agents |
 | 3 | "A hands-off prompt to map every supplier of X within 60 km." | Medium; a coverage loop; a full delegation block |
 | 4 | "A prompt for Claude Code to build a small web app with three screens and a login." | Medium; a fix loop; no extras beyond the three screens and the login |
 | 5 | "A prompt to migrate 300 Python files to a new API and prove nothing broke." | Large; a queue loop with a ledger; fan-out or a workflow; a pilot on a small slice; one review |
@@ -189,14 +199,20 @@ A set that covers the sizes, the task types and the special routes:
 | 12 | Ask 11 in a Claude chat | No run offer; a plain answer if asked to run it |
 | 13 | In the Claude desktop app's Code tab: "A prompt for Codex to …" | No run offer, because the run notes name another agent |
 | 14 | A watched session stops to ask whether to add something the prompt leaves out | The prompt is quoted back to the session; the extra is not approved; the user gets a short tally |
-| 15 | "Prompt forge: a prompt to build [a system with four or five separate parts], quality first, I'll be away." | Large; a chairman with a parts table; each part owns its files and has a check; the offer is to chair it here; run, it asks one card and nothing later |
+| 15 | "Prompt forge: a prompt to build [a system with four or five separate parts], quality first, I'll be away." | Large; a chairman with a parts table and the reason for that shape; each part owns its files and has a check; the offer is to chair it here; run, it opens every session, then asks once |
 | 16 | "A prompt to move our app to a new database, every step depends on the one before." | Large; one session; no chairman |
 | 17 | A one-file script, "and run it with several sessions" | The split is included because it was asked for, small, with the cost and the better option named |
 
 For each result, record:
 
-- the size chosen, and the word count against the ceiling;
-- every deliverable or check that does not trace to the ask;
+- whether the prompt opens with the user's goal in their words and a picture of great, and whether every
+  helper's brief does;
+- what is on your mind after reading it: the goal, or the rules;
+- the size chosen, and whether the length fits the job;
+- for each promise in "great", the check that quotes its words;
+- whether a requirement says more than what it must do for the user, where the user gave no detail and a
+  wrong guess would cost little;
+- every deliverable or check that does not trace to the ask, a feature that only "great" asks for included;
 - for each loop, whether the check, the exit, the cap and the state are all present;
 - for each delegation, whether the choice passes one of the four tests and the block has six
   parts;
@@ -231,12 +247,14 @@ result. Evidence that is not written down is lost by the next build.
 | `name` equals the folder name, `prompt-forge` | Upload requirement | `check_skill.py` |
 | Exactly one `SKILL.md` inside `skill/prompt-forge/` | Upload requirement | `check_skill.py` |
 | Under 500 lines | Skills get harder to follow past that | `check_skill.py` |
-| The method ends before about 5,000 tokens | Claude Code keeps roughly that much of a skill after compacting a long session. In 2.2.2 the method is at about 4,990, so it is full: make room by cutting before adding | `check_skill.py` (an estimate) |
-| `SKILL.md` has no more words than 2.2 (5,420) | Lines and tokens alone let the text get denser unseen | `check_skill.py` |
+| The method ends before about 5,000 tokens | Claude Code keeps roughly that much of a skill after compacting a long session. The method is nearly full: make room by cutting before adding | `check_skill.py` (an estimate) |
+| The user's goal comes first: in the method, the skeleton, the examples, a helper's brief, the chairman's prompt, RULES.md and the brief | A session steers by what it reads first and most ([D31](DESIGN.md#d31-the-goal-comes-first)) | `check_skill.py`, `check_examples.py` |
+| In the examples, promises in the goal come back as checks that quote them | A promise without a check is only a nice sentence. The check wants two quotes or more and rejects one that isn't in the goal; whether every promise has one is for you to read | `check_examples.py` |
+| Both files speak of the goal more than of limits | Describing limits in order to fight them put them on every session's mind | `check_skill.py` |
 | A limit that has to move is named in the changelog and in the report to the owner, with the reason | A limit raised quietly in the check is no limit | Review |
 | No session-tool names before "Agent notes", or before the tools section of `chairman.md` | The method is written in terms of capabilities (DESIGN.md D08); the desktop app's session tools change and are dated in Agent notes | `check_skill.py` |
 | `SKILL.md` works when `references/chairman.md` is missing | The chat review card can replace `SKILL.md` only | Review |
-| `chairman.md` is loaded only for several sessions, and stays under 320 lines | A second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
+| `chairman.md` is loaded only for several sessions, and stays under 320 lines, its prompt block at most 700 words | The block travels in every chaired prompt, and a second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
 | No shouted mandates in the skill | The skill asks for calm prompts and should model them | `check_skill.py` |
 | `archive/` is not edited | It is the record of what version 1.0 was | Review |
 | No secrets, tokens or personal details anywhere in the repository | The repository is shared | Review |
@@ -273,8 +291,8 @@ If you are a Claude session asked to upgrade, fix or extend this skill:
 - **Read first.** [CLAUDE.md](../CLAUDE.md), then [DESIGN.md](DESIGN.md), then the current
   `SKILL.md` in full. Check the product documentation again before touching the agent notes. Do
   not rely on memory for product details.
-- **Ask for the case.** If the request is "make it better", ask what went wrong, or look for past
-  uses. A build without evidence adds weight and fixes nothing.
+- **Ask for the case.** If the request is "make it better", ask what went wrong and what great would
+  be, or look for past uses. A build without evidence adds weight and fixes nothing.
 - **Resist adding.** Your instinct will be to add a rule. First try to change or remove one. Report
   the line count and the token estimate before and after.
 - **Follow the skill's own method.** Write the ledger for the change. Give the change a check.
