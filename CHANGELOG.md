@@ -4,6 +4,75 @@ Every notable change to Prompt Forge. The rules for version numbers are in
 [docs/MAINTAINING.md](docs/MAINTAINING.md#version-numbers), and the reasons behind the changes are
 in [docs/DESIGN.md](docs/DESIGN.md).
 
+## [2.2.4] - 2026-12-28
+
+Every session that gets a prompt now thinks about what the user wants and how good it can be. In 2.2.3
+the rules about limits had taken the first place, and sessions went looking for limits nobody had set.
+The reasons are in [D30 and D31](docs/DESIGN.md#d31-the-goal-comes-first).
+
+### Changed
+
+- **The goal comes first, in the user's words,** with what a great result looks like for them. The same
+  passage opens the prompt, every helper's brief, every session's brief, the rules file all sessions share, and the progress
+  note.
+- **"Your call" replaces "Boundaries".** The agent makes each listed thing as good as it can be, makes
+  small improvements and says so, and suggests anything bigger.
+- **The skill adds no limits of its own** on helpers, sessions, money or the computer. Its only caps stop
+  an agent from going in circles. What the user set goes, in their words, to whoever does the work it touches. What is
+  permanent, paid or private waits for a yes.
+- **Checking follows what a mistake would cost.** Something seen at a glance is used once and looked at;
+  money, data, safety or a physical part gets an independent review. A reviewer also names the one change
+  that would improve the result most.
+- **A missing answer** gets the choice that serves the goal best and can still be undone, not the most
+  careful one.
+- **The work chooses the team:** one session, a chairman with three to six, or the pyramid, by how many big
+  pieces can be built side by side. The prompt says why.
+- **The chairman's guide is lighter.** Its prompt block went from 948 to 700 words. The sessions
+  open first, and the questions come after, in an ordinary message instead of a card. The run's
+  files live beside the project, not in it, and the user gets something to look at early.
+- **Something paid or permanent that would clearly make the result better becomes a question,** not a line
+  under Left out.
+- **Every promise in "what great looks like" gets a check in its own words:** "in ten seconds" gets timed. A
+  feature that only that picture asks for is offered as an extra.
+- **Shorter requirements.** Each says in a line or two what it must do for the user, and the agent designs
+  the rest. Before delivery the draft is cut line by line.
+- **The sizes give usual lengths, no ceilings.** A prompt is as long as its job needs.
+- **The release checks** look at places and meanings instead of exact sentences, and above all that the
+  goal comes first. The cap of 5,420 words on `SKILL.md` is gone; the 500 lines and 5,000 tokens stay.
+- The four examples in `examples/` were rewritten to match. In the skill, a whole Medium prompt, a booking
+  page for a street's cargo bike, takes the place of the block for a larger build.
+
+### Added
+
+- **A license:** free to use, change and share, never for sale (MIT with the Commons Clause).
+- Rows in the repair table for a session that plays safe or delivers something dull, for one that holds
+  back over limits nobody set, and for one that checks longer than it builds.
+
+### Known limits
+
+- **The prompts got longer.** In a small check, made before the shorter requirements and the line-by-line cut,
+  they had 490 words against 354 for a small ask, 1,323 against
+  800 for a medium one and 3,037 against 1,599 for a large one. The judges scored their length lower than
+  2.2.3's.
+- **The lead over 2.2.3 is about the goal and little else.** On four asks, one forge each, 2.2.4 scored 5.8 of
+  80 points more on average; without the points for the goal about 1 is left, which is no difference. On
+  the large ask the two tied.
+- **The second round, with the shorter text,** had two new asks: a tie on the small one and a slight edge for
+  2.2.4 on the medium one. All four judges would send 2.2.4's prompt. Without the points for the goal, 2.2.3 is
+  1.4 ahead. The prompts are still longer, 431 words against 350 and 1,117 against 799, they had the agent
+  wait for answers before starting, and one missed a fact that mattered. The two sentences added for the
+  last two are not tested.
+- **Nobody ran the prompts of either round.** No real build has been compared yet, and the first large one with 2.2.4 is
+  still ahead. That sessions really think more about the goal is not measured.
+- **One large prompt was forged with the final text,** for six sessions, four of them teams, and read cold by
+  one fresh reader as the lead. It found nothing that would stop the run. Three sentences in the chairman's
+  guide were changed after that reading and are not tested.
+- **A last review of the finished text** led to four small wording fixes: one owner for a device there is only
+  one of, a named starting branch, one rule for when an area is a team, and a `/goal` example without a turn
+  limit. The lines saying the lead decides how much runs at once were taken out. They are not tested either.
+- The pyramid has not been run on a job large enough to fill it.
+- By the table in `docs/MAINTAINING.md` this would be version 2.3. The owner chose 2.2.4.
+
 ## [2.2.3] - 2026-12-28
 
 The same plan each time, limits checked before each step, and a third level for very large jobs.

@@ -29,7 +29,7 @@ def main() -> int:
         return 1
     # Links in the changelog are relative to the repository root; a release page needs them absolute.
     server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
-    repository = os.environ.get("GITHUB_REPOSITORY", "sbina6/prompt-forge")
+    repository = os.environ.get("GITHUB_REPOSITORY", "qSbinA/prompt-forge")
     base = f"{server}/{repository}/blob/v{version}"
     body = re.sub(r"\]\((?!https?://)([^)#][^)]*)\)", rf"]({base}/\1)", body)
     print(body)

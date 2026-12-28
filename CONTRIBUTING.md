@@ -50,7 +50,7 @@ considered.
 - **Say how you tested.** A script, your own reading, or an independent run are different levels of
   evidence. Name the one you used.
 - **Keep it calm.** The skill text explains its rules and does not shout them.
-- **No private material.** This repository is shared with colleagues.
+- **No private material.** This repository is public.
 
 ## Where things are
 

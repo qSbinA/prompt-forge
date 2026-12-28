@@ -5,8 +5,9 @@ was examined, what was read, how the draft changed, how it was checked, and what
 reasons behind the design are in [DESIGN.md](DESIGN.md). This file is the record of the process, so
 that the next person or the next Claude session can repeat it, improve on it, or see where it was
 weak. Version 1.1 comes first, then [version 2.1](#version-21-the-run-step),
-[version 2.2](#version-22-the-chairman) and
-[version 2.2.2](#version-222-learning-from-real-runs).
+[version 2.2](#version-22-the-chairman), [version 2.2.2](#version-222-learning-from-real-runs),
+[version 2.2.3](#version-223-prompts-run-for-the-first-time) and
+[version 2.2.4](#version-224-the-goal-comes-first).
 
 ## How version 1.1 was made
 
@@ -480,13 +481,13 @@ expectations, and 119 passed at the time they ran. Both failures were the same r
 - **Pushing.** The work was committed on the `prompt-forge-2.1` branch. The first pushes failed: the
   computer had no GitHub sign-in, and then a token without write access to the repository. The
   owner updated the token, and the branch was pushed.
-- **The pull request.** [Pull request #3](https://github.com/sbina6/prompt-forge/pull/3) was opened
+- **The pull request.** [Pull request #3](https://github.com/qSbinA/prompt-forge/pull/3) was opened
   against `main` and its check passed. The session's own safety check refused the first attempt to
   merge it; after the owner told the session to finish the job, it was merged on 10 December 2026.
 - **The release.** The token could not start workflows, and the safety check refused pushing a
   `v2.1` tag, so the release workflow was started from the Actions tab in the owner's signed-in
   Chrome. It ran the checks, built the zip and published
-  [v2.1](https://github.com/sbina6/prompt-forge/releases/tag/v2.1), marked as the latest release.
+  [v2.1](https://github.com/qSbinA/prompt-forge/releases/tag/v2.1), marked as the latest release.
   The zip was downloaded again and its `SKILL.md` compared with the repository's: they match.
 - **The repository page.** These notes were brought up to date in a second, small pull request, and
   the repository's description and topics were set.
@@ -837,3 +838,189 @@ the proof and the saved state, not in the result.
 - Judges, forgers and builders are the same kind of model.
 - Times are rough, because several runs shared one machine.
 - The practice runs used the first draft of the text, except the last.
+
+## Version 2.2.4: the goal comes first
+
+**Date:** 28 December 2026. The work had two halves: a beta that stopped the skill from adding limits,
+and the finished version, which turns the attention to the goal. The beta was never released.
+
+### 2.2.4: the beta, limits only from the user
+
+#### The beta: what was tried
+
+- **One large app ask without any limit,** written by the owner, with a sheet of facts about the
+  project and a small computer that also runs other programs. Forged three times with 2.2.3, three
+  times with a first draft and three times with this text. Two judges per round counted the limits
+  nobody had asked for, without knowing the version.
+- **An ask that names limits,** a disk line among them: once with the first draft, twice with this text.
+  **A very large ask with limits but no number:** once with the first draft.
+- **Two small asks,** three forges in all.
+
+#### The beta: what came out
+
+Average of two judges and three prompts each, last round:
+
+| Limits nobody asked for, per prompt | 2.2.3 | 2.2.4-beta |
+|---|---|---|
+| On the work itself (helpers, builds, rounds, disk, memory) | 5.3 | 2.8 |
+| Bans and permission steps | 4.2 | 1.7 |
+| Paperwork (message length, how sessions open and report) | 0.3 | 3.7 |
+| Prompts with a fixed number of helpers | 3 of 3 | 0 of 3 |
+| Prompts that cap or watch the machine | 3 of 3 | 0 of 3 |
+| Score of 10 | 7.3 | 8.3 |
+| Shape | one session, 3 of 3 | pyramid, 3 of 3 |
+| Words in the prompt | about 1,640 | about 3,840 |
+
+- **The first draft did not do it.** Its caps on helpers and builds were gone, but the total stayed level
+  (9.5 before, 10.0 after), because it moved to the chairman's text, which had numbers and permission
+  steps of its own. Those were cut for this text.
+- **Named limits were kept** in every prompt. With the first draft the disk line was read before
+  sessions and builds only, and it planned eight sessions on 1 GB of room. With this text both prompts
+  chose one session because of the line, and read it before each install, build and full test run.
+- **Small asks:** no change in size. The count of rounds is gone from them.
+
+#### The beta: what was not done
+
+- Nothing was built with these prompts, and no session was opened. The scores come from reading.
+- Three forges per version, one ask, and judges of the same kind of model as the forgers.
+- The two checks of named limits with this text were read by the author, not by a blind judge.
+- The very large ask was not forged again after the first draft.
+- No fresh reader for the Large prompts: the forgers had no sub-agents.
+
+The first two rows fell, but the prompts still talked about limits, now in the skill's own
+rules on how sessions speak to each other. The beta answered the complaint and did not cure it.
+
+### 2.2.4: from limits to the goal
+
+The owner put it this way: "Every session that gets a prompt from Prompt Forge should think about my goal
+and how good the result can be." Eleven points came with it, from the order of a brief to the release
+checks.
+
+The work was led the way the beta's own guide describes: one session led, and others wrote the
+skill, the chairman's guide, and the checks and documents, each in its own worktree. Another read
+the older versions' prompts, and one that wrote none of it judged. What slowed that run down went
+straight into the guide.
+
+- **The skill** opens with what the user wants and what great looks like, and carries that passage into
+  every brief. The word "limit" is all but gone from it.
+- **The chairman's guide** chooses the shape by the work, opens the sessions before it asks anything, and
+  checks each part by what a mistake would cost.
+- **The release checks** were rewritten. The old ones looked for dozens of exact phrases. The new
+  ones were tried on the 2.2.3 text, which fails nine of the ten that ask for the goal first, and on
+  copies of the finished text with one thing taken out or put wrong at a time. All 25 faults were
+  caught. The first round of this missed four, and those checks were tightened.
+- **The four examples** were rewritten by hand to match. After the skill's last changes their checks were
+  rewritten once more, so that each quotes the promise it proves.
+
+### 2.2.4: what the old prompts showed
+
+One session read 19 prompts forged with 2.2.3 and the beta. It knew which was which, so this is a reading
+and not a blind test. "Build only what is listed" stood in all 15 build prompts. Seven of eight
+one-session Large prompts had 1,590 to 1,610 words, and four Medium and research ones 800 to 803. One
+RULES.md held a line about limits and eleven rules of procedure, and nothing about what the user wanted.
+
+The judge also read the four new examples cold. Each opening told it what to aim for. In each, one promise
+of the goal passage had no line behind it, and the examples were corrected for that. The judge has not
+read them again.
+
+### 2.2.4: the small check before the release
+
+Four asks, forged once each with 2.2.3, the beta and 2.2.4. The versions were hidden and the order varied. Two
+fresh judges scored each ask out of 80, and a third the large one, where the first two disagreed on first
+place. A lead under 3 points counts as a tie; that rule was written before anything was forged.
+
+This first round used the text before its last changes. Those came out of it and are listed below the
+results.
+
+| Ask | 2.2.3 | Beta | 2.2.4 | Against 2.2.3 |
+|---|---|---|---|---|
+| Small | 65.7, 68.0 | 68.6, 71.5 | 71.3, 73.0 | ahead by 5.6 and 5.0 |
+| Medium | 61.5, 63.0 | 68.0, 68.0 | 68.0, 69.5 | ahead by 6.5 twice |
+| Research | 62.5, 62.0 | 68.5, 68.5 | 73.0, 72.5 | ahead by 10.5 twice |
+| Large, parts side by side | 68.0, 63.0, 65.5 | 55.5, 60.0, 59.5 | 66.0, 70.5, 68.0 | tie: -2.0, +7.5, +2.5 |
+
+On average 2.2.4 is 5.8 points above 2.2.3 and 4.9 above the beta. With the beta it ties on the small and the
+medium ask.
+
+| Mean of nine judgements, 0 to 4 | 2.2.3 | Beta | 2.2.4 |
+|---|---|---|---|
+| The goal and what great looks like | 2.9 | 3.0 | 4.0 |
+| Proof | 3.3 | 3.7 | 3.5 |
+| Shape | 3.3 | 3.3 | 3.5 |
+| Where the attention goes | 3.3 | 3.0 | 3.3 |
+| Faithful to the ask | 3.0 | 3.5 | 3.6 |
+| Length | 3.5 | 2.9 | 2.9 |
+| Can start at once | 3.6 | 3.5 | 3.6 |
+| The notes around the prompt | 3.4 | 3.4 | 3.2 |
+
+| Words in the prompt | 2.2.3 | Beta | 2.2.4 |
+|---|---|---|---|
+| Small | 354 | 349 | 490 |
+| Medium | 800 | 803 | 1,323 |
+| Research | 800 | 800 | 1,254 |
+| Large | 1,599 | 3,411 | 3,037 |
+
+- **Better:** the goal, and being faithful to the ask.
+- **Worse:** the prompts are longer, well past the usual words the skill itself names for the small and medium
+  sizes, and the notes around them scored a little lower.
+- **How much of the lead is the goal.** It has the highest weight in the score, and it is what 2.2.4 was
+  written for. Without it the lead over each older version is about 1 point, which is no difference.
+- **What it can't show.** One forge per ask, so chance is not measured. Nobody ran a prompt. Judges and
+  writers are the same kind of model.
+
+**What changed after it.** Promises get a check in their own words when the ledger is made. A feature that
+only the picture asks for is an Extra. A requirement is a line or two, and the draft is cut line by line.
+A whole Medium example, a street's cargo bike, replaced the block for a larger build.
+
+### 2.2.4: the second round, after those changes
+
+Two asks the skill's writers had not seen, kitchen timers and a pub quiz, forged once each with 2.2.3 and with
+the changed text. Two blind judges per ask, with the order swapped, and the same rule for a tie. Two
+judges were lost to a network error and replaced by fresh ones.
+
+| Ask | 2.2.3 | 2.2.4 | Lead of 2.2.4 | Words, 2.2.3 and 2.2.4 |
+|---|---|---|---|---|
+| Small | 70.0, 70.0 | 72.5, 71.5 | tie: +2.5, +1.5 | 350, 431 |
+| Medium | 68.5, 66.5 | 71.0, 70.5 | a slight edge: +2.5, +4.0 | 799, 1,117 |
+
+| Mean of four judgements, 0 to 4 | 2.2.3 | 2.2.4 |
+|---|---|---|
+| The goal and what great looks like | 3.0 | 4.0 |
+| Proof | 3.5 | 3.5 |
+| Shape | 3.8 | 3.8 |
+| Where the attention goes | 3.5 | 3.5 |
+| Faithful to the ask | 3.4 | 3.5 |
+| Length | 3.5 | 3.1 |
+| Can start at once | 3.9 | 3.1 |
+| The notes around the prompt | 3.5 | 3.3 |
+
+- **Better:** the goal. All four judges would send 2.2.4's prompt, each by a small margin. They named the picture
+  of the moment of use, and the checks that test it.
+- **Worse:** the prompts are still longer, and they had the agent wait for an answer before it built anything.
+  The one for the timers never said that a browser blocks sound until someone taps, which decides
+  whether the alarm rings. 2.2.3's did.
+- **Without the goal criterion** 2.2.3 is 1.4 points ahead on average. So this version's gain is the goal, and it
+  has a price.
+- **What changed after it.** Two sentences were added to the skill, for starting sooner and for facts that
+  matter. That text has not been tested.
+- **What it can't show.** The same as the first round, with fewer asks and no large one. The leads are smaller than
+  before, but the asks differ, and the two texts of 2.2.4 were not compared with each other.
+
+### 2.2.4: one large prompt with the final text
+
+A 3D museum of flight with eight halls, forged once: 2,777 words, six sessions and a spare, four of them
+teams. One fresh reader took it as the lead that receives it. The first look was one session's job, every
+part had the user's words and its own "Great when", and nothing contradicted enough to stop the run. One
+gap was real: the teams were told they could start on a thin core that lacked pieces they needed. The
+guide now says that such pieces stand in the waiting part's row and are built first, what of a common look
+is shared, and that the first look opens a brief. Those three sentences are not tested, and nobody ran
+the prompt.
+
+### 2.2.4: what was not done
+
+- **No real build has been compared yet,** and the first large one with 2.2.4 is still ahead. A full
+  comparison with more asks and several forges each has not been done either.
+- The examples in `examples/` have not been run by an agent.
+- The checks look for words near each other. They notice when the goal goes missing, not when a passage
+  about it is dull.
+- No Codex, Cursor or terminal run, and no test of when the skill starts by itself.
