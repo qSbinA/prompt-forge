@@ -40,7 +40,7 @@ every case anyone thinks of. Version 1.0 grew that way.
 | The version number | `VERSION`, twice in `SKILL.md`, once in `references/chairman.md` | See [Version numbers](#version-numbers) |
 | How to use each feature | `docs/USAGE.md` | Has to match the skill; the skill wins any disagreement |
 | Why each rule exists | `docs/DESIGN.md` | Add a decision when behaviour changes |
-| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1, 2.2 and 2.2.2 builds; add a section for each later build |
+| What was done and tested | `docs/BUILD-HISTORY.md` | Records of the 1.1, 2.1, 2.2, 2.2.2 and 2.2.3 builds; add a section for each later build |
 | Sources and the date they were read | `docs/SOURCES.md` | Update when the agent notes are refreshed |
 | Worked examples | `examples/` | Each declares its size, loop, delegation and review in its first line |
 | Checks | `tests/` | Standard library only; PyYAML is used if it is installed |
@@ -93,8 +93,8 @@ different decision from the one you started with, so go back to step 2.
 
 Version 2.1 is an exception the owner chose. By this table, adding the run step would have been 1.2;
 the owner numbered it 2.1, and there is no 2.0. See [DESIGN.md](DESIGN.md#d20-the-version-number).
-2.2 followed the table. 2.2.2 is a second exception: it adds rules inside the same method, which the
-table calls 2.3, and the owner numbered it 2.2.2. Later changes follow the table again.
+2.2 followed the table. 2.2.2 and 2.2.3 are exceptions too: they add rules inside the same method,
+which the table calls 2.3, and the owner chose their numbers. Later changes follow the table again.
 
 The number appears in these places. The first five are enforced by a check.
 
@@ -236,7 +236,7 @@ result. Evidence that is not written down is lost by the next build.
 | A limit that has to move is named in the changelog and in the report to the owner, with the reason | A limit raised quietly in the check is no limit | Review |
 | No session-tool names before "Agent notes", or before the tools section of `chairman.md` | The method is written in terms of capabilities (DESIGN.md D08); the desktop app's session tools change and are dated in Agent notes | `check_skill.py` |
 | `SKILL.md` works when `references/chairman.md` is missing | The chat review card can replace `SKILL.md` only | Review |
-| `chairman.md` is loaded only for several sessions, and stays under 280 lines | A second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
+| `chairman.md` is loaded only for several sessions, and stays under 320 lines | A second file everybody reads was a cause of version 1.0's weight | `check_skill.py` (the size) |
 | No shouted mandates in the skill | The skill asks for calm prompts and should model them | `check_skill.py` |
 | `archive/` is not edited | It is the record of what version 1.0 was | Review |
 | No secrets, tokens or personal details anywhere in the repository | The repository is shared | Review |

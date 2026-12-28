@@ -1,8 +1,8 @@
 # Chairman: one lead session, many sessions under it
 
 Read this when `SKILL.md` step 4 ("Sessions under a chairman") says the job fits, or the user asks
-for several sessions. It belongs to version 2.2.2. Most rules come from a real run in which one lead
-session directed 13 others; the reasons say what happened.
+for several sessions. It belongs to version 2.2.3. Most rules come from a real run in which
+one lead session directed 13 others; the reasons say what happened.
 
 The chairman plans, briefs, answers, reviews, joins and merges. Each part is built by a session of
 its own, with a full, fresh context. Quality comes from the split of roles: no part is merged on
@@ -15,8 +15,13 @@ a record time.
 - **A part** is a session's worth of work: too big to be one milestone of a longer session, with
   files only it edits and a check it can run alone. Merge smaller pieces into a neighbour. Steps
   that build on each other stay in one part.
-- **How many.** As many as there are such parts, usually three to six, at most five working at
-  once (standby and short repairs don't count). Fewer when builds are heavy or the machine is small.
+- **How many.** As many as there are such parts, usually three to six, at most five working at once
+  (standby and short repairs don't count). More than six is more than one chairman reviews well:
+  group them into teams (section 6). Fewer when builds are heavy or the machine is small.
+- **Does it fit the machine?** A gate, before each session opens and each build starts: free now,
+  less what this step was measured to use, stays above the user's line. Measure with the first
+  worktree and the first build. If only one session fits at a time, it isn't a job for sessions: go
+  back to one.
 - **Order by need, not by round.** A part that needs only a value or format from another starts
   now, from the written interface. A part that calls another's code waits until that is merged,
   whatever else is still running.
@@ -29,9 +34,11 @@ a record time.
   with an early review of the core, unless the user asked for several outright: splitting would add
   cost and no speed.
 - **Owned files cover the done-list.** Walk each part's "passes when" and name every file it has to
-  touch, settings and registries included. Grant a small edit in a shared file now; permission sent
-  later arrives after the part has worked around it. Give the start command, sample data and the
-  run through all parts an owner too; that run starts once two parts are merged, not last.
+  touch, settings, registries and the start-up included, and every other part it needs: a check
+  that uses a screen or choice another part builds waits for that part or moves to its owner. Grant
+  a small edit in a shared file now; permission sent later arrives after the part has worked around
+  it. Give the start command, sample data and the run through all parts an owner too; that run
+  starts once two parts are merged, not last.
 - **Walk whole uses across all parts**, including one stopped midway, one that fails halfway and
   one that is refused. Two parts can each meet their brief and still cancel each other out.
 - **Models.** Leave the model alone for parts that need judgment. A narrow part with a scripted
@@ -67,8 +74,8 @@ Set up, all in this first turn:
 2. Ask me once, on one question card, for everything you need from me until the end: how many
    sessions, spares included; what gets installed; what you'll touch outside the project ([devices,
    accounts, paid services]); [decisions only I can make]; whether to merge into [main], push, and
-   archive the sessions at the end. Do the installs I allowed at once, licence and computer
-   prompts first, without ending this turn. As soon as no prompt is left, tell me I can leave.
+   archive the sessions at the end. Do the installs I allowed at once, licence and computer prompts
+   first, without ending this turn.
 3. Make branch `[job]` with a worktree for yourself; in a new folder, `git init` and a first commit
    come before that. Run the existing checks and note the count per suite, so a skipped test
    shows later.
@@ -84,7 +91,7 @@ Set up, all in this first turn:
 7. Still in this turn, open a session for every part, later ones too, and [2] spares for repairs
    and late work: you may not be able to open any later. At most [5] work at once. A part that must
    wait, and each spare, gets one line: "Reply READY here and end your turn; your brief comes as a
-   message." Then end your turn.
+   message." Once all are open and no prompt is left, tell me I can leave. Then end your turn.
 
 After that card, don't ask me to type, confirm or start anything. New work goes by message to a
 spare, or to a session whose part is merged. Where my answer doesn't cover something, take the
@@ -136,7 +143,8 @@ The chairman writes these. A brief is complete at 400 to 700 words; a wrong or m
 is the costliest mistake in the whole run, because a message to a busy session may be read late: in
 the real run, when its turn ended.
 
-**RULES.md**, once for all. Start from this and add the project's own limits:
+**RULES.md**, once for all. It opens with the user's limits, every one, copied word for word, not
+retold: a builder who isn't told the number can't keep it. Then this:
 
 - Your files only. If another file has to change, list it with the exact lines in your report.
   Interfaces belong to the chairman. You may read the other sessions' committed branches; check
@@ -264,3 +272,38 @@ agent teams switched on by the user, Claude can start teammates itself, but they
 so split the files strictly. Without them the prompt's sub-agent fallback applies.
 
 **Codex, Cursor, a Claude chat:** the fallback applies. Say so in the run notes.
+
+## 6. Teams: a third level
+
+For a job with more than six parts, or with a part that itself splits into three or more sizeable
+pieces that can be built side by side in their own files. Otherwise leave it out: each level retells
+the one above it, and that costs time and detail.
+
+- **Three levels, no more.** Chairman, team leaders, workers. A team is one area (say design, data,
+  engines, screens): two to five teams. Its leader is one of the chairman's sessions, opened with
+  the others in the first turn. Its workers are the leader's own sub-agents, two to four at once: a
+  leader's turn is begun by a message, and the app may refuse to open sessions there.
+- **The leader** splits the team's work, writes each worker's brief, checks and joins what comes
+  back, and has a fresh sub-agent review it before reporting DONE. It builds only what is too small
+  to hand out. In its brief, "no sessions of your own" stands, and "you may start up to [n]
+  sub-agents, one level deep" is added.
+- **The chairman** no longer reviews each piece. It checks each team's joined result, reads for what
+  crosses teams, and spends its fresh reviewers on the joins and the costly parts.
+- **Limits go down as a file.** The user's limits stand word for word at the top of RULES.md. Each
+  leader pastes that part unchanged into every worker's brief. A shared amount is divided per team
+  by the chairman, and per worker by the leader.
+- **What crosses teams** (interfaces, start-up, navigation, settings, the run through everything) is
+  a table in PLAN.md: the thing, its one owner, who uses it, the check of the real pair. A team that
+  needs a change asks the owner, by message, and goes on.
+- **Workers in a row.** Follow-up work and repairs go to the leader of that area, whose session
+  knows the files. It does small ones itself and gives larger ones to a new worker, with the notes
+  the last one left in the team's file: a sub-agent does one job and is gone. A checker is always
+  fresh.
+- **How big.** Teams at once times workers at once is what the machine and the plan have to carry:
+  start with two teams, measure, then open up. Say on the card how many run at the same time.
+- **The board** has a line per team; each leader keeps its own `[folder]/teams/[team].md` with its
+  workers, results and open points, so a fresh leader can go on.
+
+In the prompt's table add a column "Team", put the leader's brief in place of the part's, and give
+"Done when" one check per team besides the run through all of them. If sessions can't be opened,
+there are only two levels: the lead with sub-agents, team after team.

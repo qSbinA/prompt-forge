@@ -1,6 +1,6 @@
 # Using Prompt Forge
 
-This guide covers every feature of version 2.2.2 and how to use it. The behaviour itself is defined
+This guide covers every feature of version 2.2.3 and how to use it. The behaviour itself is defined
 in [`skill/prompt-forge/SKILL.md`](../skill/prompt-forge/SKILL.md). If this guide and the skill
 file ever disagree, the skill file is right and this guide needs fixing.
 
@@ -310,7 +310,7 @@ real cost.
 2. **The brief:** a self-contained task for each sub-agent. It cannot see the conversation, so the
    lead agent passes the goal, the inputs and paths, your limits word for word and what to return. A
    limit on the whole job, such as sign-ins, paid calls or money, is one number with one owner, or
-   is divided. While you are still there, a small trial compares it with the provider's own count.
+   is divided. While you are still there, a small trial compares how far the provider's own count rose.
    If they agree, the run goes on. If not, or if the agent can't see that count, it asks you, and
    only spending waits for your answer. Answers that cost something are saved, so later checks don't
    spend again.
@@ -422,7 +422,7 @@ with a reminder that a rerun repeats whatever the last run already did.
 | It did everything in one context, slowly | delegation was never requested | add a delegation block for the parallel or read-heavy parts |
 | It spawned sub-agents for trivia | the prompt invites delegation everywhere | say when not to delegate; cap the count |
 | It lost the thread on a long run | state lived only in the conversation | add a progress note, a ledger, commits at milestones |
-| A big job was slow and got shallow | one context carried every part | a chairman with a session per part, if the three conditions hold |
+| A big job was slow and got shallow | one context carried every part | a chairman with a session per part, if the four conditions hold |
 | Long waits, or it kept needing you | uneven tracks, slow checks in a row, questions spread over the run | even the tracks, overlap the checks, ask once at the start |
 
 If a prompt this skill produced misbehaves, please also
@@ -532,9 +532,11 @@ you are in becomes the **chairman**: it plans, writes a brief for each part, ope
 answers their questions, has each result checked, joins the parts and tells you where things stand.
 It builds nothing itself.
 
-**When it is used.** When all three hold: the job is Large and has at least three parts too big to
+**When it is used.** When all four hold: the job is Large and has at least three parts too big to
 be a milestone of one session; at least three of them can run at the same time, each with its own
-files and check; and what the parts exchange can be written down before they start. A phone app, a
+files and check; what the parts exchange can be written down before they start; and the computer can
+carry a copy and a test run of three parts at once, inside your limits. If that is unknown or close
+to a limit, it stays with one session, and the run notes say what decided. A phone app, a
 server and a device that meet at one API fit. A migration where each step needs the last, or an
 application whose parts all wait for one small core, stays in one session, because splitting it
 adds cost and saves no time. In that last case the prompt has the core reviewed early, and the run
@@ -573,6 +575,13 @@ ways. If you don't need a review of every part, say "one session, with sub-agent
 
 You get a few plain lines each time something lands: what works and what is next. Merging into your
 main branch, and any push, happen only if you allowed them on the card.
+
+**Very large jobs: teams.** With more than six parts, or a part that itself splits into three or more
+sizeable pieces, a level is added: the chairman, two to five team leaders, and two to four workers at
+once under each. The leaders are sessions; their workers are sub-agents inside the leader's session,
+which end when their job is done. Your limits reach every worker word for word. Below that size teams
+only cost time: on a small practice job they took about four times as long as one lead with helpers.
+They have not yet been tried with real sessions, so try them on something small first.
 
 **You are not asked to type anything later.** The app opens sessions only in a turn you began
 yourself, which is why they are all opened at the start and late work goes to a spare. If something

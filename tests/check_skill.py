@@ -109,7 +109,7 @@ def main() -> int:
             "5. If you can start a session the user can open", "start it fresh", "To watch, look only when",
         ],
         "sessions under a chairman": [
-            "### Sessions under a chairman", "Choose it when all three hold", "write the prompt from `references/chairman.md`",
+            "### Sessions under a chairman", "Choose it when all four hold", "write the prompt from `references/chairman.md`",
         ],
     }
     for label, keys in needles.items():
@@ -129,7 +129,7 @@ def main() -> int:
             "Once everything is merged and the quick checks pass, have one fresh sub-agent run them and review"],
         "limits reach the helpers whole": [
             "the user's limits word for word", "A limit on the whole job (sign-ins, calls, money) is one number with one owner, or divided",
-            "A small trial, while the user is there, compares it with the provider's own count",
+            "A small trial, while the user is there, compares how far the provider's own count rose",
             "if they agree, go on", "if not, or it can't be seen, only spending waits for the user",
             "A check that spends it runs once and saves its answer for later checks",
             "no command in the brief breaks it",
@@ -156,7 +156,16 @@ def main() -> int:
         "the fix table covers waiting": [
             "| Long waits, or it kept needing me | uneven tracks, slow checks in a row, asks spread over the run |",
             "| even the tracks, overlap the checks, ask once at the start |"],
-        "a small core means one session": ["for one small core (a milestone, not a session's work)"],
+        "a small core means one session": ["once any small core is in; if what then remains are milestones, use one session"],
+        # Added in 2.2.3 (DESIGN.md D27 to D29).
+        "the machine is a condition for sessions": [
+            "the machine can carry a copy and a test run of three parts at once", "Unknown or close to a limit counts as no",
+            "which condition decided, with its number"],
+        "a limit is a gate before the step": [
+            "is a gate before each step that uses it", "Clearing up after crossing it is still a breach",
+            "the real step is the trial"],
+        "everything shared has an owner": ["Each file or piece several tracks need", "Who builds each requirement, in which milestone", "don't the helpers get?"],
+        "very large jobs use teams": ["use teams, its section 6"],
     }
     for label, keys in new_rules.items():
         missing = [k for k in keys if k not in flat_body]
@@ -180,7 +189,7 @@ def main() -> int:
         chair = chair_path.read_text(encoding="utf-8")
         clines = chair.splitlines()
         info(f"chairman.md: {len(clines)} lines, about {len(chair) // 4} tokens")
-        report("chairman.md stays under 280 lines", len(clines) < 280, f"{len(clines)} lines")
+        report("chairman.md stays under 320 lines", len(clines) < 320, f"{len(clines)} lines")
         report("chairman.md names the skill's version", f"version {version}" in chair)
         clong = [i + 1 for i, l in enumerate(clines) if len(l) > 100 and not l.startswith("|")]
         report("chairman.md prose lines are at most 100 characters", not clong, f"lines {clong}" if clong else "")
@@ -193,9 +202,9 @@ def main() -> int:
             cwords = sm.words(cblocks[0])
             report("the chairman block is at most 950 words", cwords <= 950, f"{cwords} words")
         cparts = ["## 1. Split the job", "## 2. The prompt", "## 3. The two files every session gets",
-                  "## 4. Chairing it from this session", "## 5. Tools, by place"]
+                  "## 4. Chairing it from this session", "## 5. Tools, by place", "## 6. Teams: a third level"]
         cmissing = [k for k in cparts if k not in chair]
-        report("chairman.md has its five sections", not cmissing, f"missing {cmissing}" if cmissing else "")
+        report("chairman.md has its six sections", not cmissing, f"missing {cmissing}" if cmissing else "")
         ask_once = ["Ask me once, on one question card", "don't ask me to type, confirm or start anything",
                     "Still in this turn, open a session for every part", "spares for repairs"]
         flat = " ".join(chair.split())
@@ -210,6 +219,9 @@ def main() -> int:
             "merge advice names what it brings": ["If you name a merge for me to do, say everything it brings"],
             "a session can be stopped before it breaks a limit": ["about to break one of the user's limits"],
             "the card says to stay online": ["stay awake and online"],
+            "the machine gate": ["before each session opens and each build starts"],
+            "limits are copied whole": ["every one, copied word for word, not retold", "pastes that part unchanged into every worker's brief"],
+            "three levels at most": ["Three levels, no more", "the leader's own sub-agents"],
             "format or call decides who waits": [
                 "needs only a value or format from another starts now, from the written interface", "A part that calls another's code waits"],
         }
