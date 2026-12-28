@@ -1,13 +1,14 @@
 # Design: why Prompt Forge works the way it does
 
-This document records the reasoning behind versions 1.1, 2.1, 2.2 and 2.2.2: what was wrong with
+This document records the reasoning behind versions 1.1, 2.1, 2.2, 2.2.2 and 2.2.3: what was wrong with
 version 1.0, what the current documentation says about how agents behave, the principles that
 follow, and every design decision with the alternatives that were rejected. Version 2.1 added one
 decision, [D21](#d21-running-the-prompt-from-here-left-to-run-or-watched), and amended D01, D10,
 D14, D18 and D20. Version 2.2 added [D22](#d22-several-sessions-under-a-chairman) and amended D01,
 D05, D14 and D18. Version 2.2.2 came from six real runs. It added
 [D23](#d23-waiting-is-designed-out) to [D26](#d26-the-joints-come-early) and amended D05, D18, D20
-and D22. It is written for the owner, for colleagues who want to change the skill, and for future
+and D22. Version 2.2.3 came from the first runs of its prompts. It added
+[D27](#d27-the-machine-decides-too) to [D29](#d29-teams-a-third-level) and amended D20, D22 and D24. It is written for the owner, for colleagues who want to change the skill, and for future
 Claude sessions that are asked to build the next version.
 
 Source numbers such as (S2) refer to [SOURCES.md](SOURCES.md). The step-by-step account of how the
@@ -533,6 +534,9 @@ the 1.1 build now accepts real numbers such as 2.1.
 runs. It adds rules inside the same method, so the table would have called it 2.3. There is no
 2.2.1.
 
+**Version 2.2.3.** Again rules inside the same method, which the table would call 2.3. The owner
+asked for 2.2.3.
+
 ### D21 Running the prompt from here: left to run or watched
 
 **Context.** In December 2026 a user asked the skill, in the Claude desktop app, for a Large prompt
@@ -679,6 +683,9 @@ cuts; the reference is about 4,690 tokens, loaded only when used.
 starts early, and the sentence that called one session "likely faster" is gone from the reference,
 because it rested on paper estimates only. See [D26](#d26-the-joints-come-early).
 
+**Since 2.2.3** a fourth condition asks what the machine can carry, and very large jobs get teams. See
+[D27](#d27-the-machine-decides-too) and [D29](#d29-teams-a-third-level).
+
 ### D23 Waiting is designed out
 
 **Context.** Version 2.2.2 rests on six real runs, from about half an hour to over seven hours, read
@@ -775,6 +782,48 @@ and a check per rule that fails when the rule is taken out. See
 [BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs). What it does not show is
 in [Known limits](#8-known-limits).
 
+### D27 The machine decides too
+
+**Context.** One large app ask was forged four times with 2.2.2. Two prompts used one session with
+helpers and two a chairman with five sessions, on a computer with about 1 GB to spare. Only the
+chairman guide spoke of a small machine, and it is read after the choice.
+
+**Decision.** What the machine can carry is a fourth condition in the method, and unknown or close to a
+limit counts as no. The run notes name the condition that decided, with its number.
+
+**Considered.** Always asking the user about the machine, rejected as one more question on every large
+forge. **Cost.** A strong machine that nobody described gets one session; the note says what it needs.
+
+### D28 A limit is a gate
+
+**Context.** Two of those four prompts let a disk line be crossed and cleaned up afterwards, and one
+left four of the user's limits out of the helpers' rules. A run that began with 5 of 8 calls used
+spent one on a trial and stopped early.
+
+**Decision.** A limit on an amount is read before each step that uses it. RULES.md opens with the user's
+limits, copied whole. A trial compares the rise of the count, and the real step is the trial when too
+little is left for both. Each file or piece that several tracks need has one owner.
+
+**What it did not fix.** In three of four prompts one technical rule still stood only under
+Requirements, and about three shared pieces per prompt still had no named owner.
+
+### D29 Teams: a third level
+
+**Context.** The owner asked for a bigger pyramid: a chairman, team leaders and workers. More than about
+six parts is also more than one chairman reviews well.
+
+**Decision.** Three levels, for more than six parts or a part that splits again. Leaders are sessions the
+chairman opens in its first turn. Workers are the leader's own sub-agents, because a leader's turn is
+begun by a message and the app may refuse to open sessions there. One session with helpers and the
+chairman with sessions stay as they were.
+
+**Considered.** Workers as full sessions, opened by the chairman and lent to the leaders. The user could
+open each one, but about twenty sessions would need a copy of the project each. Left for a real trial.
+
+**Evidence.** For D27 to D29, see
+[BUILD-HISTORY.md](BUILD-HISTORY.md#version-223-prompts-run-for-the-first-time). Teams passed every check
+on a small job and took about four times as long; they have not been run in the desktop app.
+
 ## 7. Considered and rejected
 
 | Idea | Why it was not adopted |
@@ -820,10 +869,10 @@ These are stated plainly so that nobody mistakes the current evidence for more t
 
 - **No full evaluation yet.** The blind comparison for 2.2.2 covered six asks, once each. The set in
   MAINTAINING.md, with its near misses and special routes, has not been run.
-- **No build with 2.2.2 yet.** Six real runs were studied for 2.2.2; some used a prompt from an
-  earlier version, one used none. Prompts from 2.2.2 were compared with prompts from 2.2 by blind
-  judges, who read them and built nothing. That they lead to better or faster runs is likely, not
-  measured.
+- **Only a small practice project has been built** with prompts from 2.2.2 and 2.2.3. Every run passed,
+  and so did plain requests. Large prompts were judged by reading. That they lead to better or faster
+  large builds is likely, not measured.
+- **Teams are untried in the desktop app** and on a job large enough to need them.
 - **One forge per ask and version** in that comparison, so chance plays a part.
 - **Trigger accuracy is unmeasured.** The description was written with care and not tested against
   a set of should-trigger and should-not-trigger asks.

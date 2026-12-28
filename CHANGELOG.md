@@ -4,6 +4,48 @@ Every notable change to Prompt Forge. The rules for version numbers are in
 [docs/MAINTAINING.md](docs/MAINTAINING.md#version-numbers), and the reasons behind the changes are
 in [docs/DESIGN.md](docs/DESIGN.md).
 
+## [2.2.3] - 2026-12-28
+
+The same plan each time, limits checked before each step, and a third level for very large jobs.
+Prompts from 2.2.2 were run for the first time, and one large ask was forged four times. This
+version changes what those runs showed. One session with sub-agents and a chairman with sessions both
+stay; teams are added above them, and the skill picks by the size of the job and the machine.
+
+### Changed
+
+- **One session or several has one more condition, the machine.** Four forges of one ask split two
+  and two, because only the chairman guide, read after the choice, spoke of a small machine. The run
+  notes now name the condition that decided.
+- **A limit on an amount is a gate before each step.** Two of four prompts let a disk line be crossed
+  and cleaned up afterwards.
+- **The trial of a shared limit compares the rise of the count,** and is skipped when too little is
+  left for both. A run that began with 5 of 8 calls used spent one on the trial and then stopped.
+- **Each file or piece that several tracks need has one owner,** and the Test step now asks who builds
+  each requirement, whether its checker can run the check by then, and which of the user's rules the
+  helpers don't get.
+- **RULES.md opens with the user's limits, copied whole.** One prompt had dropped four of them there.
+- A job gets each kind of loop it needs, not one. `/goal` is sent once the prompt's questions are answered.
+
+### Added
+
+- **Teams** (`references/chairman.md` section 6): chairman, team leaders, workers, for more than six
+  parts or a part that splits again.
+- Checks for each new rule.
+
+### Known limits
+
+- **Teams are new and untried in the real app.** They ran on a small practice job, with stand-ins for
+  sessions. They passed every check, and took about four times as long as one lead with helpers. They
+  have not been run on a job large enough to need them.
+- On the practice job 2.2.2 was faster in the normal run, and a plain request passed the same checks.
+- The practice runs used the first draft of this text, except the last one. The second draft changed
+  the ownership rule, the Test step and who gets repairs in a team.
+- In three of four forged prompts one technical rule still stood only under Requirements, where the
+  helpers' briefs don't carry it. About three shared pieces per prompt still had no named owner.
+- `references/chairman.md` grew from 266 to about 308 lines, so its limit moved from 280 to 320.
+  `SKILL.md` did not grow.
+- By the table in `docs/MAINTAINING.md` these changes would be version 2.3. The owner chose 2.2.3.
+
 ## [2.2.2] - 2026-12-27
 
 Better runs with less waiting. Six real runs were read from their transcripts to see where prompts

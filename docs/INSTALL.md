@@ -13,8 +13,8 @@ and, for Claude Code, [Extend Claude with skills](https://code.claude.com/docs/e
 
 Use either route.
 
-- **Download it.** Take `prompt-forge-2.2.2.zip` from the
-  v2.2.2 release on the repository's
+- **Download it.** Take `prompt-forge-2.2.3.zip` from the
+  v2.2.3 release on the repository's
   [Releases page](https://github.com/sbina6/prompt-forge/releases).
 - **Build it.** From a copy of this repository:
 
@@ -22,7 +22,7 @@ Use either route.
   python3 tools/package_skill.py
   ```
 
-  The file appears at `dist/prompt-forge-2.2.2.zip`. On Windows, type `python` for `python3`. The
+  The file appears at `dist/prompt-forge-2.2.3.zip`. On Windows, type `python` for `python3`. The
   script refuses to build a zip that the Claude apps would reject.
 
 The zip holds the `prompt-forge` folder at its top level. That layout matters: the upload expects
@@ -105,9 +105,9 @@ version near the top.
   way. Everything else then works, and for a job that needs several sessions the skill says the file
   is missing and writes the prompt for one session. Use the zip to get both files.
 
-### Coming from version 2.2
+### Coming from version 2.2 or 2.2.2
 
-Version 2.2.2 changes both files, `SKILL.md` and `references/chairman.md`. Upload the zip or replace
+Version 2.2.3 changes both files, `SKILL.md` and `references/chairman.md`. Upload the zip or replace
 the folder, so that they match.
 
 ### Coming from version 1.1 or 2.1

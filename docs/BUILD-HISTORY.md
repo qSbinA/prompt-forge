@@ -797,3 +797,43 @@ These corrections change a few words in the skill. They were checked by the scri
   once a second reader checked them.
 - **Record the version in the prompt's answer or its session name.** It took longer to find out
   which version had made a prompt than to judge the prompt.
+
+## Version 2.2.3: prompts run for the first time
+
+**Date:** 28 December 2026. Tested as a beta, then released with the same rules. Only the version
+number and the documentation changed for the release.
+
+### 2.2.3: what was tried
+
+- **A practice project** with twelve finished engines and everything around them missing, 28 hidden
+  checks, false facts in the ask, one wrong expected value in a check, a shared limit of eight calls
+  and a private folder. Prompts from 2.2.2 and from the beta ran on it undisturbed, with helpers that
+  died, lied or misread their brief, cut off half-way, without helpers, and with the shared limit
+  nearly used up: six finished runs each. Four runs used a plain request with no skill.
+- **One large app ask,** forged four times with 2.2.2 and four times with each draft of the beta, and
+  **one very large ask for a strong machine,** three times with each version.
+- **Two small asks,** twice each. Judges read the answers without the version.
+- **Teams** on the practice project, with stand-ins for sessions, twice.
+
+### 2.2.3: what came out
+
+| | 2.2.2 | 2.2.3 |
+|---|---|---|
+| Hidden checks passed, each of six runs | 28 of 28 | 28 of 28 |
+| Large app ask, choice of one session or several | 2 and 2 | 4 of 4 the same |
+| Its disk line held before each step | 2 of 4 prompts | 4 of 4 |
+| Run that began with 5 of 8 calls used | stopped after one of three | finished all three |
+| Large app ask, blind score of 10, last round | 6.0 | 7.9 |
+| Very large ask, blind score of 10, one judge | 6.3 | 7.3 |
+| Small asks, blind score of 50 | 44.0 and 43.8 | 44.3 and 42.5 |
+
+The plain request passed the same 28 checks. On a job of that size the skill shows in the planning,
+the proof and the saved state, not in the result.
+
+### 2.2.3: what was not done
+
+- No desktop-app sessions, so the third level and the leader's own sub-agents are untested there.
+- No fresh reader for the Large prompts: the forgers had no sub-agents.
+- Judges, forgers and builders are the same kind of model.
+- Times are rough, because several runs shared one machine.
+- The practice runs used the first draft of the text, except the last.
