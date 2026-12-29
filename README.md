@@ -20,15 +20,7 @@ An **AI agent** is an assistant that does the work itself, such as Claude Code o
 
 **You get** something like this:
 
-```text
-I want my photos renamed by the date they were taken, with a preview before anything is touched.
-Great means I glance at the preview, trust it, and run it on my real folder without a second
-thought. Write one Python 3 file, rename_photos.py, using Pillow. It renames every .jpg and .heic in
-a folder to YYYY-MM-DD_HHMMSS.ext from the EXIF capture time, or the modified time where there is
-none, which the preview marks as a guess. Photos from the same second get -1, -2; none is ever
-overwritten. It previews by default and renames when I add --apply. To check it, make a temp folder
-with five sample images, two from the same second, run it both ways and show me all five each time.
-```
+> I want my photos renamed by the date they were taken, with a preview before anything is touched. Great means I glance at the preview, trust it, and run it on my real folder without a second thought. Write one Python 3 file, rename_photos.py, using Pillow. It renames every .jpg and .heic in a folder to YYYY-MM-DD_HHMMSS.ext from the EXIF capture time, or the modified time where there is none, which the preview marks as a guess. Photos from the same second get -1, -2; none is ever overwritten. It previews by default and renames when I add --apply. To check it, make a temp folder with five sample images, two from the same second, run it both ways and show me all five each time.
 
 It starts with **what you want and what great looks like for you**, because an agent thinks most about what its prompt talks about most. Then it says how to check the result, so that "done" means shown and not claimed.
 
