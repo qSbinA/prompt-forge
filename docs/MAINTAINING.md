@@ -106,7 +106,8 @@ the owner numbered it 2.1, and there is no 2.0. See [DESIGN.md](DESIGN.md#d20-th
 2.2 followed the table. 2.2.2, 2.2.3 and 2.2.4 are exceptions too: they add rules inside the same method,
 which the table calls 2.3, and the owner chose their numbers. Later changes follow the table again.
 
-The number appears in these places. All of them are enforced by a check.
+The number appears in these places. The checks enforce the first five. In `README.md`, `docs/INSTALL.md`
+and `docs/USAGE.md` they only see that the number is there at least once, so look at each place yourself.
 
 | Place | What to change |
 |---|---|
@@ -115,7 +116,7 @@ The number appears in these places. All of them are enforced by a check.
 | `skill/prompt-forge/SKILL.md`, near the top | The sentence "This is version …" |
 | `skill/prompt-forge/references/chairman.md`, near the top | "It belongs to version …" |
 | `CHANGELOG.md` | A new `## [number] - date` section |
-| `README.md` | The version line and the versions table |
+| `README.md` | The version badge and the two download links |
 | `docs/INSTALL.md` | The zip file names |
 | `docs/USAGE.md` | The version in its opening sentence |
 
@@ -133,8 +134,7 @@ every three months, and whenever someone reports that a command in their run not
 2. Check each statement in the section against them:
    - Does `/goal` still exist, and does its evaluator still judge from the conversation alone?
    - Is the `/loop` syntax unchanged? Are scheduled tasks still the durable option?
-   - Is "use a workflow to…" still the way to ask for a large fan-out? Do `/batch`,
-     `/deep-research` and `/code-review` still exist?
+   - Is "use a workflow to…" still the way to ask for a large fan-out?
    - Does Codex still delegate only on request? Does Cursor still delegate by itself?
    - Is there a new agent that deserves a line, or a line that no longer deserves its place?
 3. Check the Claude desktop app bullet against the session tools themselves. Open a Claude Code
@@ -142,7 +142,7 @@ every three months, and whenever someone reports that a command in their run not
    `get_session`, `list_sessions`, `list_events`, `SendMessage`, `stop_session`, `mark_chapter`,
    `list_start_targets` and its closing next-step tool, and what its instructions say about sessions
    it starts (S19), and re-read S20 to S25:
-   - Do "user_asked", "offer" and "own_initiative" still behave as the bullet says, and do the
+   - Does a start with "user_asked" still behave as the bullet says, and do the
      cards still have no watch choice?
    - Does "fresh" still need a background of at least 80 characters, and is the permission mode
      still inherited and capped at the starter's? Must a folder still come from
@@ -158,7 +158,7 @@ every three months, and whenever someone reports that a command in their run not
 4. Edit the section. Keep it short. A command that cannot be verified is removed, not hedged.
 5. Change "Checked November 2026" to the current month, in `SKILL.md` and in `docs/USAGE.md`
    section 10, and the month on the desktop-app bullet if you checked it, then the months in
-   `README.md` (What we know so far), `docs/DESIGN.md` section 8 and section 5 of `chairman.md`.
+   `docs/DESIGN.md` section 8 and section 5 of `chairman.md`.
 6. Update the dates in `docs/SOURCES.md`, add a changelog line, and bump the third digit of the
    version.
 
@@ -169,9 +169,10 @@ fresh agents in five rounds of scenarios and reviewed for facts, fit and consist
 [BUILD-HISTORY.md](BUILD-HISTORY.md#version-21-the-run-step). Version 2.2's chairman was acted out
 the same way, compared on paper by blind judges and tried once with four real sessions on a tiny
 job. Version 2.2.2 came from six real runs, and its prompts were compared with 2.2's by blind judges
-on six new asks; see [BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs). The
-full evaluation below has not been done for any version, and with a real run of a 2.2.2 prompt it is
-the most valuable next piece of work.
+on six new asks; see [BUILD-HISTORY.md](BUILD-HISTORY.md#version-222-learning-from-real-runs). For
+version 2.2.3, prompts from 2.2.2 and 2.2.3 were run on a small practice project. For 2.2.4, blind judges
+compared prompts on six asks, and nobody ran them. The full evaluation below has not been done for any
+version. That and a real build with a 2.2.4 prompt are the most valuable next pieces of work.
 
 ### An independent evaluation
 

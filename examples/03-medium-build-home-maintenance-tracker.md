@@ -61,7 +61,7 @@ The prompt is 885 words.
 - Cost: one reviewer sub-agent, before the Docker check.
 
 ```text
-/goal every item under "Done when" is shown with its command output and what the reviewer found broken is fixed, or stop after 40 turns
+/goal every item under "Done when" is shown with its command output and what the reviewer found broken is fixed, or the same check still fails after three approaches
 ```
 
 **Assumptions**
@@ -102,7 +102,7 @@ user would do: does one look show the right things as due? It is worked out by h
 so the tests and the page can't agree on a wrong date. "Reaches my phone" is only true once a real message
 has arrived, so the agent sends one when it has the token and asks.
 
-**Size.** One small service. It sits between Medium and Large, and the rule is to take the smaller.
+**Size.** One small service. It has a few parts that build on each other and one person using it, so Medium, not Large.
 
 **Loops.** A fix loop (the same failure twice means a change of approach; after three the agent notes it
 and goes on with the rest) and a long-run loop (commit at each green milestone, update `PROGRESS.md`,

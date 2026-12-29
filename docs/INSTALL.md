@@ -3,7 +3,7 @@
 Prompt Forge is a single folder, `prompt-forge/`, holding `SKILL.md` and `references/chairman.md`.
 Installing it means putting that folder where Claude looks for skills.
 
-The menu names below were checked against Anthropic's help pages in November 2026. If a label has
+The menu names below were checked against Anthropic's help pages on 29 December 2026. If a label has
 moved since then, the linked pages are the authority:
 [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude),
 [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
@@ -26,20 +26,20 @@ Use either route.
   script refuses to build a zip that the Claude apps would reject.
 
 The zip holds the `prompt-forge` folder at its top level. That layout matters: the upload expects
-the skill folder itself, not a folder that contains it.
+the skill folder itself, not a folder that contains it. The downloaded zip is already right.
 
 ## 2. Install in the Claude apps
 
-This covers Claude on the web, the desktop app and the phone app. The skill is added to your
-account, so one upload is enough.
+This covers Claude on the web and in the desktop app, on every plan, Free included. The skill is added
+to your account, so one upload is enough.
 
-1. Open **Customize**, then **Skills**.
-2. Press **+**, then **Create skill**, then **Upload a skill**.
+1. Open **Settings**, then **Capabilities**, and check that **Code execution and file creation** is on.
+   Newer versions call it **Create and edit files**. On Team and Enterprise plans an owner controls
+   that setting.
+2. Click **Plugins** in the sidebar, then **Add**, then **Upload plugin**. If your sidebar still says
+   **Customize**, go to **Customize**, **Skills**, **+**, **Create skill**, **Upload a skill**.
 3. Choose the zip.
-4. Check that Prompt Forge appears in your skills list and is switched on.
-
-Skills need code execution and file creation to be enabled. On Team and Enterprise plans an owner
-controls that setting.
+4. Check that Prompt Forge appears under **Your plugins**, or in your skills list, and is switched on.
 
 ### For a whole organisation
 
@@ -117,8 +117,8 @@ zip or replace the folder. Nothing has to be removed.
 
 ### Coming from version 1.0
 
-Version 1.0 shipped two extra files in a `references/` folder. Later versions do not use them and
-tell Claude not to load them. If you update through the review card they stay where they are,
+Version 1.0 shipped two extra files in a `references/` folder. Later versions do not use them, and
+the skill says they are left from version 1.0. If you update through the review card they stay where they are,
 unused. For a clean copy, remove the 1.0 skill from your skills list and upload the current zip.
 
 ## Troubleshooting

@@ -1,6 +1,6 @@
 # Examples
 
-Four requests and the prompts Prompt Forge produces for them. Each file shows the ask, the full output, and the reasoning: the scope ledger, the size, and why a loop or sub-agents were or were not used.
+Four requests, each with a finished prompt for it. Each file shows the ask, the prompt with its notes, and the reasoning: the scope ledger, the size, and why a loop or sub-agents were or were not used.
 
 | Example | Tier | Words | Loop | Sub-agents | Review |
 |---|---|---|---|---|---|

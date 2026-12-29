@@ -104,8 +104,8 @@ prompt](#14-running-the-prompt).
 
 ## 4. Sizes
 
-Every prompt is one of four sizes. The skill picks the smallest that fits, and when a task sits
-between two it takes the smaller.
+Every prompt is one of four sizes. The skill picks the one that fits
+the job.
 
 | Size | Fits | Usual words | Checks | Layout |
 |---|---|---|---|---|
@@ -246,7 +246,7 @@ kinds.
 | Kind | Used when | Each round | It stops when | How it reads in a prompt |
 |---|---|---|---|---|
 | Fix | a check can fail: tests, a build, a validator | run the check, fix the cause, rerun | every check passes | "When a check fails, fix the cause and rerun. If the same failure survives two attempts, change approach." |
-| Refine | quality comes from iterating: a render, a layout, a score, a draft | produce, inspect or measure, fix the worst problem | the bar is met, or two rounds bring no gain | "Render, open the image, fix the worst problem. Stop when it reads cleanly, or two rounds bring no gain." |
+| Refine | quality comes from iterating: a render, a layout, a score, a draft | produce, look at it as the user would, improve what is furthest from great | it is what the goal describes, or two rounds bring no gain | "Render, look at it as the person who will use it, improve what helps them least. Stop when it reads at a glance, or two rounds bring no gain." |
 | Queue | there are many items of the same shape | take the next item from a ledger file, do it, record the result | nothing is pending; a pile that outlasts the run is proven on a sample and left running | "Work through items.csv one row at a time and record the result in the status column." |
 | Coverage | breadth matters: research, audits | search, add to the table, go after the thinnest category | every category has had a round of its own, and the last two add nothing new | "Give every category one more round, thinnest first. Stop when each has had its round and the last two added nothing new." |
 | Long-run | the work outlasts one session | read state, do the next milestone, run checks, commit, update state | the done-list holds | "After each milestone, commit and update PROGRESS.md. In a fresh session, read it first." |
@@ -292,10 +292,10 @@ run notes offer one when it would help:
 A `/goal` line is sent once the prompt's questions are answered, and looks like this:
 
 ```text
-/goal every item under "Done when" is shown with its command output, or stop after 40 turns
+/goal every item under "Done when" is shown with its command output, or the same check still fails after three approaches
 ```
 
-It is written as one measurable end state, the check, and a cap. The evaluator can only read the
+It is written as one measurable end state, the check, and a way out. The evaluator can only read the
 conversation, which is one reason the prompt asks the agent to show its output.
 
 ## 9. Sub-agents
@@ -313,7 +313,7 @@ back less than it learned. Four sub-agents in parallel cost roughly four times o
 | Fresh eyes | work that matters needs a reviewer who did not produce it | a review before a data import is declared done |
 | Fan-out | the same step over many items | one track per category, competitor or file |
 
-Otherwise the work stays in one context. For a small job the prompt says so in a line, "work
+Otherwise the work stays in one context. The prompt may say so in a line, "work
 directly; this needs no sub-agents", because some agents delegate eagerly and that line saves
 real cost.
 
@@ -457,7 +457,7 @@ Forge lead several sessions as chairman.
    questions and you have answered them.
 
 **Leaving it alone.** For a long build in Claude Code, auto mode removes the routine approvals and
-a `/goal` line keeps the session going until the done-list holds or the cap is reached. Both are
+a `/goal` line keeps the session going until the done-list holds or its way out is reached. Both are
 optional. The prompt works without them.
 
 ### Letting Prompt Forge start it
@@ -511,12 +511,11 @@ and a turn you start there does not reach the watcher.
   it: the command's output, or a file or diff it read itself), claimed or open. A transcript that
   shows an edit being made does not show that the edit is right. It looks at the result or the diff
   before calling the run done, and it does not rerun the checks.
-- **It reports briefly, verdict first,** and only what it saw: while the run is going, what it is
-  working on, then the done-list marks. An illustration of the format, not output from a real run:
+- **It reports briefly,** and only what it saw: first how close the work is to what you wanted, then the
+  done-list marks. An illustration of the format, not output from a real run:
 
   ```text
-  Running: 1 of 3 done-list items shown.
-  Now: starting the app for the curl check.
+  The export works from the tests; you can't fetch it from the running app yet.
   Shown: pytest passes, 7 tests, including the two new ones.
   Open: the curl check of /export.csv, and "existing tests unchanged" until I read the diff.
   Needs you: nothing. It asked about an Excel export; I pointed it back to the prompt:
@@ -553,8 +552,8 @@ A prompt has three kinds of say:
   that serves the goal best and can still be undone.
 
 So if something matters to you, say it: the computer watched, a program left alone, nothing pushed.
-What you don't mention is left to the agent. The skill adds no limits on helpers, sessions, money or your
-computer. Its only caps stop an agent from going in circles.
+What you don't mention is left to the agent, except that anything permanent, paid or private waits for
+your yes. The skill adds no limits of its own on helpers, sessions, money or your computer. Its only caps stop an agent from going in circles.
 
 ### Several sessions under a chairman
 
@@ -578,7 +577,8 @@ session, because splitting it adds cost and saves no time. The size of your comp
 fact. If you want another shape, say so and you get it.
 
 **What it costs, and what it buys.** About one full session per part, plus some reviews. It buys full
-attention for each part. Whether it is slower is open: nobody has timed the same job both ways.
+attention for each part. Whether it is slower is open: nobody has timed the same job both ways
+with real sessions. Judges who read the plans expected one session to finish sooner.
 
 **What happens when you say yes:**
 
@@ -642,9 +642,9 @@ commits to its own branch, and merging that branch is your decision.
 
 ### At the end of a run
 
-**What to expect at the end.** Medium and Large prompts ask for a short report: what works, with
-the evidence, failed rounds and part-checks included; what does not or is still open; and what the
-agent needs from you. Smaller prompts end by showing the
+**What to expect at the end.** Medium and Large prompts ask for a short report: what works and
+how it was shown, failed rounds included; what is open or can't be proven there; what the agent needs
+from you; and the one thing that would improve the result most. Smaller prompts end by showing the
 output of their check.
 
 **When to expect questions from the agent.** Rarely. The prompt keeps stop-and-ask conditions few
@@ -666,7 +666,7 @@ each time it looks.
 | "Run it", "start it in a new session" | Where the session can, it starts the prompt in a new session and leaves it to run |
 | "Run it and watch it", "…and keep me posted" | It starts the prompt in a new session and watches it against the done-list |
 | "Run it with several sessions", "you be the chairman" | This session leads one session per part. If the job does not split well it says so, and what it will cost |
-| "How's it going?" (while watching) | One look at the session's transcript and a short report: what it is working on and the done-list marks. The session is not asked anything |
+| "How's it going?" (while watching) | One look at the session's transcript and a short report: how close it is to what you wanted, and the done-list marks. The session is not asked anything |
 | "Stop watching" | The watch ends; the run goes on |
 | "Stop the run" | Its current turn is interrupted; you are told if a message is still waiting to run |
 | "Great would be …", "I'd love it if …" | It opens the prompt, in your words, and every helper gets it |

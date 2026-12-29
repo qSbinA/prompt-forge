@@ -5,12 +5,14 @@ that went wrong, with enough detail to see why.
 
 ## Reporting a prompt that misbehaved
 
-Open an issue with the "A forged prompt misbehaved" template. It asks for three things:
+Open an issue with the "A forged prompt misbehaved" template. It asks for five things:
 
 1. **The ask.** What you said to the skill, as closely as you can recall it.
 2. **The prompt.** What the skill gave you, pasted in full.
 3. **What happened.** Which agent ran it, and what it did: built too much, stopped early, went in
    circles, claimed success, ignored sub-agents, used too many, or lost track.
+4. **What you expected.**
+5. **The version.** Near the top, the skill says "This is version …".
 
 Take out anything private before you paste: names, addresses, keys, account details.
 
@@ -43,15 +45,19 @@ considered.
 
 ## Ground rules
 
-- **Small prompts are the point.** Every sentence added to the skill makes it a little harder to
-  follow, and every rule added to forged prompts is work an agent will do.
+- **The user's goal is the point.** A prompt is as long as the job needs and no longer. Every sentence
+  added to the skill makes it a little harder to follow, and every rule added to forged prompts takes
+  attention from the goal.
 - **Evidence over taste.** "I would prefer" is not a case. "This ask produced this prompt, and the
   agent did this" is.
 - **Say how you tested.** A script, your own reading, or an independent run are different levels of
   evidence. Name the one you used.
 - **Keep it calm.** The skill text explains its rules and does not shout them.
 - **No private material.** This repository is public.
+- **Never for sale.** Prompt Forge is free to use, change, customise and share, but not to sell. The
+  exact terms are in [LICENSE](LICENSE).
 
 ## Where things are
 
-The [README](README.md#repository-map) has a map of the repository.
+The [README](README.md#more-to-read) lists the documents, and
+[docs/MAINTAINING.md](docs/MAINTAINING.md#where-things-are) says what is in each folder.
